@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>About Us – Jinja Comprehensive Secondary School</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .timeline{position:relative;padding-left:2rem;}
+    .timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--blue),var(--red),var(--yellow));border-radius:2px;}
+    .timeline-item{position:relative;margin-bottom:2rem;}
+    .timeline-item::before{content:'';position:absolute;left:-2.45rem;top:.3rem;width:14px;height:14px;border-radius:50%;background:var(--blue);border:3px solid var(--white);box-shadow:0 0 0 3px var(--blue);}
+    .timeline-item__year{font-size:.75rem;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.2rem;}
+    .timeline-item__title{font-weight:700;margin-bottom:.3rem;}
+    .timeline-item__desc{font-size:.88rem;color:var(--gray-500);line-height:1.6;}
+    .value-card{background:var(--white);border-radius:var(--radius);padding:1.6rem;box-shadow:var(--shadow-sm);text-align:center;border-bottom:4px solid var(--blue);transition:var(--transition);}
+    .value-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);}
+    .portrait-card{width:220px;height:300px;border-radius:26px;overflow:hidden;background:var(--white);border:4px solid rgba(255,255,255,.4);margin:0 auto 1rem;box-shadow:0 12px 32px rgba(0,0,0,.15);}
+    .portrait-card img{width:100%;height:100%;object-fit:cover;display:block;}
+    .portrait-card--icon{display:flex;align-items:center;justify-content:center;height:100%;font-size:3.8rem;color:var(--gray-500);background:var(--gray-100);}
+    .value-card:nth-child(2){border-bottom-color:var(--red);}
+    .value-card:nth-child(3){border-bottom-color:var(--yellow);}
+    .value-card:nth-child(4){border-bottom-color:var(--blue);}
+    .value-card:nth-child(5){border-bottom-color:var(--red);}
+    .value-card:nth-child(6){border-bottom-color:var(--yellow);}
+    .value-card__icon{font-size:2.4rem;margin-bottom:.7rem;}
+    .value-card__name{font-weight:800;font-size:1rem;margin-bottom:.4rem;color:var(--blue);}
+    .value-card:nth-child(2) .value-card__name{color:var(--red);}
+    .value-card:nth-child(3) .value-card__name{color:var(--yellow-dark);}
+    .value-card:nth-child(4) .value-card__name{color:var(--blue);}
+    .value-card:nth-child(5) .value-card__name{color:var(--red);}
+    .value-card:nth-child(6) .value-card__name{color:var(--yellow-dark);}
+    .value-card__desc{font-size:.83rem;color:var(--gray-500);line-height:1.5;}
+    .cert-badge{display:flex;align-items:center;gap:.7rem;padding:.8rem 1rem;background:var(--white);border-radius:10px;box-shadow:var(--shadow-xs);border-left:4px solid var(--blue);}
+    .cert-badge__icon{font-size:1.3rem;flex-shrink:0;}
+    .cert-badge__text{font-size:.85rem;font-weight:600;color:var(--gray-700);}
+    .quick-nav{position:sticky;top:var(--navbar-h);z-index:100;background:var(--white);border-bottom:2px solid var(--gray-200);padding:.7rem 0;}
+    .quick-nav__inner{display:flex;gap:.7rem;overflow-x:auto;padding:.2rem .5rem;}
+    .quick-nav__inner::-webkit-scrollbar{height:3px;}
+    .quick-nav__inner::-webkit-scrollbar-thumb{background:var(--blue);border-radius:2px;}
+  </style>
+</head>
+<body>
+<div id="navMount"></div>
+
+<div class="page-hero">
+  <div class="page-hero__inner container">
+    <div class="page-hero__breadcrumb"><a href="index.html">Home</a> / About Us</div>
+    <h1>About Jinja Comprehensive</h1>
+    <p>Discover our story, our leaders, our values and our vision since 2016</p>
+  </div>
+</div>
+
+<!-- Quick Navigation -->
+<div class="quick-nav">
+  <div class="quick-nav__inner container">
+    <a href="#executive" class="btn btn-sm btn-outline">Executive Director</a>
+    <a href="#deputy" class="btn btn-sm btn-outline">Director Academics</a>
+    <a href="#headmasters" class="btn btn-sm btn-outline">Headmasters</a>
+    <a href="#history" class="btn btn-sm btn-outline">History</a>
+    <a href="#mission" class="btn btn-sm btn-outline">Mission & Vision</a>
+    <a href="#values" class="btn btn-sm btn-outline">Core Values</a>
+    <a href="#goals" class="btn btn-sm btn-outline">Goals</a>
+    <a href="#certification" class="btn btn-sm btn-outline">Certification</a>
+    <a href="#location" class="btn btn-sm btn-outline">Location</a>
+  </div>
+</div>
+
+<!-- ═══ EXECUTIVE DIRECTOR ═══ -->
+<section class="section" id="executive">
+  <div class="container">
+    <h2 class="section-title">Message from the Executive Director</h2>
+    <div class="divider"></div>
+    <div class="leader-msg">
+      <div class="leader-msg__aside">
+        <div class="portrait-card">
+          <img src="assets/director.jpg" alt="Mr. Balabyeki Nelson"
+               onerror="this.style.display='none';this.parentElement.innerHTML='<div class=\'portrait-card--icon\'></div>'">
+        </div>
+        <div class="leader-msg__name" style="margin-top:.8rem;">Mr. Balabyeki Nelson</div>
+        <div class="leader-msg__role">Executive Director</div>
+        <div class="leader-msg__role">Jinja Comprehensive Secondary School</div>
+        <div style="margin-top:.6rem;font-size:.9rem;"><a href="mailto:jinjacomprehensive@gmail.com" style="color:var(--blue);font-weight:700;">jinjacomprehensive@gmail.com</a></div>
+        <div style="margin-top:1rem;background:rgba(255,255,255,.15);border-radius:8px;padding:.6rem 1rem;text-align:center;">
+          <div style="font-size:.68rem;opacity:.7;text-transform:uppercase;letter-spacing:.06em;">Founded</div>
+          <div style="font-weight:900;font-size:1.1rem;color:var(--yellow);">22 Feb 2016</div>
+        </div>
+      </div>
+      <div class="leader-msg__body">
+        <div class="leader-msg__quote">"Education is not just a right – it is the greatest investment a family, 
+          a community and a nation can make."</div>
+        <p class="leader-msg__text">
+          Welcome to Jinja Comprehensive Secondary School, an institution  founded on <strong>22nd February 2016</strong>
+          with a deep conviction that every child in Jinja and Eastern Uganda deserves access to quality, holistic 
+          secondary education.
+        </p>
+        <br>
+        <p class="leader-msg__text">
+          We began our journey with just <strong>56 students</strong>, renting premises at Kalamoya Road opposite Kashalo Churchfrom 2016-2017
+          In 2018, we proudly moved to our permanent location at <strong>Kyamagwa Road, 150 metres from the Jinja–Kamuli Road</strong>,
+          behind Mafubira Health Centre III, our Main Campus today. In 2024, we opened up a sister school called  Green Campus
+           near Mafubira Primary School  to bring quality education even closer to our community.
+        </p>
+        <br>
+        <p class="leader-msg__text">
+          Today, we serve <strong>over 1,800+ students</strong> across both campuses, with graduates now studying at
+          Makerere University, MUST, Kyambogo, KIU, Gulu and Kampala Universities. Select outstanding students have been
+          awarded fully-funded scholarships to study in <strong>Turkey</strong> through our international partnerships.
+        </p>
+        <br>
+        <p class="leader-msg__text">
+          Our motto  <em><strong>Strive to Greater Heights</strong></em>  is not just a phrase.
+          It is a commitment we make to every student, every day.
+        </p>
+        <div class="leader-msg__sig">
+          Yours faithfully,<br>
+          <strong>Mr. Balabyeki Nelson</strong><br>
+          Executive Director, JICOMP
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══  DIRECTOR ACADEMICS═══ -->
+<section class="section section--alt" id="deputy">
+  <div class="container">
+    <h2 class="section-title">Message from the Director Academics</h2>
+    <div class="divider"></div>
+    <div class="leader-msg leader-msg--reverse">
+      <div class="leader-msg__body">
+        <div class="leader-msg__quote">"Quality education is achieved through rigorous academics, 
+          strong discipline and an unwavering commitment to every learner's potential."</div>
+        <p class="leader-msg__text">
+          As the Director Academics of Jinja Comprehensive Secondary School, I work closely with the Executive Director and both
+          campus Headmasters to ensure that our academic standards, pastoral care and institutional governance remain
+          exemplary at all times.
+        </p>
+        <br>
+        <p class="leader-msg__text">
+          My focus is on strengthening our academic programmes, ensuring our teachers are wel supported and professionally
+          developed and that every student  regardless of background  has a fair opportunity to excel. Our UNEB results
+          speak for themselves: consistent improvement year on year, with graduates going to the best universities in Uganda
+          and abroad.
+        </p>
+        <br>
+        <p class="leader-msg__text">
+          We are particularly proud of our students who have gained admission through merit based achievement
+          and those who have gone on to study internationally. We continue to strengthen our bursary programme to
+          ensure no deserving student is left behind.
+        </p>
+        <div class="leader-msg__sig">
+          Yours sincerely,<br>
+          <strong>Dr. Isabirye Muhamad Idris Kizigo</strong><br>
+           Director Academics, JICOMP
+        </div>
+      </div>
+      <div class="leader-msg__aside">
+        <div class="portrait-card">
+          <img src="assets/deputy.jpg" alt="Dr. Isabirye Muhamad Idris Kizigo"
+               onerror="this.style.display='none';this.parentElement.innerHTML='<div class=\'portrait-card--icon\'>🎓</div>'">
+        </div>
+        <div class="leader-msg__name" style="margin-top:.8rem;">Dr. Isabirye M. I. Kizigo</div>
+        <div class="leader-msg__role">Director Academics</div>
+        <div class="leader-msg__role">Jinja Comprehensive S.S.</div>
+        <div style="margin-top:.6rem;font-size:.9rem;"><a href="mailto:jinjacomprehensive@gmail.com" style="color:var(--blue);font-weight:700;">jinjacomprehensive@gmail.com</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HEADMASTERS ═══ -->
+<section class="section" id="headmasters">
+  <div class="container">
+    <h2 class="section-title">Campus Headmasters</h2>
+    <p class="section-sub">Leading our campuses with dedication and professionalism</p>
+    <div class="divider"></div>
+    <div class="grid-2" style="max-width:900px;margin:0 auto;gap:2rem;">
+      <div class="card" style="overflow:hidden;">
+        <div style="background:linear-gradient(135deg,var(--blue-dark),var(--blue));padding:2.5rem;text-align:center;color:var(--white);">
+          <div class="circular-photo circular-photo--lg circular-photo--red" style="margin:0 auto 1rem;border-color:rgba(255,255,255,.5);">
+            <img src="assets/hm-main.jpg" alt="Headmaster Main Campus"
+                 onerror="this.style.display='none';this.parentElement.innerHTML='<span style=font-size:3rem></span>'">
+          </div>
+          <div style="font-weight:800;font-size:1.1rem;">MR. Mulungi Emmanuel</div>
+          <div style="font-size:.82rem;opacity:.8;margin-top:.3rem;">Headmaster – Main Campus</div>
+          <a href="mailto:jinjacomprehensive@gmail.com" style="display:inline-block;margin-top:.5rem;font-size:.85rem;color:var(--white);font-weight:700;">jinjacomprehensive@gmail.com</a>
+          <span class="badge" style="margin-top:.6rem;background:rgba(255,255,255,.2);color:var(--white);">Main Campus</span>
+        </div>
+        <div class="card__body">
+          <p style="font-size:.9rem;color:var(--gray-600);line-height:1.7;margin-bottom:1rem;">
+            Leading Main Campus with an unwavering focus on academic excellence, student welfare and discipline.
+            Responsible for S1–S6 students, teacher performance and day-to-day campus operations.
+          </p>
+         <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+           <span class="badge badge-blue">Academic Oversight</span>
+            <span class="badge badge-gray">Student Welfare</span>
+            <span class="badge badge-gray">S1–S6 All Levels</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="overflow:hidden;">
+        <div style="background:linear-gradient(135deg,#004D00,#006400);padding:2.5rem;text-align:center;color:var(--white);">
+          <div class="circular-photo circular-photo--lg" style="margin:0 auto 1rem;border-color:rgba(255,255,255,.5);">
+            <img src="assets/hm-green.jpg" alt="Headmaster Green Campus"
+                 onerror="this.style.display='none';this.parentElement.innerHTML='<span style=font-size:3rem></span>'">
+          </div>
+          <div style="font-weight:800;font-size:1.1rem;">MR. Kia Yona</div>
+          <div style="font-size:.82rem;opacity:.8;margin-top:.3rem;">Headmaster – Green Campus</div>
+          <a href="mailto:jinjacomprehensive@gmail.com" style="display:inline-block;margin-top:.5rem;font-size:.85rem;color:var(--white);font-weight:700;">jinjacomprehensive@gmail.com</a>
+          <span class="badge" style="margin-top:.6rem;background:rgba(255,255,255,.2);color:var(--white);">Green Campus</span>
+        </div>
+        <div class="card__body">
+          <p style="font-size:.9rem;color:var(--gray-600);line-height:1.7;margin-bottom:1rem;">
+            Overseeing the Green Campus with a commitment to creating a focused, disciplined and nurturing environment.
+            Ensures smooth running of academics, boarding welfare and sports activities.
+          </p>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+            <span class="badge badge-green">Campus Management</span>
+            <span class="badge badge-gray">O-Level S1–S4</span>
+            <span class="badge badge-gray">Boarding Oversight</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HISTORY ═══ -->
+<section class="section section--alt" id="history">
+  <div class="container">
+    <h2 class="section-title">Our History</h2>
+    <p class="section-sub">From 56 students in 2016 to 1,000+ today – a decade of growth</p>
+    <div class="divider"></div>
+    <div class="grid-2" style="gap:3rem;max-width:1000px;margin:0 auto;align-items:start;">
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-item__year">22 February 2016</div>
+          <div class="timeline-item__title">JICOMP Founded</div>
+          <div class="timeline-item__desc">Mr. Balabyeki Nelson founded the school at rented premises on Kalamoya Road, 
+            opposite Kashalo Church, Jinja. Started with just 56 pioneer students.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-item__year">2016–2017</div>
+          <div class="timeline-item__title">First Academic Year</div>
+          <div class="timeline-item__desc">School officially began running S1 classes. The dedicated founding staff 
+            laid the academic foundation that Jinja Comprehensive Secondary School is known for today.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-item__year">2017</div>
+          <div class="timeline-item__title">Rapid Growth</div>
+          <div class="timeline-item__desc">Enrolment grew significantly as word spread about the quality of 
+            education and caring environment at Jinja Comprehensive Secondary School.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-item__year">2018</div>
+          <div class="timeline-item__title">Move to Permanent Premises</div>
+          <div class="timeline-item__desc">The school relocated to its permanent Main Campus at Kyamagwa Road, 
+            200m from the Jinja–Kamuli Road, behind Mafubira Health Centre III.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-item__year">2019–2020</div>
+          <div class="timeline-item__title">Green Campus Established</div>
+          <div class="timeline-item__desc">Second campus opened near Mafubira Primary School (Lower Primary), 
+            expanding capacity and bringing education closer to the community.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-item__year">2021–2022</div>
+          <div class="timeline-item__title">First A-Level Graduates</div>
+          <div class="timeline-item__desc">Pioneering S6 graduates proceeded to Makerere, MUST,
+             Kyambogo and other universities.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-item__year">2023–2024</div>
+          <div class="timeline-item__title">International Scholarships</div>
+          <div class="timeline-item__desc">Outstanding students including Kibungushi Sharif 
+            and Kibugutu Yusuf awarded scholarships to study in Turkey through school partnerships.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-item__year">2025–Present</div>
+          <div class="timeline-item__title">A Decade of Excellence</div>
+          <div class="timeline-item__desc">Over 1,000 students enrolled across both campuses. Fully certified UNEB
+             examination centre. Continuing to produce Uganda's best students.</div>
+        </div>
+      </div>
+
+      <div>
+        <div style="background:linear-gradient(135deg,var(--blue-pale),#fff);border-radius:var(--radius-lg);padding:2rem;border:2px solid var(--blue-pale);margin-bottom:1.5rem;">
+          <h3 style="color:var(--blue);margin-bottom:1rem;font-size:1.1rem;">Campus Locations</h3>
+          <div style="font-size:.9rem;color:var(--gray-700);display:flex;flex-direction:column;gap:.8rem;">
+            <div style="padding:.8rem;background:#fff;border-radius:8px;border-left:4px solid var(--blue);">
+              <strong>Main Campus</strong><br>
+              Kyamagwa Road, 200m from Jinja–Kamuli Road<br>
+              <em>Behind Mafubira Health Centre III</em>
+            </div>
+            <div style="padding:.8rem;background:#fff;border-radius:8px;border-left:4px solid #006400;">
+              <strong> Green Campus</strong><br>
+              Mafubira, Jinja<br>
+              <em>Near Mafubira Primary School (Lower Primary)</em>
+            </div>
+          </div>
+        </div>
+        <div style="background:linear-gradient(135deg,#fff8e0,#fff);border-radius:var(--radius-lg);padding:2rem;border:2px solid var(--yellow-light);">
+          <h3 style="color:var(--yellow-dark);margin-bottom:1rem;font-size:1.1rem;">School Identity</h3>
+          <div style="font-size:.9rem;color:var(--gray-700);display:flex;flex-direction:column;gap:.5rem;">
+            <div><strong>Full Name:</strong> Jinja Comprehensive Secondary School</div>
+            <div><strong>Motto:</strong> <em>"Strive to Greater Heights"</em></div>
+            <div><strong>Founded:</strong> 22nd February 2016</div>
+            <div><strong>Founded By:</strong> Mr. Balabyeki Nelson</div>
+            <div><strong>Type:</strong> Co-educational (Girls & Boys)</div>
+            <div><strong>Levels:</strong> S1 – S6 (O-Level & A-Level)</div>
+            <div><strong>Streams:</strong> Arts & Sciences</div>
+            <div><strong>Religion:</strong> All Religions Welcome</div>
+            <div><strong>Pioneer Intake:</strong> 56 students (2016)</div>
+            <div><strong>Current Enrolment:</strong> 1,800+ students</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MISSION VISION ═══ -->
+<section class="section" id="mission">
+  <div class="container">
+    <h2 class="section-title">Mission, Vision & Motto</h2>
+    <div class="divider"></div>
+    <div class="grid-3" style="max-width:1000px;margin:0 auto;gap:2rem;">
+      <div class="card" style="border-top:5px solid var(--blue);">
+        <div class="card__body" style="text-align:center;">
+         
+          <h3 style="color:var(--blue);margin-bottom:.8rem;font-size:1.2rem;">Our Mission</h3>
+          <p style="line-height:1.8;color:var(--gray-600);font-size:.9rem;">
+            To provide inclusive, quality and holistic secondary education that equips every student with the
+            knowledge, skills, values and character needed to succeed academically and contribute positively
+            to society in Uganda and the world.
+          </p>
+        </div>
+      </div>
+      <div class="card" style="border-top:5px solid var(--red);">
+        <div class="card__body" style="text-align:center;">
+         
+          <h3 style="color:var(--red);margin-bottom:.8rem;font-size:1.2rem;">Our Vision</h3>
+          <p style="line-height:1.8;color:var(--gray-600);font-size:.9rem;">
+            To be the leading secondary school in Jinja and Eastern Uganda, recognised for academic excellence,
+            strong character formation, sporting achievement and the production of well-rounded young Ugandans
+            who transform their communities.
+          </p>
+        </div>
+      </div>
+      <div class="card" style="border-top:5px solid var(--yellow);">
+        <div class="card__body" style="text-align:center;">
+          
+          <h3 style="color:var(--yellow-dark);margin-bottom:.8rem;font-size:1.2rem;">Our Motto</h3>
+          <p style="line-height:1.8;color:var(--gray-600);font-size:.9rem;font-style:italic;font-size:1.1rem;font-family:'Playfair Display',serif;">
+            "Strive to Greater Heights"
+          </p>
+          <p style="font-size:.85rem;color:var(--gray-500);margin-top:.8rem;">
+            A commitment to continuous improvement, ambition and excellence in everything we do.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GOALS & OBJECTIVES ═══ -->
+<section class="section section--alt" id="goals">
+  <div class="container">
+    <h2 class="section-title">Goals &amp; Objectives</h2>
+    <div class="divider"></div>
+    <div class="grid-2" style="max-width:1000px;margin:0 auto;gap:2rem;">
+      <div class="card">
+        <div class="card__body">
+          <h3 style="color:var(--blue);margin-bottom:1rem;">Short-Term Goals (2025–2026)</h3>
+          <ul style="display:flex;flex-direction:column;gap:.7rem;">
+            <li style="display:flex;gap:.6rem;font-size:.9rem;"><span></span><span>Improve UNEB pass rate to 95%+ across all levels</span></li>
+            <li style="display:flex;gap:.6rem;font-size:.9rem;"><span></span><span>Expand computer labs on both campuses</span></li>
+            <li style="display:flex;gap:.6rem;font-size:.9rem;"><span></span><span>Win district sports championships</span></li>
+            <li style="display:flex;gap:.6rem;font-size:.9rem;"><span></span><span>Launch fully equipped digital library</span></li>
+            <li style="display:flex;gap:.6rem;font-size:.9rem;"><span></span><span>Expand bursary programme to support more students</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card__body">
+          <h3 style="color:var(--red);margin-bottom:1rem;">Long-Term Goals (2026–2030)</h3>
+          <ul style="display:flex;flex-direction:column;gap:.7rem;">
+            <li style="display:flex;gap:.6rem;font-size:.9rem;"><span></span><span>Construct dedicated science and technology blocks</span></li>
+            <li style="display:flex;gap:.6rem;font-size:.9rem;"><span></span><span>Expand international scholarship partnerships</span></li>
+            <li style="display:flex;gap:.6rem;font-size:.9rem;"><span></span><span>Establish a third campus to serve more students</span></li>
+            <li style="display:flex;gap:.6rem;font-size:.9rem;"><span></span><span>Launch formal JICOMP Alumni Association</span></li>
+            <li style="display:flex;gap:.6rem;font-size:.9rem;"><span></span><span>Achieve national recognition in UNEB top performers list</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CORE VALUES ═══ -->
+<section class="section" id="values">
+  <div class="container">
+    <h2 class="section-title">Core Values</h2>
+    <p class="section-sub">The principles that guide every decision at JICOMP</p>
+    <div class="divider"></div>
+    <div class="grid-3" style="max-width:900px;margin:0 auto;">
+      <div class="value-card"><div class="value-card__icon"></div><div class="value-card__name">Integrity</div><div class="value-card__desc">We uphold honesty and transparency in all our actions and interactions.</div></div>
+      <div class="value-card"><div class="value-card__icon"></div><div class="value-card__name">Excellence</div><div class="value-card__desc">We pursue the highest standards in academics, character and community service.</div></div>
+      <div class="value-card"><div class="value-card__icon"></div><div class="value-card__name">Discipline</div><div class="value-card__desc">Self-control and respect for rules form the foundation of our school culture.</div></div>
+      <div class="value-card"><div class="value-card__icon"></div><div class="value-card__name">Teamwork</div><div class="value-card__desc">Students, teachers and parents collaborate for the success of every learner.</div></div>
+      <div class="value-card"><div class="value-card__icon"></div><div class="value-card__name">Perseverance</div><div class="value-card__desc">We encourage resilience, hard work and never giving up on one's potential.</div></div>
+      <div class="value-card"><div class="value-card__icon"></div><div class="value-card__name">Community</div><div class="value-card__desc">We are committed to giving back and building a better society around us.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CERTIFICATION ═══ -->
+<section class="section section--alt" id="certification">
+  <div class="container">
+    <h2 class="section-title">Registration &amp; Certification</h2>
+    <p class="section-sub">JCSS is fully registered and certified with all relevant Ugandan authorities</p>
+    <div class="divider"></div>
+    <div class="grid-2" style="max-width:900px;margin:0 auto;gap:1rem;">
+      <div class="cert-badge"><span class="cert-badge__icon"></span><div><div class="cert-badge__text">Ministry of Education & Sports – Registered Secondary School</div></div></div>
+      <div class="cert-badge"><span class="cert-badge__icon"></span><div><div class="cert-badge__text">Uganda National Examinations Board (UNEB) – Certified Examination Centre</div></div></div>
+      <div class="cert-badge"><span class="cert-badge__icon"></span><div><div class="cert-badge__text">UNEB Centre Number for O-Level (UCE) – All Classes</div></div></div>
+      <div class="cert-badge"><span class="cert-badge__icon"></span><div><div class="cert-badge__text">UNEB Centre Number for A-Level (UACE) – S5 & S6</div></div></div>
+      <div class="cert-badge"><span class="cert-badge__icon"></span><div><div class="cert-badge__text">International Partnership – Turkey Scholarship Programme</div></div></div>
+      <div class="cert-badge"><span class="cert-badge__icon"></span><div><div class="cert-badge__text">Uganda Registration Services Bureau (URSB) – Incorporated</div></div></div>
+      <div class="cert-badge"><span class="cert-badge__icon"></span><div><div class="cert-badge__text">All academic records and student data are securely maintained</div></div></div>
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <a href="https://www.uneb.ac.ug" target="_blank" class="btn btn-primary btn-lg">Verify on UNEB Portal ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LOCATION ═══ -->
+<section class="section" id="location">
+  <div class="container">
+    <h2 class="section-title">Campus Locations</h2>
+    <p class="section-sub">Visit us at either campus – we're easy to find in Jinja</p>
+    <div class="divider"></div>
+    <div class="grid-2" style="gap:2rem;max-width:1000px;margin:0 auto;">
+      <div>
+        <h3 style="color:var(--blue);margin-bottom:1rem;">Main Campus – Kyamagwa Road</h3>
+        <div style="background:var(--blue-pale);border-radius:var(--radius);padding:1.2rem;margin-bottom:1rem;font-size:.9rem;">
+          <strong>Address:</strong> Kyamagwa Road, 200 metres from Jinja–Kamuli Road,<br>
+          Behind Mafubira Health Centre III, Jinja, Uganda
+        </div>
+        <!-- Google Map Embed Placeholder -->
+        <div style="background:var(--gray-100);border-radius:var(--radius-lg);height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;border:2px dashed var(--blue);text-align:center;padding:1.5rem;">
+         
+          <strong style="color:var(--blue);">Main Campus – Google Maps</strong>
+          <p style="font-size:.82rem;color:var(--gray-500);">Behind Mafubira Health Centre III, Jinja</p>
+          <a href="https://maps.google.com/?q=Mafubira+Health+Centre+III+Jinja+Uganda" target="_blank" class="btn btn-primary btn-sm">Open in Google Maps ↗</a>
+        </div>
+        <!-- 
+          TO EMBED REAL MAP: Replace div above with:
+          <iframe src="https://www.google.com/maps/embed?pb=YOUR_EMBED_URL"
+            width="100%" height="280" style="border:0;border-radius:12px;" allowfullscreen loading="lazy"></iframe>
+        -->
+      </div>
+      <div>
+        <h3 style="color:#006400;margin-bottom:1rem;">Green Campus – Mafubira</h3>
+        <div style="background:#F0FFF4;border-radius:var(--radius);padding:1.2rem;margin-bottom:1rem;font-size:.9rem;">
+          <strong>Address:</strong> Mafubira, Jinja, Uganda<br>
+          Near Mafubira Primary School (Lower Primary Section)
+        </div>
+        <div style="background:var(--gray-100);border-radius:var(--radius-lg);height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;border:2px dashed #006400;text-align:center;padding:1.5rem;">
+         
+          <strong style="color:#006400;">Green Campus – Google Maps</strong>
+          <p style="font-size:.82rem;color:var(--gray-500);">Near Mafubira Primary School, Jinja</p>
+          <a href="https://maps.google.com/?q=Mafubira+Primary+School+Jinja+Uganda" target="_blank" class="btn btn-sm" style="background:#006400;color:#fff;">Open in Google Maps ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<button class="scroll-top">↑</button>
+<div id="footerMount"></div>
+<script src="js/core.js"></script>
+<script>buildNavbar('about');buildFooter();</script>
+</body>
+</html>

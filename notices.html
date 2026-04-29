@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notice & Download Centre – JCSS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .notice-hero-bar {
+      background: linear-gradient(135deg, var(--red), #8B0000 50%, var(--green));
+      padding: 2rem 0; color: var(--white);
+    }
+    .notice-hero-bar__inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .notice-hero-bar__stats { display: flex; gap: 2rem; flex-wrap: wrap; }
+    .notice-hero-bar__stat-item { text-align: center; }
+    .notice-hero-bar__stat-num   { font-size: 1.8rem; font-weight: 800; }
+    .notice-hero-bar__stat-label { font-size: .78rem; opacity: .8; text-transform: uppercase; letter-spacing: .06em; }
+
+    .notices-layout {
+      display: grid; grid-template-columns: 280px 1fr; gap: 2rem; align-items: start;
+    }
+    .filter-panel {
+      background: var(--white); border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm); padding: 1.5rem;
+      position: sticky; top: calc(var(--navbar-h) + 1rem);
+    }
+    .filter-panel__title { font-weight: 700; font-size: 1rem; margin-bottom: 1.2rem; color: var(--gray-700); }
+    .filter-option {
+      display: flex; align-items: center; gap: .6rem;
+      padding: .5rem .7rem; border-radius: 6px;
+      cursor: pointer; transition: var(--transition); font-size: .88rem;
+    }
+    .filter-option:hover { background: var(--gray-100); }
+    .filter-option.active { background: #FFF0F0; color: var(--red); font-weight: 600; }
+    .filter-option__count {
+      margin-left: auto; background: var(--gray-200); color: var(--gray-700);
+      border-radius: 20px; padding: .1rem .5rem; font-size: .72rem; font-weight: 700;
+    }
+    .filter-option.active .filter-option__count { background: var(--red); color: var(--white); }
+
+    .notice-list-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 1rem; flex-wrap: wrap; gap: .7rem;
+    }
+    .view-toggle { display: flex; background: var(--gray-100); border-radius: 8px; padding: .2rem; gap: .2rem; }
+    .view-btn { padding: .4rem .7rem; border-radius: 6px; font-size: .85rem; transition: var(--transition); }
+    .view-btn.active { background: var(--white); box-shadow: var(--shadow-sm); color: var(--red); }
+
+    /* List view */
+    .notice-list-item {
+      background: var(--white); border-radius: var(--radius);
+      box-shadow: var(--shadow-sm); padding: 1rem 1.2rem;
+      display: flex; gap: 1rem; align-items: flex-start;
+      border-left: 4px solid var(--red); margin-bottom: .7rem;
+      transition: var(--transition);
+    }
+    .notice-list-item:hover { transform: translateX(5px); box-shadow: var(--shadow-md); }
+    .notice-list-item--green { border-left-color: var(--green); }
+    .notice-list-item__icon { font-size: 1.5rem; flex-shrink: 0; margin-top: .1rem; }
+    .notice-list-item__content { flex: 1; }
+    .notice-list-item__title { font-weight: 700; margin-bottom: .2rem; font-size: .95rem; }
+    .notice-list-item__meta  { font-size: .78rem; color: var(--gray-600); display: flex; gap: .8rem; flex-wrap: wrap; }
+    .notice-list-item__actions { display: flex; flex-direction: column; gap: .3rem; align-items: flex-end; }
+
+    @media (max-width: 768px) {
+      .notices-layout { grid-template-columns: 1fr; }
+      .filter-panel { position: static; }
+    }
+  </style>
+</head>
+<body>
+<div id="navbarMount"></div>
+
+<!-- Hero -->
+<div class="page-hero">
+  <div class="page-hero__content container">
+    <h1>Notice & Download Centre</h1>
+    <p>All school notices, assignments and documents in one place</p>
+  </div>
+</div>
+
+<!-- Stats Bar -->
+<div class="notice-hero-bar">
+  <div class="notice-hero-bar__inner container">
+    <div class="notice-hero-bar__stats">
+      <div class="notice-hero-bar__stat-item">
+        <div class="notice-hero-bar__stat-num" id="totalNoticesCount">6</div>
+        <div class="notice-hero-bar__stat-label">Total Notices</div>
+      </div>
+      <div class="notice-hero-bar__stat-item">
+        <div class="notice-hero-bar__stat-num" id="urgentCount">3</div>
+        <div class="notice-hero-bar__stat-label">Urgent</div>
+      </div>
+      <div class="notice-hero-bar__stat-item">
+        <div class="notice-hero-bar__stat-num" id="mainCount">0</div>
+        <div class="notice-hero-bar__stat-label">Main Campus</div>
+      </div>
+      <div class="notice-hero-bar__stat-item">
+        <div class="notice-hero-bar__stat-num" id="greenCount">0</div>
+        <div class="notice-hero-bar__stat-label">Green Campus</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:.8rem;align-items:center;">
+      <div class="security-indicator" style="background:rgba(255,255,255,.15);">🔒 Secure Downloads</div>
+      <a href="login.html" class="btn btn-outline-white btn-sm">Login for Full Access</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ MAIN LAYOUT ═══════════ -->
+<section class="section" id="notices-main">
+  <div class="container">
+    <div class="notices-layout">
+
+      <!-- Filter Panel -->
+      <aside>
+        <div class="filter-panel">
+          <div class="filter-panel__title">🔍 Filter Notices</div>
+
+          <!-- Search -->
+          <div class="form-group">
+            <input type="search" class="form-control" id="globalSearch"
+                   placeholder="Search notices..." oninput="renderNotices()">
+          </div>
+
+          <!-- Campus Filter -->
+          <div style="margin-bottom:1rem;">
+            <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--gray-600);margin-bottom:.5rem;">Campus</div>
+            <div class="filter-option active" data-filter="campus" data-value="all" onclick="setFilter('campus','all',this)">
+              🏫 All Campuses
+              <span class="filter-option__count" id="countAll">6</span>
+            </div>
+            <div class="filter-option" data-filter="campus" data-value="Main Campus" onclick="setFilter('campus','Main Campus',this)">
+              🏫 Main Campus
+              <span class="filter-option__count" id="countMain">0</span>
+            </div>
+            <div class="filter-option" data-filter="campus" data-value="Green Campus" onclick="setFilter('campus','Green Campus',this)">
+              🌿 Green Campus
+              <span class="filter-option__count" id="countGreen">0</span>
+            </div>
+          </div>
+
+          <!-- Type Filter -->
+          <div style="margin-bottom:1rem;">
+            <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--gray-600);margin-bottom:.5rem;">Type</div>
+            <div class="filter-option" data-filter="type" data-value="all" onclick="setFilter('type','all',this)">
+              📋 All Types <span class="filter-option__count">6</span>
+            </div>
+            <div class="filter-option" data-filter="type" data-value="Exam" onclick="setFilter('type','Exam',this)">
+              📝 Exams <span class="filter-option__count" id="countExam">0</span>
+            </div>
+            <div class="filter-option" data-filter="type" data-value="Assignment" onclick="setFilter('type','Assignment',this)">
+              📋 Assignments <span class="filter-option__count" id="countAssignment">0</span>
+            </div>
+            <div class="filter-option" data-filter="type" data-value="Sports" onclick="setFilter('type','Sports',this)">
+              ⚽ Sports <span class="filter-option__count" id="countSports">0</span>
+            </div>
+            <div class="filter-option" data-filter="type" data-value="Fee" onclick="setFilter('type','Fee',this)">
+              💰 Fee Notices <span class="filter-option__count" id="countFee">0</span>
+            </div>
+            <div class="filter-option" data-filter="type" data-value="Event" onclick="setFilter('type','Event',this)">
+              🎉 Events <span class="filter-option__count" id="countEvent">0</span>
+            </div>
+          </div>
+
+          <!-- Class Filter -->
+          <div style="margin-bottom:1rem;">
+            <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--gray-600);margin-bottom:.5rem;">Class</div>
+            <select class="form-control form-select" id="classFilter" onchange="renderNotices()" style="font-size:.85rem;">
+              <option value="all">All Classes</option>
+              <option value="S1">Senior One</option>
+              <option value="S2">Senior Two</option>
+              <option value="S3">Senior Three</option>
+              <option value="S4">Senior Four</option>
+              <option value="S5">Senior Five</option>
+              <option value="S6">Senior Six</option>
+            </select>
+          </div>
+
+          <!-- Priority Filter -->
+          <div>
+            <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--gray-600);margin-bottom:.5rem;">Priority</div>
+            <select class="form-control form-select" id="priorityFilter" onchange="renderNotices()" style="font-size:.85rem;">
+              <option value="all">All Priorities</option>
+              <option value="high">Urgent Only</option>
+              <option value="medium">Normal Only</option>
+            </select>
+          </div>
+
+          <div style="margin-top:1.2rem;">
+            <button class="btn btn-outline" style="width:100%;justify-content:center;" onclick="clearFilters()">🔄 Clear Filters</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Notices Panel -->
+      <div>
+        <!-- Toolbar -->
+        <div class="notice-list-header">
+          <div>
+            <strong id="resultsLabel">Showing 6 notices</strong>
+          </div>
+          <div style="display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;">
+            <select class="filter-bar__select" id="sortFilter" onchange="renderNotices()" style="font-size:.85rem;">
+              <option value="date-desc">Newest First</option>
+              <option value="date-asc">Oldest First</option>
+              <option value="priority">By Priority</option>
+              <option value="type">By Type</option>
+            </select>
+            <div class="view-toggle">
+              <button class="view-btn active" id="btnGrid" onclick="setView('grid')">⊞ Grid</button>
+              <button class="view-btn" id="btnList" onclick="setView('list')">☰ List</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Urgent Banner -->
+        <div class="alert alert-danger" id="urgentBanner" style="margin-bottom:1rem;">
+          <span class="alert-icon">🚨</span>
+          <span><strong>Urgent Notices:</strong> Mid-Term Exam Schedule, UNEB Mock Registration, Fee Reminder – check below.</span>
+        </div>
+
+        <!-- Notices Output -->
+        <div id="noticesOutput"></div>
+        <div id="noResultsMsg" style="display:none;text-align:center;padding:3rem;color:var(--gray-600);">
+          <div style="font-size:3rem;margin-bottom:.7rem;">🔍</div>
+          <strong>No notices found</strong>
+          <p style="margin-top:.3rem;">Try different filter criteria</p>
+          <button class="btn btn-outline" onclick="clearFilters()" style="margin-top:.8rem;">Clear Filters</button>
+        </div>
+
+        <!-- Load More -->
+        <div style="text-align:center;margin-top:1.5rem;" id="loadMoreArea" style="display:none;">
+          <button class="btn btn-outline btn-lg" onclick="loadMoreFromAPI()">📋 Load More Notices</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- UNEB Section -->
+<section class="section section--green">
+  <div class="container" style="text-align:center;">
+    <h2 class="section-title" style="color:var(--white);">UNEB Results Portal</h2>
+    <p style="opacity:.85;max-width:600px;margin:0 auto 1.5rem;line-height:1.7;">
+      Check official Uganda Certificate of Education (UCE) and Uganda Advanced Certificate of Education (UACE)
+      results directly on the UNEB portal. Use your registration number to access your results.
+    </p>
+    <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
+      <a href="https://www.uneb.ac.ug" target="_blank" rel="noopener" class="btn btn-lg btn-outline-white">🔗 UNEB Official Portal</a>
+      <a href="about.html#achievements" class="btn btn-lg" style="background:#FFD700;color:#1a1a1a;border-color:#FFD700;">📊 JCSS Performance</a>
+    </div>
+  </div>
+</section>
+
+<!-- Notice Detail Modal -->
+<div class="modal-overlay" id="noticeModal">
+  <div class="modal">
+    <div class="modal__header">
+      <div class="modal__title" id="noticeModalTitle"></div>
+      <button class="modal__close" onclick="closeModal('noticeModal')">✕</button>
+    </div>
+    <div class="modal__body" id="noticeModalBody"></div>
+    <div class="modal__footer">
+      <button class="btn btn-outline" onclick="closeModal('noticeModal')">Close</button>
+      <button class="btn btn-secondary" onclick="showToast('Download requires login for full access','info')">📥 Download</button>
+    </div>
+  </div>
+</div>
+
+<button class="scroll-top">↑</button>
+<div id="footerMount"></div>
+
+<script src="js/core.js"></script>
+<script>
+  buildNavbar('notices');
+  buildFooter();
+
+  let currentFilters = { campus: 'all', type: 'all', class: 'all', priority: 'all', search: '' };
+  let currentView = 'grid';
+  let allNotices = [...DEMO_NOTICES];
+
+  // Load from API
+  async function loadAPINotices() {
+    try {
+      const data = await API.get('notices', { limit: 50 });
+      if (data.data && data.data.length > 0) {
+        allNotices = [...data.data, ...DEMO_NOTICES];
+      }
+    } catch(e) {}
+    updateCounts();
+    renderNotices();
+  }
+
+  function updateCounts() {
+    document.getElementById('totalNoticesCount').textContent = allNotices.length;
+    document.getElementById('urgentCount').textContent       = allNotices.filter(n => n.priority === 'high').length;
+    document.getElementById('mainCount').textContent         = allNotices.filter(n => n.campus === 'Main Campus' || n.campus === 'Both').length;
+    document.getElementById('greenCount').textContent        = allNotices.filter(n => n.campus === 'Green Campus' || n.campus === 'Both').length;
+
+    document.getElementById('countAll').textContent        = allNotices.length;
+    document.getElementById('countMain').textContent       = allNotices.filter(n => n.campus === 'Main Campus').length;
+    document.getElementById('countGreen').textContent      = allNotices.filter(n => n.campus === 'Green Campus').length;
+    document.getElementById('countExam').textContent       = allNotices.filter(n => n.type === 'Exam').length;
+    document.getElementById('countAssignment').textContent = allNotices.filter(n => n.type === 'Assignment').length;
+    document.getElementById('countSports').textContent     = allNotices.filter(n => n.type === 'Sports').length;
+    document.getElementById('countFee').textContent        = allNotices.filter(n => n.type === 'Fee').length;
+    document.getElementById('countEvent').textContent      = allNotices.filter(n => n.type === 'Event').length;
+  }
+
+  function setFilter(type, value, el) {
+    currentFilters[type] = value;
+    // Update active class within same filter group
+    el.closest('div').querySelectorAll('.filter-option').forEach(f => f.classList.remove('active'));
+    el.classList.add('active');
+    renderNotices();
+  }
+
+  function clearFilters() {
+    currentFilters = { campus: 'all', type: 'all', class: 'all', priority: 'all', search: '' };
+    document.getElementById('globalSearch').value   = '';
+    document.getElementById('classFilter').value    = 'all';
+    document.getElementById('priorityFilter').value = 'all';
+    document.getElementById('sortFilter').value     = 'date-desc';
+    document.querySelectorAll('.filter-option').forEach(f => f.classList.remove('active'));
+    document.querySelectorAll('[data-value="all"]').forEach(f => f.classList.add('active'));
+    renderNotices();
+  }
+
+  function setView(view) {
+    currentView = view;
+    document.getElementById('btnGrid').classList.toggle('active', view === 'grid');
+    document.getElementById('btnList').classList.toggle('active', view === 'list');
+    renderNotices();
+  }
+
+  function renderNotices() {
+    const search   = document.getElementById('globalSearch').value;
+    const cls      = document.getElementById('classFilter').value;
+    const priority = document.getElementById('priorityFilter').value;
+    const sort     = document.getElementById('sortFilter').value;
+
+    let filtered = [...allNotices];
+
+    // Campus filter
+    if (currentFilters.campus !== 'all') {
+      filtered = filtered.filter(n => n.campus === currentFilters.campus || n.campus === 'Both');
+    }
+    // Type filter
+    if (currentFilters.type !== 'all') {
+      filtered = filtered.filter(n => n.type === currentFilters.type);
+    }
+    // Class filter
+    if (cls !== 'all') filtered = filtered.filter(n => n.class === cls || n.class === 'All');
+    // Priority filter
+    if (priority !== 'all') filtered = filtered.filter(n => n.priority === priority);
+    // Search
+    if (search) {
+      const q = search.toLowerCase();
+      filtered = filtered.filter(n =>
+        n.title.toLowerCase().includes(q) ||
+        (n.content || '').toLowerCase().includes(q) ||
+        (n.author || '').toLowerCase().includes(q)
+      );
+    }
+
+    // Sort
+    if (sort === 'date-desc') filtered.sort((a,b) => new Date(b.date) - new Date(a.date));
+    if (sort === 'date-asc')  filtered.sort((a,b) => new Date(a.date) - new Date(b.date));
+    if (sort === 'priority')  filtered.sort((a,b) => (a.priority === 'high' ? 0 : 1) - (b.priority === 'high' ? 0 : 1));
+    if (sort === 'type')      filtered.sort((a,b) => a.type.localeCompare(b.type));
+
+    const output = document.getElementById('noticesOutput');
+    const noMsg  = document.getElementById('noResultsMsg');
+
+    document.getElementById('resultsLabel').textContent = `Showing ${filtered.length} notice${filtered.length !== 1 ? 's' : ''}`;
+
+    if (filtered.length === 0) {
+      output.innerHTML = '';
+      noMsg.style.display = 'block';
+      return;
+    }
+    noMsg.style.display = 'none';
+
+    if (currentView === 'grid') {
+      output.className = 'grid-auto';
+      output.innerHTML = filtered.map(n => CardGenerator.generateNoticeCard(n)).join('');
+    } else {
+      output.className = '';
+      output.innerHTML = filtered.map(n => {
+        const typeIcons = { Exam:'📝', Assignment:'📋', Sports:'⚽', Fee:'💰', Event:'🎉', Notice:'📢' };
+        const icon = typeIcons[n.type] || '📋';
+        const isGreen = n.campus === 'Green Campus';
+        return `
+          <div class="notice-list-item ${isGreen ? 'notice-list-item--green' : ''}">
+            <span class="notice-list-item__icon">${icon}</span>
+            <div class="notice-list-item__content">
+              <div class="notice-list-item__title">${n.title}</div>
+              <div class="notice-list-item__meta">
+                <span class="badge badge-${isGreen ? 'green' : 'red'}">${n.campus}</span>
+                <span>📅 ${formatDate(n.date)}</span>
+                <span>👤 ${n.author}</span>
+                <span>🏷️ ${n.type}</span>
+                ${n.class !== 'All' ? `<span>📚 ${n.class}</span>` : ''}
+              </div>
+            </div>
+            <div class="notice-list-item__actions">
+              <span class="badge badge-${n.priority === 'high' ? 'red' : 'yellow'}">${n.priority}</span>
+              <button class="btn btn-sm btn-outline" onclick="showNoticeDetail('${n.id}')">View</button>
+              <button class="btn btn-sm btn-secondary" onclick="downloadNotice('${n.id}')">📥</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+  }
+
+  async function loadMoreFromAPI() {
+    showToast('Loading more notices...', 'info');
+    try {
+      const data = await API.get('notices', { page: 2, limit: 10 });
+      if (data.data && data.data.length > 0) {
+        allNotices = [...allNotices, ...data.data];
+        renderNotices();
+        showToast(`Loaded ${data.data.length} more notices`, 'success');
+      } else {
+        showToast('No more notices available', 'info');
+      }
+    } catch(e) {
+      showToast('Could not load more at this time', 'error');
+    }
+  }
+
+  /* ── Init ── */
+  loadAPINotices();
+</script>
+</body>
+</html>

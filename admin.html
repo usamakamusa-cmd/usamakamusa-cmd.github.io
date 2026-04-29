@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Admin Dashboard – JICOMP Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .admin-stat{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:1.3rem;display:flex;align-items:center;gap:1rem;transition:var(--transition);}
+    .admin-stat:hover{box-shadow:var(--shadow-md);}
+    .admin-stat__icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;}
+    .admin-stat__num{font-size:2rem;font-weight:900;color:var(--gray-900);line-height:1;}
+    .admin-stat__lbl{font-size:.78rem;color:var(--gray-500);font-weight:500;margin-top:.2rem;}
+    .data-table{width:100%;border-collapse:collapse;font-size:.87rem;}
+    .data-table th{background:var(--gray-100);padding:.75rem 1rem;font-weight:700;text-align:left;color:var(--gray-700);border-bottom:2px solid var(--gray-200);}
+    .data-table td{padding:.7rem 1rem;border-bottom:1px solid var(--gray-200);vertical-align:middle;}
+    .data-table tr:hover td{background:var(--blue-pale);}
+    .data-table tr:last-child td{border-bottom:none;}
+    .action-btn{padding:.3rem .7rem;border-radius:6px;font-size:.75rem;font-weight:700;cursor:pointer;border:none;transition:var(--transition);}
+    .action-btn--approve{background:#E8FFF0;color:#00AA44;}
+    .action-btn--reject{background:#FFE0E0;color:var(--red);}
+    .action-btn--view{background:var(--blue-pale);color:var(--blue);}
+    .action-btn--reply{background:var(--yellow-light);color:var(--yellow-dark);}
+    .action-btn--delete{background:#FFE0E0;color:var(--red);}
+    .action-btn--edit{background:var(--gray-100);color:var(--gray-700);}
+    .msg-thread{border:1px solid var(--gray-200);border-radius:10px;overflow:hidden;}
+    .msg-thread__original{padding:1rem;background:var(--gray-50);}
+    .msg-thread__replies{display:flex;flex-direction:column;gap:.5rem;padding:.8rem;}
+    .msg-bubble{padding:.7rem 1rem;border-radius:10px;max-width:85%;}
+    .msg-bubble--admin{background:var(--blue);color:#fff;align-self:flex-end;}
+    .msg-bubble--user{background:var(--gray-100);color:var(--gray-900);}
+    .filter-select{padding:.4rem .8rem;border-radius:8px;font-size:.82rem;border:2px solid var(--gray-200);font-weight:600;background:var(--white);cursor:pointer;}
+    .panel-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:.8rem;}
+    .panel-title{font-weight:800;font-size:1.15rem;color:var(--gray-900);}
+    .user-row-role{padding:.25rem .65rem;border-radius:20px;font-size:.72rem;font-weight:700;text-transform:uppercase;}
+    .role-student{background:var(--blue-pale);color:var(--blue);}
+    .role-teacher{background:#FFF0F0;color:var(--red);}
+    .role-admin{background:var(--gray-100);color:var(--gray-700);}
+    .chart-wrap{height:280px;position:relative;}
+  </style>
+</head>
+<body>
+<div id="navMount"></div>
+
+<div class="dash-layout">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__user">
+     
+      <div class="sidebar__uname" id="sidebarName">Administrator</div>
+      <div class="sidebar__urole">Admin · Both Campuses</div>
+    </div>
+    <nav class="sidebar__nav">
+      <div class="sidebar__section">Dashboard</div>
+      <a href="#" onclick="showPanel('overview')" id="nav-overview" class="active"><span class="ico"></span> Overview</a>
+      <a href="#" onclick="showPanel('messages')" id="nav-messages"><span class="ico"></span> Messages <span id="unreadBadge" class="badge badge-red" style="margin-left:auto;display:none;">0</span></a>
+      <a href="#" onclick="showPanel('testimonials')" id="nav-testimonials"><span class="ico"></span> Testimonials</a>
+      <div class="sidebar__section">Management</div>
+      <a href="#" onclick="showPanel('users')" id="nav-users"><span class="ico"></span> Users</a>
+      <a href="#" onclick="showPanel('notices')" id="nav-notices"><span class="ico"></span> Notices</a>
+      <a href="#" onclick="showPanel('termdates')" id="nav-termdates"><span class="ico"></span> Term Dates</a>
+      <a href="#" onclick="showPanel('workmanage')" id="nav-workmanage"><span class="ico"></span> Work Uploads</a>
+      <div class="sidebar__section">School</div>
+      <a href="index.html"><span class="ico"></span> School Website</a>
+      <a href="https://www.uneb.ac.ug" target="_blank"><span class="ico"></span> UNEB ↗</a>
+      <a href="#" onclick="Auth.logout()"><span class="ico"></span> Logout</a>
+    </nav>
+  </aside>
+
+  <main class="dash-main">
+    <div class="dash-topbar">
+      <div style="display:flex;align-items:center;gap:.8rem;">
+        <div class="dash-topbar__title" id="topbarTitle">Admin Dashboard</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:.8rem;">
+        <span class="badge badge-blue">Both Campuses</span>
+        <a href="index.html" class="btn btn-sm btn-outline">Website</a>
+        <button class="btn btn-sm" style="background:#FFE0E0;color:var(--red);" onclick="Auth.logout()">Logout</button>
+      </div>
+    </div>
+
+    <div class="dash-content">
+
+      <!-- ═══ OVERVIEW ═══ -->
+      <div id="panel-overview">
+        <!-- Stat row -->
+        <div class="grid-4" style="gap:1rem;margin-bottom:1.5rem;" id="adminStats">
+          <div class="admin-stat"><div class="admin-stat__icon" style="background:#E0F4FF;"></div><div><div class="admin-stat__num" id="statMsgs">0</div><div class="admin-stat__lbl">Total Messages</div></div></div>
+          <div class="admin-stat"><div class="admin-stat__icon" style="background:#FFE0E0;"></div><div><div class="admin-stat__num" id="statPending">0</div><div class="admin-stat__lbl">Pending Testimonials</div></div></div>
+          <div class="admin-stat"><div class="admin-stat__icon" style="background:#FFF8E0;"></div><div><div class="admin-stat__num" id="statUploads">0</div><div class="admin-stat__lbl">Work Uploads</div></div></div>
+          <div class="admin-stat"><div class="admin-stat__icon" style="background:#E0FFE8;"></div><div><div class="admin-stat__num" id="statNotices">0</div><div class="admin-stat__lbl">Active Notices</div></div></div>
+        </div>
+
+        <!-- Charts row -->
+        <div class="grid-2" style="gap:1.5rem;margin-bottom:1.5rem;">
+          <div class="widget">
+            <div class="widget__hd"><div class="widget__title">Enrolment by Level</div></div>
+            <div class="widget__bd"><div class="chart-wrap"><canvas id="enrolChart"></canvas></div></div>
+          </div>
+          <div class="widget">
+            <div class="widget__hd"><div class="widget__title">Campus Comparison</div></div>
+            <div class="widget__bd"><div class="chart-wrap"><canvas id="campusChart"></canvas></div></div>
+          </div>
+        </div>
+
+        <!-- Quick Action row -->
+        <div class="widget">
+          <div class="widget__hd"><div class="widget__title">Quick Actions</div></div>
+          <div class="widget__bd">
+            <div style="display:flex;gap:.8rem;flex-wrap:wrap;">
+              <button onclick="showPanel('messages')" class="btn btn-primary">View Messages</button>
+              <button onclick="showPanel('testimonials')" class="btn btn-yellow">Approve Testimonials</button>
+              <button onclick="showPanel('notices')" class="btn btn-outline">Post Notice</button>
+              <button onclick="showPanel('users')" class="btn btn-outline">Manage Users</button>
+              <button onclick="showPanel('termdates')" class="btn btn-outline">Edit Term Dates</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="grid-2" style="gap:1.5rem;margin-top:1.5rem;">
+          <div class="widget">
+            <div class="widget__hd"><div class="widget__title">Recent Messages</div><button class="btn btn-sm btn-primary" onclick="showPanel('messages')">View All</button></div>
+            <div class="widget__bd" id="recentMsgsWidget"><div style="text-align:center;padding:1.5rem;color:var(--gray-500);">⏳ Loading...</div></div>
+          </div>
+          <div class="widget">
+            <div class="widget__hd"><div class="widget__title">Pending Testimonials</div><button class="btn btn-sm btn-primary" onclick="showPanel('testimonials')">Review All</button></div>
+            <div class="widget__bd" id="pendingTestiWidget"><div style="text-align:center;padding:1.5rem;color:var(--gray-500);">⏳ Loading...</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ MESSAGES ═══ -->
+      <div id="panel-messages" style="display:none;">
+        <div class="panel-header">
+          <div class="panel-title">Messages from Parents & Students</div>
+          <div style="display:flex;gap:.5rem;">
+            <select id="mfStatus" class="filter-select" onchange="loadMessages()">
+              <option value="">All Messages</option>
+              <option value="unread">Unread</option>
+              <option value="read">Read</option>
+              <option value="replied">Replied</option>
+            </select>
+            <select id="mfCampus" class="filter-select" onchange="loadMessages()">
+              <option>Main Campus</option>
+              <option>Green Campus</option>
+              <option>Both / General</option>
+            </select>
+          </div>
+        </div>
+        <div id="messagesContainer"><div style="text-align:center;padding:3rem;color:var(--gray-500);">⏳ Loading messages...</div></div>
+      </div>
+
+      <!-- ═══ TESTIMONIALS ═══ -->
+      <div id="panel-testimonials" style="display:none;">
+        <div class="panel-header">
+          <div class="panel-title">Testimonials – Admin Review</div>
+          <select id="tfStatus" class="filter-select" onchange="loadAdminTestimonials()">
+            <option value="pending">Pending Approval</option>
+            <option value="approved">Approved</option>
+            <option value="all">All</option>
+          </select>
+        </div>
+        <div id="adminTestiContainer"><div style="text-align:center;padding:3rem;color:var(--gray-500);">⏳ Loading...</div></div>
+      </div>
+
+      <!-- ═══ USERS ═══ -->
+      <div id="panel-users" style="display:none;">
+        <div class="panel-header">
+          <div class="panel-title">User Management</div>
+          <button class="btn btn-primary" onclick="openAddUserModal()">Add User</button>
+        </div>
+        <div class="alert alert-warning" style="margin-bottom:1rem;">
+          <span></span><div>User accounts below are session-based for this demo. In production, connect to a secure backend authentication system. Passwords shown here are for demo purposes only.</div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Name</th><th>Role</th><th>Campus</th><th>Username</th><th>Class/Subject</th><th>Actions</th></tr></thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ═══ NOTICES ═══ -->
+      <div id="panel-notices" style="display:none;">
+        <div class="panel-header">
+          <div class="panel-title">School Notices</div>
+        </div>
+        <div class="widget" style="margin-bottom:1.5rem;">
+          <div class="widget__hd"><div class="widget__title">Post New Notice</div></div>
+          <div class="widget__bd">
+            <form id="adminNoticeForm" onsubmit="postAdminNotice(event)">
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1rem;">
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label">Campus</label>
+                  <select id="anCampus" class="form-control">
+                    <option value="Both">Both Campuses</option>
+                    <option value="Main Campus">Main Campus</option>
+                    <option value="Green Campus">Green Campus</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label">Type</label>
+                  <select id="anType" class="form-control">
+                    <option>General</option><option>Academic</option><option>Urgent</option><option>Fees</option><option>Events</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label">Priority</label>
+                  <select id="anPriority" class="form-control">
+                    <option value="normal">Normal</option>
+                    <option value="urgent">Urgent</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Title *</label>
+                <input type="text" id="anTitle" class="form-control" placeholder="Notice title" required maxlength="200">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Content *</label>
+                <textarea id="anContent" class="form-control" rows="4" placeholder="Notice details..." required maxlength="1000"></textarea>
+              </div>
+              <div id="anMsg" style="display:none;margin-bottom:1rem;"></div>
+              <button type="submit" id="anBtn" class="btn btn-primary">Post Notice</button>
+            </form>
+          </div>
+        </div>
+        <h4 style="font-weight:800;color:var(--gray-700);margin-bottom:1rem;">All Posted Notices</h4>
+        <div id="adminNoticesContainer"><div style="text-align:center;padding:2rem;color:var(--gray-500);">⏳ Loading...</div></div>
+      </div>
+
+      <!-- ═══ TERM DATES ═══ -->
+      <div id="panel-termdates" style="display:none;">
+        <div class="panel-title" style="margin-bottom:1.5rem;">Edit Term Dates</div>
+        <div class="alert alert-info" style="margin-bottom:1.5rem;"><span></span><div>Update term dates here to automatically update the Join Us page. Changes take effect immediately.</div></div>
+        <div class="widget" style="margin-bottom:1.5rem;">
+          <div class="widget__hd"><div class="widget__title">Add / Update Term</div></div>
+          <div class="widget__bd">
+            <form id="termForm" onsubmit="saveTerm(event)">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                <div class="form-group"><label class="form-label">Term Label *</label><input type="text" id="tdTerm" class="form-control" placeholder="e.g. Term I 2026" required></div>
+               <!----<div class="form-group"><label class="form-label">Color (CSS)</label><input type="text" id="tdColor" class="form-control" placeholder="var(--blue-dark)" value="var(--blue-dark)"></div>-->
+                <div class="form-group"><label class="form-label">Reporting Date *</label><input type="text" id="tdReporting" class="form-control" placeholder="e.g. 5 February 2026" required></div>
+                <div class="form-group"><label class="form-label">Term End Date</label><input type="text" id="tdEnd" class="form-control" placeholder="e.g. 25 April 2026"></div>
+                <div class="form-group"><label class="form-label">Visitation Day</label><input type="text" id="tdVisit" class="form-control" placeholder="e.g. 22 March 2026"></div>
+                <div class="form-group"><label class="form-label">Holiday Period</label><input type="text" id="tdHoliday" class="form-control" placeholder="e.g. 26 April – 4 May 2026"></div>
+              </div>
+              <div id="tdMsg" style="display:none;margin-bottom:1rem;"></div>
+              <button type="submit" id="tdBtn" class="btn btn-primary">Save Term</button>
+            </form>
+          </div>
+        </div>
+        <h4 style="font-weight:800;color:var(--gray-700);margin-bottom:1rem;">Saved Term Dates</h4>
+        <div id="termDatesContainer"><div style="text-align:center;padding:2rem;color:var(--gray-500);">⏳ Loading...</div></div>
+      </div>
+
+      <!-- ═══ WORK UPLOADS ═══ -->
+      <div id="panel-workmanage" style="display:none;">
+        <div class="panel-header">
+          <div class="panel-title"> All Work Uploads</div>
+          <div style="display:flex;gap:.5rem;">
+            <select id="wmCampus" class="filter-select" onchange="loadAllWork()">
+              <option value="">All Campuses</option><option>Main Campus</option><option>Green Campus</option>
+            </select>
+            <select id="wmClass" class="filter-select" onchange="loadAllWork()">
+              <option value="">All Classes</option><option value="S1">S.1</option><option value="S2">S.2</option><option value="S3">S.3</option><option value="S4">S.4</option><option value="S5">S.5</option><option value="S6">S.6</option>
+            </select>
+          </div>
+        </div>
+        <div id="allWorkContainer"><div style="text-align:center;padding:3rem;color:var(--gray-500);">⏳ Loading...</div></div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- Reply Modal -->
+<div class="modal-overlay" id="replyModal">
+  <div class="modal" style="max-width:600px;">
+    <div class="modal__header">
+      <div class="modal__title">Reply to Message</div>
+      <button class="modal__close" onclick="closeModal('replyModal')">✕</button>
+    </div>
+    <div class="modal__body">
+      <div id="originalMsgView" style="background:var(--gray-50);border-radius:10px;padding:1.2rem;margin-bottom:1.2rem;font-size:.88rem;color:var(--gray-700);"></div>
+      <div class="form-group">
+        <label class="form-label">Your Reply</label>
+        <textarea id="replyText" class="form-control" rows="5" placeholder="Type your reply here..." maxlength="1000"></textarea>
+      </div>
+      <input type="hidden" id="replyMsgId">
+    </div>
+    <div class="modal__footer">
+      <button class="btn btn-outline" onclick="closeModal('replyModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="sendReply()"> Send Reply</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add User Modal -->
+<div class="modal-overlay" id="addUserModal">
+  <div class="modal">
+    <div class="modal__header">
+      <div class="modal__title"> Register New User</div>
+      <button class="modal__close" onclick="closeModal('addUserModal')">✕</button>
+    </div>
+    <div class="modal__body">
+      <div class="alert alert-warning"><span></span><div>In this demo, new users are stored in the browser session only. In production, connect to a secure user management backend.</div></div>
+      <div class="form-group"><label class="form-label">Full Name *</label><input type="text" id="nuName" class="form-control" required></div>
+      <div class="form-group"><label class="form-label">Username *</label><input type="text" id="nuUsername" class="form-control" required></div>
+      <div class="form-group"><label class="form-label">Role *</label>
+        <select id="nuRole" class="form-control">
+          <option value="student">Student</option><option value="teacher">Teacher</option><option value="admin">Admin</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Campus *</label>
+        <select id="nuCampus" class="form-control">
+          <option value="Main Campus">Main Campus</option><option value="Green Campus">Green Campus</option><option value="Both">Both</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Class / Subject</label><input type="text" id="nuClassSubj" class="form-control" placeholder="e.g. S4A or Mathematics"></div>
+    </div>
+    <div class="modal__footer">
+      <button class="btn btn-outline" onclick="closeModal('addUserModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="addUser()">Register User</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/core.js"></script>
+<script>
+  const sess = Auth.requireAuth(['admin']);
+
+  function showPanel(id){
+    const panels=['overview','messages','testimonials','users','notices','termdates','workmanage'];
+    panels.forEach(p=>{
+      document.getElementById('panel-'+p).style.display=p===id?'block':'none';
+      document.getElementById('nav-'+p)?.classList.toggle('active',p===id);
+    });
+    const titles={overview:'Admin Dashboard',messages:'Messages',testimonials:'Testimonials',users:'User Management',notices:'Notices',termdates:'Term Dates',workmanage:'Work Uploads'};
+    document.getElementById('topbarTitle').textContent=titles[id]||id;
+    if(id==='messages') loadMessages();
+    if(id==='testimonials') loadAdminTestimonials();
+    if(id==='users') loadUsers();
+    if(id==='notices') loadAdminNotices();
+    if(id==='termdates') loadTermDates();
+    if(id==='workmanage') loadAllWork();
+  }
+
+  /* ── INIT CHARTS ── */
+  function initCharts(){
+    // Enrolment chart
+    new Chart(document.getElementById('enrolChart'),{
+      type:'bar',
+      data:{
+        labels:['S.1','S.2','S.3','S.4','S.5','S.6'],
+        datasets:[
+          {label:'Main Campus',data:[180,165,145,130,80,60],backgroundColor:'rgba(0,153,204,.7)',borderRadius:6},
+          {label:'Green Campus',data:[120,105,95,80,0,0],backgroundColor:'rgba(204,0,0,.5)',borderRadius:6}
+        ]
+      },
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top'}},scales:{y:{beginAtZero:true,grid:{color:'rgba(0,0,0,.05)'}}}}
+    });
+    // Campus pie
+    new Chart(document.getElementById('campusChart'),{
+      type:'doughnut',
+      data:{
+        labels:['Main Campus','Green Campus'],
+        datasets:[{data:[760,400],backgroundColor:['rgba(0,153,204,.8)','rgba(0,100,0,.7)'],borderWidth:0}]
+      },
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>`${c.label}: ${c.raw} students`}}}}
+    });
+  }
+
+  /* ── MESSAGES ── */
+  async function loadMessages(){
+    const status=document.getElementById('mfStatus').value;
+    const campus=document.getElementById('mfCampus').value;
+    const container=document.getElementById('messagesContainer');
+
+    let msgs=[];
+    try{
+      const res=await API.get('messages',{limit:100,sort:'created_at'});
+      msgs=res.data||[];
+    }catch(e){}
+
+    if(status) msgs=msgs.filter(m=>m.status===status||(status==='replied'&&m.replied));
+    if(campus) msgs=msgs.filter(m=>m.campus===campus);
+
+    document.getElementById('statMsgs').textContent=msgs.length;
+    const unread=msgs.filter(m=>m.status==='unread').length;
+    const ub=document.getElementById('unreadBadge');
+    ub.textContent=unread; ub.style.display=unread?'inline-block':'none';
+
+    if(!msgs.length){
+      container.innerHTML='<div style="text-align:center;padding:3rem;color:var(--gray-500)"><div style="font-size:2.5rem">📭</div><p>No messages yet.</p></div>';
+      return;
+    }
+
+    container.innerHTML='';
+    msgs.sort((a,b)=>(b.created_at||0)-(a.created_at||0)).forEach(m=>{
+      const card=document.createElement('div');
+      card.style.cssText='background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow-xs);padding:1.2rem;margin-bottom:.8rem;border-left:4px solid '+(m.status==='unread'?'var(--red)':'var(--blue)');
+      card.innerHTML=`
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem;">
+          <div>
+            <div style="font-weight:800;font-size:.95rem;">${sanitize(m.name||'Anonymous')} <span style="font-size:.78rem;color:var(--gray-500);">${sanitize(m.phone||'')} ${m.email?'· '+sanitize(m.email):''}</span></div>
+            <div style="font-size:.78rem;color:var(--gray-500);">🏫 ${sanitize(m.campus||'Unknown')} · 📌 ${sanitize(m.subject||'General')} · 📅 ${fmtDate(m.created_at||Date.now())}</div>
+          </div>
+          <div style="display:flex;gap:.3rem;flex-wrap:wrap;">
+            <span class="badge ${m.status==='unread'?'badge-red':m.replied?'badge-green':'badge-gray'}">${m.replied?'Replied':m.status||'unread'}</span>
+          </div>
+        </div>
+        <p style="font-size:.88rem;color:var(--gray-700);margin:.7rem 0;line-height:1.65;background:var(--gray-50);padding:.8rem;border-radius:8px;">${sanitize(m.message||'')}</p>
+        ${m.adminReply?`<div style="background:#E0F4FF;border-radius:8px;padding:.8rem;font-size:.85rem;color:var(--blue-dark);margin-bottom:.7rem;"><strong>Admin Reply:</strong> ${sanitize(m.adminReply)}</div>`:''}
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+          <button class="action-btn action-btn--reply" onclick="openReply('${m.id}','${sanitize(m.name||'')}','${sanitize(m.message||'').replace(/'/g,"\\'")}')">💬 Reply</button>
+          <button class="action-btn action-btn--view" onclick="markRead('${m.id}',this)">✅ Mark Read</button>
+          <button class="action-btn action-btn--delete" onclick="deleteMsg('${m.id}',this)">🗑️ Delete</button>
+        </div>`;
+      container.appendChild(card);
+    });
+  }
+
+  function openReply(id,name,msg){
+    document.getElementById('replyMsgId').value=id;
+    document.getElementById('originalMsgView').innerHTML=`<strong>${sanitize(name)}:</strong> "${sanitize(msg)}"`;
+    document.getElementById('replyText').value='';
+    document.getElementById('replyModal').classList.add('open');
+  }
+
+  async function sendReply(){
+    const id=document.getElementById('replyMsgId').value;
+    const reply=sanitize(document.getElementById('replyText').value);
+    if(!reply){toast('Please type a reply','warning');return;}
+    try{
+      await API.patch('messages',id,{adminReply:reply,status:'read',replied:true});
+      toast('Reply sent!','success');
+      closeModal('replyModal');
+      loadMessages();
+    }catch(e){toast('Failed to send reply','error');}
+  }
+
+  async function markRead(id,btn){
+    btn.disabled=true;
+    try{await API.patch('messages',id,{status:'read'});toast('Marked as read','success');loadMessages();}
+    catch(e){toast('Error','error');btn.disabled=false;}
+  }
+
+  async function deleteMsg(id,btn){
+    if(!confirm('Delete this message?')) return;
+    btn.disabled=true;
+    try{await API.del('messages',id);toast('Deleted','success');loadMessages();}
+    catch(e){toast('Error','error');btn.disabled=false;}
+  }
+
+  /* ── TESTIMONIALS ── */
+  async function loadAdminTestimonials(){
+    const status=document.getElementById('tfStatus').value;
+    const container=document.getElementById('adminTestiContainer');
+
+    let items=[];
+    try{
+      const res=await API.get('testimonials',{limit:100});
+      items=res.data||[];
+    }catch(e){}
+
+    if(status==='pending') items=items.filter(t=>!t.approved);
+    else if(status==='approved') items=items.filter(t=>t.approved);
+
+    document.getElementById('statPending').textContent=items.filter(t=>!t.approved).length;
+
+    if(!items.length){
+      container.innerHTML='<div style="text-align:center;padding:3rem;color:var(--gray-500)"><div style="font-size:2.5rem">✅</div><p>No pending testimonials. All caught up!</p></div>';
+      return;
+    }
+
+    container.innerHTML='';
+    items.forEach(t=>{
+      const card=document.createElement('div');
+      card.style.cssText='background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow-xs);padding:1.2rem;margin-bottom:.8rem;border-left:4px solid '+(t.approved?'var(--blue)':'var(--yellow)');
+      card.innerHTML=`
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem;">
+          <div><strong>${sanitize(t.name||'Anonymous')}</strong> <span style="font-size:.78rem;color:var(--gray-500);">${sanitize(t.category||'')} · ${sanitize(t.campus||'')} · ${sanitize(t.classYear||'')}</span></div>
+          <span class="badge ${t.approved?'badge-green':'badge-yellow'}">${t.approved?'✅ Approved':'⏳ Pending'}</span>
+        </div>
+        <p style="font-size:.88rem;color:var(--gray-700);font-style:italic;margin-bottom:.8rem;line-height:1.65;">"${sanitize(t.text||'')}"</p>
+        <div style="font-size:.78rem;color:var(--gray-500);margin-bottom:.8rem;">Current Status: ${sanitize(t.currentStatus||'')} · Rating: ${'⭐'.repeat(parseInt(t.rating)||5)} · Submitted: ${fmtDate(t.created_at||Date.now())}</div>
+        <div style="display:flex;gap:.5rem;">
+          ${!t.approved?`<button class="action-btn action-btn--approve" onclick="approveTestimony('${t.id}',true,this)">✅ Approve & Publish</button>`:''}
+          <button class="action-btn action-btn--reject" onclick="approveTestimony('${t.id}',false,this)">${t.approved?'🚫 Unpublish':'❌ Reject'}</button>
+          <button class="action-btn action-btn--delete" onclick="deleteTestimony('${t.id}',this)">🗑️ Delete</button>
+        </div>`;
+      container.appendChild(card);
+    });
+  }
+
+  async function approveTestimony(id,approve,btn){
+    btn.disabled=true; btn.textContent='Saving...';
+    try{
+      await API.patch('testimonials',id,{approved:approve});
+      toast(approve?'Testimonial approved and published!':'Testimonial unpublished','success');
+      loadAdminTestimonials();
+    }catch(e){toast('Error','error');btn.disabled=false;}
+  }
+
+  async function deleteTestimony(id,btn){
+    if(!confirm('Permanently delete this testimonial?')) return;
+    btn.disabled=true;
+    try{await API.del('testimonials',id);toast('Deleted','success');loadAdminTestimonials();}
+    catch(e){toast('Error','error');btn.disabled=false;}
+  }
+
+  /* ── USERS ── */
+  function loadUsers(){
+    const tbody=document.getElementById('usersTableBody');
+    tbody.innerHTML=MOCK_USERS.map(u=>`
+      <tr>
+        <td><strong>${sanitize(u.fullName||u.username)}</strong></td>
+        <td><span class="user-row-role role-${u.role}">${u.role}</span></td>
+        <td>${sanitize(u.campus||'')}</td>
+        <td><code style="font-size:.82rem;">${sanitize(u.username)}</code></td>
+        <td>${sanitize(u.class||u.subject||'–')}</td>
+        <td>
+          <button class="action-btn action-btn--edit" onclick="toast('User editing requires backend integration','info')">✏️ Edit</button>
+          <button class="action-btn action-btn--delete" onclick="toast('User deletion requires backend integration','warning')">🗑️</button>
+        </td>
+      </tr>`).join('');
+  }
+
+  function openAddUserModal(){
+    document.getElementById('addUserModal').classList.add('open');
+  }
+
+  function addUser(){
+    const name=document.getElementById('nuName').value.trim();
+    const username=document.getElementById('nuUsername').value.trim();
+    const role=document.getElementById('nuRole').value;
+    const campus=document.getElementById('nuCampus').value;
+    const cs=document.getElementById('nuClassSubj').value.trim();
+    if(!name||!username){toast('Please fill required fields','warning');return;}
+    const id=`USR${Date.now()}`;
+    MOCK_USERS.push({id,role,campus,username,password:'Change@First!',fullName:name,class:role==='student'?cs:'',subject:role==='teacher'?cs:'',avatar:role==='student'?'🎓':role==='teacher'?'📚':'⚙️'});
+    toast(`User "${name}" registered (session only)!`,'success');
+    closeModal('addUserModal');
+    loadUsers();
+    document.getElementById('nuName').value='';
+    document.getElementById('nuUsername').value='';
+    document.getElementById('nuClassSubj').value='';
+  }
+
+  /* ── ADMIN NOTICES ── */
+  async function loadAdminNotices(){
+    const container=document.getElementById('adminNoticesContainer');
+    let items=[];
+    try{const res=await API.get('notices',{limit:100});items=res.data||[];}catch(e){}
+    document.getElementById('statNotices').textContent=items.length;
+    if(!items.length){container.innerHTML='<p style="color:var(--gray-500);">No notices posted yet.</p>';return;}
+    container.innerHTML='<div class="table-wrap"><table class="data-table"><thead><tr><th>Title</th><th>Campus</th><th>Type</th><th>Date</th><th>Actions</th></tr></thead><tbody>'+
+      items.sort((a,b)=>(b.created_at||0)-(a.created_at||0)).map(n=>`
+        <tr>
+          <td><strong>${sanitize(n.title||'')}</strong></td>
+          <td>${sanitize(n.campus||'')}</td>
+          <td><span class="badge ${n.type==='Urgent'?'badge-red':'badge-blue'}">${sanitize(n.type||'General')}</span></td>
+          <td style="font-size:.8rem;">${fmtDate(n.created_at||Date.now())}</td>
+          <td><button class="action-btn action-btn--delete" onclick="deleteNotice('${n.id}',this)">🗑️</button></td>
+        </tr>`).join('')+'</tbody></table></div>';
+  }
+
+  async function postAdminNotice(e){
+    e.preventDefault();
+    const btn=document.getElementById('anBtn');
+    const msg=document.getElementById('anMsg');
+    btn.disabled=true; btn.textContent='Posting...';
+    const data={
+      campus:document.getElementById('anCampus').value,
+      type:document.getElementById('anType').value,
+      title:sanitize(document.getElementById('anTitle').value),
+      content:sanitize(document.getElementById('anContent').value),
+      priority:document.getElementById('anPriority').value,
+      postedBy:'Admin'
+    };
+    try{
+      await API.post('notices',data);
+      msg.style.display='block'; msg.className='alert alert-success';
+      msg.innerHTML='<span>✅</span><div>Notice posted!</div>';
+      document.getElementById('adminNoticeForm').reset();
+      loadAdminNotices();
+    }catch(err){
+      msg.style.display='block'; msg.className='alert alert-danger';
+      msg.innerHTML='<span>❌</span><div>Failed. Try again.</div>';
+    }
+    btn.disabled=false; btn.textContent='📋 Post Notice';
+  }
+
+  async function deleteNotice(id,btn){
+    if(!confirm('Delete this notice?')) return;
+    btn.disabled=true;
+    try{await API.del('notices',id);toast('Deleted','success');loadAdminNotices();}
+    catch(e){toast('Error','error');btn.disabled=false;}
+  }
+
+  /* ── TERM DATES ── */
+  async function loadTermDates(){
+    const container=document.getElementById('termDatesContainer');
+    let items=[];
+    try{const res=await API.get('term_dates',{limit:20});items=res.data||[];}catch(e){}
+    if(!items.length){container.innerHTML='<p style="color:var(--gray-500);">No custom term dates saved. Default dates are showing on the website.</p>';return;}
+    container.innerHTML='<div class="table-wrap"><table class="data-table"><thead><tr><th>Term</th><th>Reporting</th><th>End Date</th><th>Visitation</th><th>Holiday</th><th>Actions</th></tr></thead><tbody>'+
+      items.map(t=>`<tr>
+        <td><strong>${sanitize(t.term||'')}</strong></td>
+        <td>${sanitize(t.reporting||'')}</td>
+        <td>${sanitize(t.end||'')}</td>
+        <td>${sanitize(t.visitation||'')}</td>
+        <td>${sanitize(t.holiday||'')}</td>
+        <td><button class="action-btn action-btn--delete" onclick="deleteTerm('${t.id}',this)">🗑️</button></td>
+      </tr>`).join('')+'</tbody></table></div>';
+  }
+
+  async function saveTerm(e){
+    e.preventDefault();
+    const btn=document.getElementById('tdBtn');
+    btn.disabled=true; btn.textContent='Saving...';
+    const data={
+      term:sanitize(document.getElementById('tdTerm').value),
+      color:document.getElementById('tdColor').value||'var(--blue-dark)',
+      reporting:sanitize(document.getElementById('tdReporting').value),
+      end:sanitize(document.getElementById('tdEnd').value),
+      visitation:sanitize(document.getElementById('tdVisit').value),
+      holiday:sanitize(document.getElementById('tdHoliday').value),
+    };
+    try{
+      await API.post('term_dates',data);
+      toast('Term date saved!','success');
+      document.getElementById('termForm').reset();
+      document.getElementById('tdColor').value='var(--blue-dark)';
+      document.getElementById('tdMsg').style.display='none';
+      loadTermDates();
+    }catch(err){
+      document.getElementById('tdMsg').style.display='block';
+      document.getElementById('tdMsg').className='alert alert-danger';
+      document.getElementById('tdMsg').innerHTML='<span>❌</span><div>Error saving.</div>';
+    }
+    btn.disabled=false; btn.textContent='💾 Save Term';
+  }
+
+  async function deleteTerm(id,btn){
+    if(!confirm('Delete this term date?')) return;
+    btn.disabled=true;
+    try{await API.del('term_dates',id);toast('Deleted','success');loadTermDates();}
+    catch(e){toast('Error','error');}
+  }
+
+  /* ── ALL WORK ── */
+  async function loadAllWork(){
+    const campus=document.getElementById('wmCampus').value;
+    const classL=document.getElementById('wmClass').value;
+    const container=document.getElementById('allWorkContainer');
+    let items=[];
+    try{const res=await API.get('work_uploads',{limit:200});items=res.data||[];}catch(e){}
+    if(campus) items=items.filter(w=>w.campus===campus||w.campus==='Both Campuses');
+    if(classL) items=items.filter(w=>w.class_level===classL||w.class_level==='All Classes');
+    document.getElementById('statUploads').textContent=items.length;
+    if(!items.length){container.innerHTML='<div style="text-align:center;padding:3rem;color:var(--gray-500)"><p>No work uploads yet.</p></div>';return;}
+    container.innerHTML='<div class="table-wrap"><table class="data-table"><thead><tr><th>Title</th><th>Subject</th><th>Class</th><th>Campus</th><th>Teacher</th><th>Type</th><th>Date</th><th>Actions</th></tr></thead><tbody>'+
+      items.sort((a,b)=>(b.created_at||0)-(a.created_at||0)).map(w=>`
+        <tr>
+          <td><strong style="font-size:.85rem;">${sanitize((w.title||'').slice(0,50))}${(w.title||'').length>50?'…':''}</strong></td>
+          <td>${sanitize(w.subject||'')}</td>
+          <td>${sanitize(w.class_level||'')}</td>
+          <td>${sanitize(w.campus||'')}</td>
+          <td style="font-size:.82rem;">${sanitize(w.teacher||'')}</td>
+          <td><span class="badge badge-blue">${sanitize(w.type||'')}</span></td>
+          <td style="font-size:.78rem;">${fmtDate(w.created_at||Date.now())}</td>
+          <td><button class="action-btn action-btn--delete" onclick="deleteUpload('${w.id}',this)">🗑️</button></td>
+        </tr>`).join('')+'</tbody></table></div>';
+  }
+
+  async function deleteUpload(id,btn){
+    if(!confirm('Delete this upload?')) return;
+    btn.disabled=true;
+    try{await API.del('work_uploads',id);toast('Deleted','success');loadAllWork();}
+    catch(e){toast('Error','error');}
+  }
+
+  /* ── OVERVIEW WIDGET ── */
+  async function loadOverviewWidgets(){
+    // Messages widget
+    try{
+      const res=await API.get('messages',{limit:5});
+      const msgs=res.data||[];
+      document.getElementById('statMsgs').textContent=res.total||msgs.length;
+      const el=document.getElementById('recentMsgsWidget');
+      if(!msgs.length){el.innerHTML='<p style="color:var(--gray-500)">No messages yet.</p>';return;}
+      el.innerHTML=msgs.slice(0,3).map(m=>`
+        <div style="padding:.6rem 0;border-bottom:1px solid var(--gray-200);">
+          <div style="font-weight:700;font-size:.88rem;">${sanitize(m.name||'Anon')} – ${sanitize(m.subject||'General')}</div>
+          <div style="font-size:.78rem;color:var(--gray-500);">${sanitize(m.campus||'')} · ${fmtDate(m.created_at||Date.now())} · <span style="color:${m.status==='unread'?'var(--red)':'var(--gray-500)'}">${m.status||'unread'}</span></div>
+        </div>`).join('')+`<div style="text-align:center;margin-top:.8rem;"><button onclick="showPanel('messages')" class="btn btn-sm btn-primary">View All</button></div>`;
+    }catch(e){}
+
+    // Testimonials widget
+    try{
+      const res2=await API.get('testimonials',{limit:5});
+      const pending=(res2.data||[]).filter(t=>!t.approved);
+      document.getElementById('statPending').textContent=pending.length;
+      const el2=document.getElementById('pendingTestiWidget');
+      if(!pending.length){el2.innerHTML='<p style="color:var(--gray-500)">No pending testimonials. ✅</p>';return;}
+      el2.innerHTML=pending.slice(0,3).map(t=>`
+        <div style="padding:.6rem 0;border-bottom:1px solid var(--gray-200);">
+          <div style="font-weight:700;font-size:.88rem;">${sanitize(t.name||'Anonymous')}</div>
+          <div style="font-size:.78rem;color:var(--gray-500);">${sanitize(t.category||'')} · ${fmtDate(t.created_at||Date.now())}</div>
+        </div>`).join('')+`<div style="text-align:center;margin-top:.8rem;"><button onclick="showPanel('testimonials')" class="btn btn-sm btn-primary">Review All</button></div>`;
+    }catch(e){}
+  }
+
+  buildNavbar('');
+  initCharts();
+  loadOverviewWidgets();
+
+  window.addEventListener('storage', e => {
+    if(e.key !== 'jcss_new_message') return;
+    loadOverviewWidgets();
+    if(document.getElementById('panel-messages')?.style.display === 'block'){
+      loadMessages();
+    }
+  });
+</script>
+</body>
+</html>

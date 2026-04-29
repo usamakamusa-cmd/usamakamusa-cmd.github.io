@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Teacher Dashboard – JICOMP Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/css/all.min.css">
+  <style>
+    .upload-zone{border:2px dashed var(--blue);border-radius:var(--radius);padding:2.5rem;text-align:center;background:var(--blue-pale);transition:var(--transition);cursor:pointer;}
+    .upload-zone:hover{border-color:var(--blue-dark);background:#C8E9F7;}
+    .upload-zone__icon{font-size:3rem;margin-bottom:.8rem;}
+    .upload-zone__text{font-weight:700;color:var(--blue);}
+    .upload-zone__sub{font-size:.82rem;color:var(--gray-500);margin-top:.3rem;}
+    .my-work-card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:1.3rem;margin-bottom:.9rem;transition:var(--transition);border-left:4px solid var(--blue);}
+    .my-work-card:hover{box-shadow:var(--shadow-md);}
+    .my-work-card__subject{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);}
+    .my-work-card__title{font-weight:800;font-size:.97rem;margin:.3rem 0;}
+    .my-work-card__meta{font-size:.78rem;color:var(--gray-500);}
+    .my-work-card__actions{display:flex;gap:.5rem;margin-top:.8rem;flex-wrap:wrap;}
+    .form-inline{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+    .char-count{font-size:.75rem;color:var(--gray-500);text-align:right;margin-top:.2rem;}
+  </style>
+</head>
+<body>
+<div id="navMount"></div>
+
+<div class="dash-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__user">
+      <div class="sidebar__avatar" id="sidebarAvatar"></div>
+      <div class="sidebar__uname" id="sidebarName">Teacher</div>
+      <div class="sidebar__urole" id="sidebarRole">Teacher · --</div>
+    </div>
+    <nav class="sidebar__nav">
+      <div class="sidebar__section">Teacher Portal</div>
+      <a href="#" onclick="showPanel('overview')" id="nav-overview" class="active"><span class="ico"></span> Overview</a>
+      <a href="#" onclick="showPanel('upload')" id="nav-upload"><span class="ico"></span> Upload Work</a>
+      <a href="#" onclick="showPanel('mywork')" id="nav-mywork"><span class="ico"></span> My Uploads</a>
+      <a href="#" onclick="showPanel('notices')" id="nav-notices"><span class="ico"></span> Post Notice</a>
+      <div class="sidebar__section">Resources</div>
+      <a href="fees.html"><span class="ico"></span> Fees Structure</a>
+      <a href="student.html"><span class="ico"></span> Student View</a>
+      <a href="https://www.uneb.ac.ug" target="_blank"><span class="ico"></span> UNEB ↗</a>
+      <div class="sidebar__section">Account</div>
+      <a href="#" onclick="Auth.logout()"><span class="ico"></span> Logout</a>
+    </nav>
+  </aside>
+
+  <main class="dash-main">
+    <div class="dash-topbar">
+      <div style="display:flex;align-items:center;gap:.8rem;">
+        <div class="dash-topbar__title" id="topbarTitle">Teacher Dashboard</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:.8rem;">
+        <span id="campusBadge" class="badge badge-red">Loading...</span>
+        <a href="index.html" class="btn btn-sm btn-outline">Home</a>
+        <button class="btn btn-sm" style="background:#FFE0E0;color:var(--red);" onclick="Auth.logout()">Logout</button>
+      </div>
+    </div>
+
+    <div class="dash-content">
+
+      <!-- OVERVIEW -->
+      <div id="panel-overview">
+        <div class="grid-4" style="gap:1rem;margin-bottom:1.5rem;">
+          <div class="stat-block"><div class="stat-block__num" id="myUploadCount">0</div><div class="stat-block__label">My Uploads</div></div>
+          <div class="stat-block stat-block--red"><div class="stat-block__num" id="myWeekCount" style="color:var(--red);">0</div><div class="stat-block__label">Uploaded This Week</div></div>
+          <div class="stat-block stat-block--yellow"><div class="stat-block__num" id="myAssignCount" style="color:var(--yellow-dark);">0</div><div class="stat-block__label">Assignments</div></div>
+          <div class="stat-block"><div class="stat-block__num">0</div><div class="stat-block__label">Student Views</div></div>
+        </div>
+
+        <div class="widget">
+          <div class="widget__hd"><div class="widget__title">Welcome, Teacher</div></div>
+          <div class="widget__bd">
+            <div class="alert alert-info">
+              <span></span>
+              <div>Use this portal to upload notes, assignments, past papers and resources for your students. All uploads are visible to students on your campus and class.</div>
+            </div>
+            <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1rem;">
+              <button onclick="showPanel('upload')" class="btn btn-primary">Upload New Work</button>
+              <button onclick="showPanel('mywork')" class="btn btn-outline">View My Uploads</button>
+              <button onclick="showPanel('notices')" class="btn btn-yellow">Post a Notice</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent uploads preview -->
+        <div class="widget" style="margin-top:1.5rem;">
+          <div class="widget__hd"><div class="widget__title">My Recent Uploads</div><button class="btn btn-sm btn-primary" onclick="showPanel('mywork')">View All</button></div>
+          <div class="widget__bd" id="recentUploadsPreview"><div style="text-align:center;padding:2rem;color:var(--gray-500);">⏳ Loading...</div></div>
+        </div>
+      </div>
+
+      <!-- UPLOAD WORK -->
+      <div id="panel-upload" style="display:none;">
+        <h2 style="font-weight:800;color:var(--gray-900);margin-bottom:1.5rem;">Upload Work for Students</h2>
+
+        <div class="widget">
+          <div class="widget__hd"><div class="widget__title">Upload New Work Item</div></div>
+          <div class="widget__bd">
+            <form id="uploadForm" onsubmit="submitUpload(event)">
+              <div class="form-inline">
+                <div class="form-group">
+                  <label class="form-label">Campus *</label>
+                  <select id="upCampus" class="form-control" required>
+                    <option value="">Select Campus </option>
+                    <option value="Main Campus">Main Campus</option>
+                    <option value="Green Campus">Green Campus</option>
+                    <option value="Both Campuses">Both Campuses</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Class / Level *</label>
+                  <select id="upClass" class="form-control" required>
+                    <option value=""> Select Class </option>
+                    <option value="S1">Senior One (S.1)</option>
+                    <option value="S2">Senior Two (S.2)</option>
+                    <option value="S3">Senior Three (S.3)</option>
+                    <option value="S4">Senior Four (S.4)</option>
+                    <option value="S5">Senior Five (S.5)</option>
+                    <option value="S6">Senior Six (S.6)</option>
+                    <option value="All Classes">All Classes</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-inline">
+                <div class="form-group">
+                  <label class="form-label">Subject *</label>
+                  <select id="upSubject" class="form-control" required>
+                    <option value=""> Select Subject </option>
+                    <option>Mathematics</option>
+                    <option>English Language</option>
+                    <option>Physics</option>
+                    <option>Chemistry</option>
+                    <option>Biology</option>
+                    <option>History</option>
+                    <option>Geography</option>
+                    <option>Literature in English</option>
+                    <option>Christian R.E. (CRE)</option>
+                    <option>Islamic R.E. (IRE)</option>
+                    <option>Agriculture</option>
+                    <option>Computer Studies</option>
+                    <option>Commerce</option>
+                    <option>Kiswahili</option>
+                    <option>Fine Art</option>
+                    <option>Economics</option>
+                    <option>General Paper</option>
+                    <option>Sub-Mathematics</option>
+                    <option>Entrepreneurship</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Work Type *</label>
+                  <select id="upType" class="form-control" required>
+                    <option value=""> Select Type </option>
+                    <option value="Notes"> Notes</option>
+                    <option value="Assignment">Assignment</option>
+                    <option value="Past Paper"> Past Paper</option>
+                    <option value="Test"> Test</option>
+                    <option value="Resource"> Resource</option>
+                    <option value="Announcement">Announcement</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Title *</label>
+                <input type="text" id="upTitle" class="form-control" placeholder="e.g. Chapter 5: Quadratic Equations – Notes" required maxlength="200">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Content / Description *</label>
+                <textarea id="upContent" class="form-control" rows="7" placeholder="Paste your notes, assignment questions, instructions, or description here. Students will see this text directly." required maxlength="3000" oninput="this.nextElementSibling.textContent=this.value.length+' / 3000 characters'"></textarea>
+                <div class="char-count">0 / 3000 characters</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">File URL (optional)</label>
+                <input type="url" id="upFileUrl" class="form-control" placeholder="https://drive.google.com/... (link to document, PDF or image)">
+                <div class="form-hint">Paste a Google Drive, Dropbox or any public link to a file students can download. Leave blank for text-only uploads.</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Due Date (if Assignment/Test)</label>
+                <input type="date" id="upDueDate" class="form-control">
+              </div>
+
+              <div id="upMsg" style="display:none;margin-bottom:1rem;"></div>
+
+              <div style="display:flex;gap:.8rem;flex-wrap:wrap;">
+                <button type="submit" id="upBtn" class="btn btn-primary btn-lg"> Post to Students</button>
+                <button type="button" class="btn btn-outline" onclick="document.getElementById('uploadForm').reset()"> Clear Form</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- MY UPLOADS -->
+      <div id="panel-mywork" style="display:none;">
+        <h2 style="font-weight:800;color:var(--gray-900);margin-bottom:1.5rem;"> My Uploaded Work</h2>
+        <div style="display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap;">
+          <select id="myWfCampus" class="filter-select" style="padding:.45rem .9rem;border-radius:8px;font-size:.85rem;border:2px solid var(--gray-200);font-weight:600;background:var(--white);" onchange="loadMyWork()">
+            <option value="">All Campuses</option><option>Main Campus</option><option>Green Campus</option>
+          </select>
+          <select id="myWfClass" class="filter-select" style="padding:.45rem .9rem;border-radius:8px;font-size:.85rem;border:2px solid var(--gray-200);font-weight:600;background:var(--white);" onchange="loadMyWork()">
+            <option value="">All Classes</option><option value="S1">S.1</option><option value="S2">S.2</option><option value="S3">S.3</option><option value="S4">S.4</option><option value="S5">S.5</option><option value="S6">S.6</option>
+          </select>
+        </div>
+        <div id="myWorkContainer"><div style="text-align:center;padding:3rem;color:var(--gray-500);">⏳ Loading your uploads...</div></div>
+      </div>
+
+      <!-- POST NOTICE -->
+      <div id="panel-notices" style="display:none;">
+        <h2 style="font-weight:800;color:var(--gray-900);margin-bottom:1.5rem;">Post a Notice</h2>
+        <div class="widget">
+          <div class="widget__hd"><div class="widget__title">New Notice</div></div>
+          <div class="widget__bd">
+            <div class="alert alert-warning" style="margin-bottom:1.5rem;">
+              <span></span><div>Notices posted here will be visible to students on the selected campus. Use <strong>Urgent</strong> type for time-sensitive announcements.</div>
+            </div>
+            <form id="noticeForm" onsubmit="submitNotice(event)">
+              <div class="form-inline">
+                <div class="form-group">
+                  <label class="form-label">Campus *</label>
+                  <select id="ncCampus" class="form-control" required>
+                    <option value="Both">Both Campuses</option>
+                    <option value="Main Campus">Main Campus</option>
+                    <option value="Green Campus">Green Campus</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Notice Type *</label>
+                  <select id="ncType" class="form-control" required>
+                    <option value="General">General</option>
+                    <option value="Academic">Academic</option>
+                    <option value="Urgent"> Urgent</option>
+                    <option value="Events">Events</option>
+                    <option value="Fees">Fees</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Notice Title *</label>
+                <input type="text" id="ncTitle" class="form-control" placeholder="e.g. End of Term Test – Friday" required maxlength="200">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Notice Content *</label>
+                <textarea id="ncContent" class="form-control" rows="5" placeholder="Detailed notice content..." required maxlength="1000" oninput="this.nextElementSibling.textContent=this.value.length+' / 1000'"></textarea>
+                <div class="char-count">0 / 1000</div>
+              </div>
+              <div id="ncMsg" style="display:none;margin-bottom:1rem;"></div>
+              <button type="submit" id="ncBtn" class="btn btn-primary btn-lg"> Post Notice</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="js/core.js"></script>
+<script>
+  const sess = Auth.requireAuth(['teacher']);
+
+  if(sess){
+    document.getElementById('sidebarAvatar').textContent=sess.avatar||'';
+    document.getElementById('sidebarName').textContent=sess.fullName||sess.username;
+    document.getElementById('sidebarRole').textContent=`${sess.subject||'Teacher'} · ${sess.campus||''}`;
+    document.getElementById('campusBadge').textContent=sess.campus||'Teacher';
+    if(sess.campus&&sess.campus!=='Both'){
+      document.getElementById('upCampus').value=sess.campus;
+      document.getElementById('ncCampus').value=sess.campus;
+      document.getElementById('myWfCampus').value=sess.campus;
+    }
+    if(sess.subject) document.getElementById('upSubject').value=sess.subject;
+  }
+
+  function showPanel(id){
+    ['overview','upload','mywork','notices'].forEach(p=>{
+      document.getElementById('panel-'+p).style.display=p===id?'block':'none';
+      document.getElementById('nav-'+p)?.classList.toggle('active',p===id);
+    });
+    const titles={overview:'Teacher Dashboard',upload:'Upload Work',mywork:'My Uploads',notices:'Post Notice'};
+    document.getElementById('topbarTitle').textContent=titles[id]||id;
+    if(id==='mywork')loadMyWork();
+  }
+
+  /* Submit upload */
+  async function submitUpload(e){
+    e.preventDefault();
+    const btn=document.getElementById('upBtn');
+    const msg=document.getElementById('upMsg');
+    btn.disabled=true; btn.textContent='Posting...';
+    msg.style.display='none';
+
+    const data={
+      campus:document.getElementById('upCampus').value,
+      class_level:document.getElementById('upClass').value,
+      subject:document.getElementById('upSubject').value,
+      type:document.getElementById('upType').value,
+      title:sanitize(document.getElementById('upTitle').value),
+      content:sanitize(document.getElementById('upContent').value),
+      fileUrl:document.getElementById('upFileUrl').value||'',
+      dueDate:document.getElementById('upDueDate').value||'',
+      teacher:sess?.fullName||sess?.username||'Teacher',
+      teacherId:sess?.id||'',
+    };
+
+    try{
+      await API.post('work_uploads',data);
+      msg.style.display='block';
+      msg.className='alert alert-success';
+      msg.innerHTML='<span>✅</span><div><strong>Work posted!</strong> Students can now see this in their portal.</div>';
+      document.getElementById('uploadForm').reset();
+      if(sess?.campus&&sess.campus!=='Both') document.getElementById('upCampus').value=sess.campus;
+      if(sess?.subject) document.getElementById('upSubject').value=sess.subject;
+      loadStats();
+    }catch(err){
+      msg.style.display='block';
+      msg.className='alert alert-danger';
+      msg.innerHTML='<span>❌</span><div>Failed to post. Please try again.</div>';
+    }
+    btn.disabled=false; btn.textContent='📤 Post to Students';
+  }
+
+  /* Load my work */
+  async function loadMyWork(){
+    const campus=document.getElementById('myWfCampus').value;
+    const classL=document.getElementById('myWfClass').value;
+    const container=document.getElementById('myWorkContainer');
+
+    let items=[];
+    try{
+      const params={limit:100};
+      const res=await API.get('work_uploads',params);
+      if(res.data) items=res.data.filter(w=>!w.teacherId||w.teacherId===sess?.id||w.teacher===sess?.fullName);
+    }catch(e){}
+
+    if(campus) items=items.filter(w=>w.campus===campus||w.campus==='Both Campuses');
+    if(classL) items=items.filter(w=>w.class_level===classL||w.class_level==='All Classes');
+
+    if(!items.length){
+      container.innerHTML='<div style="text-align:center;padding:3rem;color:var(--gray-500)"><div style="font-size:2.5rem">📭</div><p>No uploads yet. <button onclick="showPanel(\'upload\')" class="btn btn-sm btn-primary">Upload your first item</button></p></div>';
+      return;
+    }
+
+    container.innerHTML=items.sort((a,b)=>(b.created_at||0)-(a.created_at||0)).map(w=>`
+      <div class="my-work-card">
+        <div style="display:flex;justify-content:space-between;">
+          <div class="my-work-card__subject">${sanitize(w.subject||'')} · ${sanitize(w.class_level||'')} · ${sanitize(w.campus||'')}</div>
+          <span class="badge badge-blue">${sanitize(w.type||'Note')}</span>
+        </div>
+        <div class="my-work-card__title">${sanitize(w.title||'')}</div>
+        <div class="my-work-card__meta">📅 ${fmtDate(w.created_at||Date.now())}</div>
+        <p style="font-size:.85rem;color:var(--gray-600);margin:.5rem 0;line-height:1.6;">${sanitize((w.content||'').slice(0,180))}${(w.content||'').length>180?'…':''}</p>
+        <div class="my-work-card__actions">
+          ${w.fileUrl?`<a href="${w.fileUrl}" target="_blank" class="btn btn-sm btn-primary">📥 File</a>`:''}
+          <button class="btn btn-sm" style="background:#FFE0E0;color:var(--red);" onclick="deleteWork('${w.id}',this)">🗑️ Delete</button>
+        </div>
+      </div>`).join('');
+  }
+
+  async function deleteWork(id,btn){
+    if(!confirm('Delete this upload? Students will no longer see it.')) return;
+    btn.disabled=true; btn.textContent='Deleting...';
+    try{await API.del('work_uploads',id);toast('Deleted successfully','success');loadMyWork();loadStats();}
+    catch(e){toast('Delete failed','error');btn.disabled=false;btn.textContent='🗑️ Delete';}
+  }
+
+  /* Submit notice */
+  async function submitNotice(e){
+    e.preventDefault();
+    const btn=document.getElementById('ncBtn');
+    const msg=document.getElementById('ncMsg');
+    btn.disabled=true; btn.textContent='Posting...';
+    const data={
+      campus:document.getElementById('ncCampus').value,
+      type:document.getElementById('ncType').value,
+      title:sanitize(document.getElementById('ncTitle').value),
+      content:sanitize(document.getElementById('ncContent').value),
+      postedBy:sess?.fullName||'Teacher',
+      priority:document.getElementById('ncType').value==='Urgent'?'urgent':'normal'
+    };
+    try{
+      await API.post('notices',data);
+      msg.style.display='block';
+      msg.className='alert alert-success';
+      msg.innerHTML='<span>✅</span><div>Notice posted successfully!</div>';
+      document.getElementById('noticeForm').reset();
+      if(sess?.campus&&sess.campus!=='Both') document.getElementById('ncCampus').value=sess.campus;
+    }catch(err){
+      msg.style.display='block';
+      msg.className='alert alert-danger';
+      msg.innerHTML='<span>❌</span><div>Failed to post notice. Please try again.</div>';
+    }
+    btn.disabled=false; btn.textContent='📋 Post Notice';
+  }
+
+  async function loadStats(){
+    try{
+      const res=await API.get('work_uploads',{limit:200});
+      const myItems=(res.data||[]).filter(w=>w.teacherId===sess?.id||w.teacher===sess?.fullName);
+      const weekAgo=Date.now()-7*86400000;
+      document.getElementById('myUploadCount').textContent=myItems.length;
+      document.getElementById('myWeekCount').textContent=myItems.filter(w=>(w.created_at||0)*1000>weekAgo||w.createdAt>weekAgo).length;
+      document.getElementById('myAssignCount').textContent=myItems.filter(w=>w.type==='Assignment'||w.type==='Test').length;
+    }catch(e){}
+  }
+
+  async function loadRecentPreview(){
+    const el=document.getElementById('recentUploadsPreview');
+    try{
+      const res=await API.get('work_uploads',{limit:100});
+      const myItems=(res.data||[]).filter(w=>w.teacherId===sess?.id||w.teacher===sess?.fullName).slice(0,3);
+      if(!myItems.length){el.innerHTML='<p style="color:var(--gray-500)">No uploads yet. <button onclick="showPanel(\'upload\')" class="btn btn-sm btn-primary">Upload your first</button></p>';return;}
+      el.innerHTML=myItems.map(w=>`
+        <div style="padding:.7rem 0;border-bottom:1px solid var(--gray-200);">
+          <div style="font-size:.78rem;font-weight:700;color:var(--blue);">${sanitize(w.subject||'')} · ${sanitize(w.type||'')}</div>
+          <div style="font-weight:700;font-size:.92rem;">${sanitize(w.title||'')}</div>
+          <div style="font-size:.75rem;color:var(--gray-500);">${sanitize(w.class_level||'')} · ${sanitize(w.campus||'')} · ${fmtDate(w.created_at||Date.now())}</div>
+        </div>`).join('');
+    }catch(e){el.innerHTML='<p style="color:var(--gray-500)">No uploads yet.</p>';}
+  }
+
+  buildNavbar('');
+  loadStats();
+  loadRecentPreview();
+</script>
+</body>
+</html>

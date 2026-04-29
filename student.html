@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Student Dashboard – JICOMP Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/css/all.min.css">
+  <style>
+    .work-card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:1.3rem;transition:var(--transition);border-left:4px solid var(--blue);}
+    .work-card:hover{transform:translateX(5px);box-shadow:var(--shadow-md);}
+    .work-card--new{border-left-color:var(--red);}
+    .work-card--yellow{border-left-color:var(--yellow);}
+    .work-card__subject{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin-bottom:.3rem;}
+    .work-card__title{font-weight:800;font-size:.97rem;margin-bottom:.3rem;}
+    .work-card__meta{font-size:.78rem;color:var(--gray-500);margin-bottom:.7rem;}
+    .work-card__content{font-size:.88rem;color:var(--gray-700);line-height:1.65;background:var(--gray-50);border-radius:8px;padding:.8rem;margin-bottom:.8rem;}
+    .work-card__footer{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;}
+    .notice-card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow-xs);padding:1.1rem 1.3rem;border-left:4px solid var(--blue);margin-bottom:.6rem;transition:var(--transition);}
+    .notice-card--urgent{border-left-color:var(--red);background:#FFF8F8;}
+    .notice-card__title{font-weight:700;font-size:.93rem;margin-bottom:.2rem;}
+    .notice-card__meta{font-size:.75rem;color:var(--gray-500);}
+    .filter-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem;align-items:center;}
+    .filter-select{padding:.45rem .9rem;border-radius:8px;font-size:.85rem;border:2px solid var(--gray-200);font-weight:600;background:var(--white);cursor:pointer;}
+    .filter-select:focus{outline:none;border-color:var(--blue);}
+    .empty-state{text-align:center;padding:3rem;color:var(--gray-500);}
+    .empty-state__icon{font-size:3rem;margin-bottom:.8rem;}
+  </style>
+</head>
+<body>
+<div id="navMount"></div>
+
+<div class="dash-layout">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__user">
+     
+      <div class="sidebar__uname" id="sidebarName">Student</div>
+      <div class="sidebar__urole" id="sidebarRole">Student · Loading...</div>
+    </div>
+    <nav class="sidebar__nav">
+      <div class="sidebar__section">Main</div>
+      <a href="#" onclick="showPanel('overview')" id="nav-overview" class="active"><span class="ico"></span> Overview</a>
+      <a href="#" onclick="showPanel('work')" id="nav-work"><span class="ico"></span> Uploaded Work</a>
+      <a href="#" onclick="showPanel('notices')" id="nav-notices"><span class="ico"></span> Notices</a>
+      <div class="sidebar__section">Resources</div>
+      <a href="fees.html"><span class="ico"></span> Fees Structure</a>
+      <a href="services.html"><span class="ico"></span> Our Services</a>
+      <a href="https://www.uneb.ac.ug" target="_blank"><span class="ico"></span> UNEB Portal ↗</a>
+      <div class="sidebar__section">Account</div>
+      <a href="#" onclick="Auth.logout()"><span class="ico"></span> Logout</a>
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <main class="dash-main">
+    <div class="dash-topbar">
+      <div style="display:flex;align-items:center;gap:.8rem;">
+        <button class="btn btn-sm" style="background:var(--gray-100);display:none;padding:.4rem .7rem;" id="mobSidebarBtn" onclick="toggleSidebar()">☰</button>
+        <div class="dash-topbar__title" id="topbarTitle">Student Dashboard</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:.8rem;">
+        <span id="campusBadge" class="badge badge-blue">Loading...</span>
+        <a href="index.html" class="btn btn-sm btn-outline"> Home</a>
+        <button class="btn btn-sm" style="background:#FFE0E0;color:var(--red);" onclick="Auth.logout()">Logout</button>
+      </div>
+    </div>
+
+    <div class="dash-content">
+
+      <!-- OVERVIEW -->
+      <div id="panel-overview">
+        <div class="grid-4" style="gap:1rem;margin-bottom:1.5rem;" id="overviewStats">
+          <div class="stat-block"><div class="stat-block__num count-up" id="stWorkCount" data-target="0">0</div><div class="stat-block__label">Uploaded Work Items</div></div>
+          <div class="stat-block stat-block--red"><div class="stat-block__num" id="stNewCount" style="color:var(--red);">0</div><div class="stat-block__label">New This Week</div></div>
+          <div class="stat-block stat-block--yellow"><div class="stat-block__num" id="stNoticeCount" style="color:var(--yellow-dark);">0</div><div class="stat-block__label">Active Notices</div></div>
+          <div class="stat-block"><div class="stat-block__num">10</div><div class="stat-block__label">Years of JICOMP</div></div>
+        </div>
+
+        <!-- Welcome card -->
+        <div class="widget" style="margin-bottom:1.5rem;">
+          <div class="widget__hd">
+            <div class="widget__title">Welcome to Your Dashboard</div>
+            <span class="badge badge-blue" id="sessionClass">Class: --</span>
+          </div>
+          <div class="widget__bd">
+            <div class="alert alert-info">
+             
+              <div>
+                Welcome to the JICOMP Student Portal! Here you can view work uploaded by your teachers, access notices 
+                and download important resources. 
+                Select your class filter to see content specific to your stream.
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.8rem;margin-top:1rem;">
+              <a href="fees.html" class="btn btn-outline btn-sm" style="justify-content:center;">View Fees</a>
+              <a href="https://www.uneb.ac.ug" target="_blank" class="btn btn-outline btn-sm" style="justify-content:center;">
+                 UNEB Results</a>
+              <a href="join.html#terms" class="btn btn-outline btn-sm" style="justify-content:center;"> Term Dates</a>
+              <a href="contact.html" class="btn btn-outline btn-sm" style="justify-content:center;">Contact School</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Work Preview -->
+        <div class="widget">
+          <div class="widget__hd">
+            <div class="widget__title">Recent Work Uploads</div>
+            <button class="btn btn-sm btn-primary" onclick="showPanel('work')">View All</button>
+          </div>
+          <div class="widget__bd" id="recentWorkPreview">
+            <div class="empty-state"><div class="empty-state__icon">⏳</div><p>Loading...</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORK PANEL -->
+      <div id="panel-work" style="display:none;">
+        <h2 style="font-weight:800;color:var(--gray-900);margin-bottom:1.5rem;">Teacher-Uploaded Work</h2>
+
+        <div class="filter-row">
+          <select id="wfCampus" class="filter-select" onchange="loadWork()">
+            <option value="">All Campuses</option>
+            <option value="Main Campus">Main Campus</option>
+            <option value="Green Campus">Green Campus</option>
+          </select>
+          <select id="wfClass" class="filter-select" onchange="loadWork()">
+            <option value="">All Classes</option>
+            <option value="S1">Senior One (S.1)</option>
+            <option value="S2">Senior Two (S.2)</option>
+            <option value="S3">Senior Three (S.3)</option>
+            <option value="S4">Senior Four (S.4)</option>
+            <option value="S5">Senior Five (S.5)</option>
+            <option value="S6">Senior Six (S.6)</option>
+          </select>
+          <select id="wfSubject" class="filter-select" onchange="loadWork()">
+            <option value="">All Subjects</option>
+            <option>Mathematics</option>
+            <option>English Language</option>
+            <option>Physics</option>
+            <option>Chemistry</option>
+            <option>Biology</option>
+            <option>History</option>
+            <option>Geography</option>
+            <option>Literature</option>
+            <option>CRE</option>
+            <option>IRE</option>
+            <option>Agriculture</option>
+            <option>Computer Studies</option>
+            <option>Commerce</option>
+          </select>
+          <select id="wfType" class="filter-select" onchange="loadWork()">
+            <option value="">All Types</option>
+            <option value="Notes"> Notes</option>
+            <option value="Assignment"> Assignment</option>
+            <option value="Past Paper"> Past Paper</option>
+            <option value="Test">Test</option>
+            <option value="Resource"> Resource</option>
+          </select>
+          <button class="btn btn-sm btn-outline" onclick="clearWorkFilters()">Clear Filters</button>
+        </div>
+
+        <div id="workGrid">
+          <div class="empty-state"><div class="empty-state__icon">⏳</div><p>Loading uploaded work...</p></div>
+        </div>
+      </div>
+
+      <!-- NOTICES -->
+      <div id="panel-notices" style="display:none;">
+        <h2 style="font-weight:800;color:var(--gray-900);margin-bottom:1.5rem;">School Notices</h2>
+        <div class="filter-row">
+          <select id="nfCampus" class="filter-select" onchange="loadNotices()">
+            <option value="Main Campus">Main Campus</option>
+            <option value="Green Campus">Green Campus</option>
+            <option value="Both">Both Campuses</option>
+          </select>
+          <select id="nfType" class="filter-select" onchange="loadNotices()">
+            <option value="">All Types</option>
+            <option value="General">General</option>
+            <option value="Urgent"> Urgent</option>
+            <option value="Academic">Academic</option>
+            <option value="Fees">Fees</option>
+            <option value="Events">Events</option>
+          </select>
+        </div>
+        <div id="noticesContainer">
+          <div class="empty-state"><div class="empty-state__icon">⏳</div><p>Loading notices...</p></div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="js/core.js"></script>
+<script>
+  /* Auth guard */
+  const sess = Auth.requireAuth(['student']);
+
+  /* Init sidebar */
+  if(sess){
+    document.getElementById('sidebarAvatar').textContent = sess.avatar||'🎓';
+    document.getElementById('sidebarName').textContent = sess.fullName||sess.username;
+    document.getElementById('sidebarRole').textContent = `${sess.class||'Student'} · ${sess.campus||''}`;
+    document.getElementById('campusBadge').textContent = sess.campus||'Student';
+    document.getElementById('sessionClass').textContent = `Class: ${sess.class||'--'}`;
+
+    // Pre-fill campus filter
+    if(sess.campus&&sess.campus!=='Both'){
+      document.getElementById('wfCampus').value=sess.campus;
+      document.getElementById('nfCampus').value=sess.campus;
+    }
+  }
+
+  function showPanel(id){
+    ['overview','work','notices'].forEach(p=>{
+      document.getElementById('panel-'+p).style.display=p===id?'block':'none';
+      document.getElementById('nav-'+p)?.classList.toggle('active',p===id);
+    });
+    const titles={overview:'Student Dashboard',work:'Uploaded Work',notices:'School Notices'};
+    document.getElementById('topbarTitle').textContent=titles[id]||id;
+    if(id==='work')loadWork();
+    if(id==='notices')loadNotices();
+  }
+
+  function toggleSidebar(){
+    document.getElementById('sidebar').classList.toggle('mob-open');
+  }
+
+  /* ── WORK ── */
+  const SAMPLE_WORK = [
+    {id:'w1',subject:'Mathematics',title:'Chapter 4: Quadratic Equations – Notes & Examples',class_level:'S4',campus:'Main Campus',type:'Notes',teacher:'Mr. Ronald Ssemakula',content:'Quadratic equations take the form ax²+bx+c=0. Methods of solving include: factorization, completing the square, and the quadratic formula x=(-b±√(b²-4ac))/2a. Practice questions are attached below. Students should complete all 20 practice problems by next Monday.',createdAt:Date.now()-86400000*2},
+    {id:'w2',subject:'Biology',title:'Human Digestive System – Diagram & Key Notes',class_level:'S3',campus:'Green Campus',type:'Notes',teacher:'Ms. Judith Namutebi',content:'The human digestive system consists of the alimentary canal and associated glands. Key organs: mouth, esophagus, stomach, small intestine (duodenum, jejunum, ileum), large intestine, rectum, anus. Enzymes: amylase, pepsin, lipase. Full notes and labelled diagrams distributed in class.',createdAt:Date.now()-86400000*3},
+    {id:'w3',subject:'English Language',title:'S.4 UCE Revision – Comprehension & Summary',class_level:'S4',campus:'Main Campus',type:'Past Paper',teacher:'Teacher',content:'Past paper questions from 2018-2022 for Section A (Comprehension) and Section B (Summary). Students are required to attempt all questions under timed conditions (90 minutes total). Mark schemes will be discussed in Friday\'s lesson.',createdAt:Date.now()-86400000},
+    {id:'w4',subject:'History',title:'Chapter 6 Assignment: Causes of WWI',class_level:'S2',campus:'Green Campus',type:'Assignment',teacher:'Teacher',content:'Assignment: In not more than 500 words, discuss FOUR causes of the First World War. Your essay must include both immediate and long-term causes. Due date: End of this week. Submit written in your exercise book.',createdAt:Date.now()-86400000*4},
+    {id:'w5',subject:'Mathematics',title:'End of Term Test – Matrices & Vectors',class_level:'S5',campus:'Main Campus',type:'Test',teacher:'Teacher',content:'End-of-term test covering Matrices (3x3 operations, determinants, inverses) and Vectors (2D and 3D, dot product, cross product). Duration: 2 hours. Bring scientific calculators. No phones allowed during the test.',createdAt:Date.now()-3600000*5},
+  ];
+
+  async function loadWork(){
+    const campus=document.getElementById('wfCampus').value;
+    const classL=document.getElementById('wfClass').value;
+    const subject=document.getElementById('wfSubject').value;
+    const type=document.getElementById('wfType').value;
+    const grid=document.getElementById('workGrid');
+    grid.innerHTML='<div class="empty-state"><div class="empty-state__icon">⏳</div><p>Loading...</p></div>';
+
+    let items = [...SAMPLE_WORK];
+    try{
+      const params={limit:50};
+      if(campus)params.campus=campus;
+      if(classL)params.class_level=classL;
+      const res = await API.get('work_uploads',params);
+      if(res.data&&res.data.length) items=[...SAMPLE_WORK,...res.data];
+    }catch(e){}
+
+    if(campus)items=items.filter(w=>!w.campus||w.campus===campus);
+    if(classL)items=items.filter(w=>!w.class_level||w.class_level.includes(classL));
+    if(subject)items=items.filter(w=>w.subject===subject);
+    if(type)items=items.filter(w=>w.type===type);
+
+    // Update stats
+    const weekAgo=Date.now()-7*86400000;
+    document.getElementById('stWorkCount').textContent=items.length;
+    document.getElementById('stNewCount').textContent=items.filter(w=>(w.createdAt||0)>weekAgo).length;
+
+    if(!items.length){
+      grid.innerHTML='<div class="empty-state"><div class="empty-state__icon">📭</div><p>No work uploaded yet for the selected filters.</p></div>';
+      return;
+    }
+
+    const typeColors={Notes:'blue',Assignment:'red',Test:'red','Past Paper':'yellow',Resource:'yellow'};
+
+    grid.innerHTML=items.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).map(w=>`
+      <div class="work-card work-card--${typeColors[w.type]||'blue'}" style="margin-bottom:1rem;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.5rem;">
+          <div class="work-card__subject">${sanitize(w.subject||'')}</div>
+          <div style="display:flex;gap:.3rem;flex-wrap:wrap;">
+            <span class="badge badge-${typeColors[w.type]||'blue'}">${sanitize(w.type||'Note')}</span>
+            ${w.class_level?`<span class="badge badge-gray">${sanitize(w.class_level)}</span>`:''}
+          </div>
+        </div>
+        <div class="work-card__title">${sanitize(w.title||'Untitled')}</div>
+        <div class="work-card__meta">
+           ${sanitize(w.teacher||'Teacher')} &nbsp;·&nbsp;
+           ${sanitize(w.campus||'Campus')} &nbsp;·&nbsp;
+           ${fmtDate(w.createdAt||w.created_at||Date.now())}
+        </div>
+        <div class="work-card__content">${sanitize(w.content||w.description||'')}</div>
+        <div class="work-card__footer">
+          ${w.fileUrl?`<a href="${w.fileUrl}" target="_blank" class="btn btn-sm btn-primary">📥 Download</a>`:'<span class="badge badge-gray">📝 Text Content</span>'}
+          <span style="font-size:.75rem;color:var(--gray-500);">${fmtDate(w.createdAt||w.created_at||Date.now())}</span>
+        </div>
+      </div>`).join('');
+  }
+
+  async function loadNotices(){
+    const campus=document.getElementById('nfCampus').value;
+    const type=document.getElementById('nfType').value;
+    const container=document.getElementById('noticesContainer');
+
+    const SEED_NOTICES=[
+      {id:'n1',title:'Term II 2026 Reporting Date: 5th May 2026',type:'General',campus:'Both',content:'All students are required to report back on Monday 5th May 2026. Bring all required items and at least 50% of term fees.',createdAt:Date.now()-86400000*2,priority:'normal'},
+      {id:'n2',title:'URGENT: S.4 & S.6 Mock Exams Start Monday',type:'Urgent',campus:'Main Campus',content:'S.4 and S.6 mock examinations begin this Monday. All candidates must be at school by 7:30 AM. No late arrivals will be admitted after the first paper begins.',createdAt:Date.now()-3600000*4,priority:'urgent'},
+      {id:'n3',title:'School Fees Payment Reminder – Balance Due by Visitation Day',type:'Fees',campus:'Both',content:'Parents and students are reminded that all outstanding term fees must be cleared by the upcoming visitation day. Students with unpaid balances may be sent home.',createdAt:Date.now()-86400000*5,priority:'normal'},
+      {id:'n4',title:'Holiday Programme Registration Open',type:'Academic',campus:'Both',content:'Registration for the Term I holiday revision programme is now open. S.4 and S.6 candidates are strongly encouraged to attend. Contact your class teacher to register.',createdAt:Date.now()-86400000*7,priority:'normal'},
+    ];
+
+    let notices=[...SEED_NOTICES];
+    try{
+      const params={limit:50};
+      const res=await API.get('notices',params);
+      if(res.data&&res.data.length) notices=[...SEED_NOTICES,...res.data];
+    }catch(e){}
+
+    if(campus&&campus!=='Both') notices=notices.filter(n=>n.campus==='Both'||n.campus===campus);
+    if(type) notices=notices.filter(n=>n.type===type);
+
+    document.getElementById('stNoticeCount').textContent=notices.length;
+
+    if(!notices.length){
+      container.innerHTML='<div class="empty-state"><div class="empty-state__icon">📭</div><p>No notices at the moment.</p></div>';
+      return;
+    }
+
+    container.innerHTML=notices.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).map(n=>`
+      <div class="notice-card ${n.priority==='urgent'||n.type==='Urgent'?'notice-card--urgent':''}">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.4rem;">
+          <div class="notice-card__title">
+            ${n.type==='Urgent'?' ':''}${sanitize(n.title||'Notice')}
+          </div>
+          <div style="display:flex;gap:.3rem;flex-shrink:0;">
+            <span class="badge ${n.type==='Urgent'?'badge-red':n.type==='Fees'?'badge-yellow':'badge-blue'}">${sanitize(n.type||'General')}</span>
+          </div>
+        </div>
+        <div class="notice-card__meta"> ${sanitize(n.campus||'All')} &nbsp;·&nbsp;  ${fmtDate(n.createdAt||n.created_at||Date.now())}</div>
+        ${n.content?`<p style="font-size:.87rem;color:var(--gray-600);margin-top:.5rem;line-height:1.65;">${sanitize(n.content)}</p>`:''}
+      </div>`).join('');
+  }
+
+  function clearWorkFilters(){
+    ['wfCampus','wfClass','wfSubject','wfType'].forEach(id=>{
+      document.getElementById(id).value='';
+    });
+    loadWork();
+  }
+
+  /* Load recent work for overview */
+  async function loadRecentWork(){
+    const preview=document.getElementById('recentWorkPreview');
+    let items=[...SAMPLE_WORK];
+    try{
+      const res=await API.get('work_uploads',{limit:3});
+      if(res.data&&res.data.length) items=[...items,...res.data];
+    }catch(e){}
+    items=items.slice(0,3).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+    if(!items.length){preview.innerHTML='<p style="color:var(--gray-500);text-align:center;">No work uploaded yet.</p>';return;}
+    preview.innerHTML=items.map(w=>`
+      <div style="padding:.7rem 0;border-bottom:1px solid var(--gray-200);">
+        <div style="font-size:.8rem;font-weight:700;color:var(--blue);">${sanitize(w.subject||'')} · ${sanitize(w.type||'Note')}</div>
+        <div style="font-weight:700;font-size:.92rem;margin:.1rem 0;">${sanitize(w.title||'')}</div>
+        <div style="font-size:.75rem;color:var(--gray-500);">By ${sanitize(w.teacher||'Teacher')} · ${fmtDate(w.createdAt||Date.now())}</div>
+      </div>`).join('')+
+      '<div style="text-align:center;margin-top:1rem;"><button onclick="showPanel(\'work\')" class="btn btn-sm btn-primary">View All Work</button></div>';
+  }
+
+  buildNavbar('');
+  loadRecentWork();
+  loadNotices();
+
+  // Mobile sidebar toggle visibility
+  if(window.innerWidth<=768) document.getElementById('mobSidebarBtn').style.display='flex';
+</script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Login – Jinja Comprehensive Secondary School Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/css/all.min.css">
+  <style>
+    body{background:linear-gradient(135deg,#001829 0%,#003A5C 40%,#001829 100%);}
+    .login-page{
+      min-height:100vh;display:flex;align-items:center;justify-content:center;
+      padding:2rem 1rem;position:relative;overflow:hidden;
+    }
+    .login-page::before{
+      content:'';position:absolute;inset:0;
+      background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .login-outer{
+      display:grid;grid-template-columns:1fr 1fr;
+      width:100%;max-width:900px;border-radius:var(--radius-xl);
+      overflow:hidden;box-shadow:var(--shadow-xl);position:relative;z-index:1;
+    }
+    .login-brand{
+      background:linear-gradient(160deg,#001829 0%,#003A5C 50%,#006E99 100%);
+      padding:3rem 2.5rem;display:flex;flex-direction:column;align-items:center;
+      justify-content:center;text-align:center;color:#fff;position:relative;overflow:hidden;
+    }
+    .login-brand::before{content:'';position:absolute;bottom:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:rgba(0,153,204,.1);}
+    .login-brand__logo{
+      width:110px;height:110px;border-radius:50%;overflow:hidden;
+      border:4px solid rgba(255,255,255,.4);margin-bottom:1.5rem;
+      background:rgba(255,255,255,.1);backdrop-filter:blur(8px);
+      display:flex;align-items:center;justify-content:center;
+      animation:floatLogo 4s ease-in-out infinite;
+      box-shadow:0 0 40px rgba(0,153,204,.4);
+    }
+    .login-brand__logo img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+    .login-brand__school{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:800;line-height:1.3;margin-bottom:.3rem;}
+    .login-brand__motto{font-size:.85rem;opacity:.75;font-style:italic;margin-bottom:2rem;}
+    .login-brand__info{font-size:.82rem;opacity:.6;line-height:1.7;}
+    .login-brand__badge{
+      display:inline-flex;align-items:center;gap:.4rem;
+      background:rgba(255,215,0,.15);border:1px solid rgba(255,215,0,.3);
+      color:var(--yellow);padding:.3rem .9rem;border-radius:50px;
+      font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;
+      margin-top:1.2rem;
+    }
+    .login-form-side{background:var(--white);padding:2.8rem;}
+    .login-role-pills{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:2rem;}
+    .role-pill{
+      padding:.7rem;text-align:center;border-radius:10px;cursor:pointer;
+      border:2px solid var(--gray-200);transition:var(--transition);font-size:.82rem;font-weight:700;
+      background:var(--gray-50);color:var(--gray-600);
+    }
+    .role-pill:hover{border-color:var(--blue);}
+    .role-pill__icon{font-size:1.5rem;display:block;margin-bottom:.3rem;}
+    .role-pill.sel-student{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 4px 14px rgba(0,153,204,.35);}
+    .role-pill.sel-teacher{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 4px 14px rgba(204,0,0,.35);}
+    .role-pill.sel-admin{background:var(--gray-900);color:#fff;border-color:var(--gray-900);box-shadow:0 4px 14px rgba(0,0,0,.3);}
+    .login-form-title{font-size:1.25rem;font-weight:900;color:var(--gray-900);margin-bottom:.2rem;}
+    .login-form-sub{font-size:.85rem;color:var(--gray-500);margin-bottom:1.8rem;}
+    .pwd-wrap{position:relative;}
+    .pwd-toggle{position:absolute;right:.8rem;top:50%;transform:translateY(-50%);cursor:pointer;color:var(--gray-500);font-size:.95rem;background:none;border:none;padding:.2rem;}
+    .login-err{background:#FFF0F0;border:1px solid #FFCCCC;border-radius:10px;padding:.85rem 1rem;font-size:.87rem;color:var(--red-dark);display:none;margin-bottom:1rem;}
+    .demo-creds{margin-top:1.5rem;border-top:2px solid var(--gray-200);padding-top:1.2rem;}
+    .demo-creds__title{font-size:.75rem;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.7rem;}
+    .demo-row{background:var(--gray-50);border-radius:8px;padding:.6rem .8rem;font-size:.78rem;margin-bottom:.4rem;cursor:pointer;transition:var(--transition);border:1px solid var(--gray-200);}
+    .demo-row:hover{background:var(--blue-pale);border-color:var(--blue);}
+    .demo-row strong{color:var(--blue);}
+    @media(max-width:700px){.login-outer{grid-template-columns:1fr;}.login-brand{display:none;}}
+  </style>
+</head>
+<body>
+<div id="navMount"></div>
+
+<div class="login-page">
+  <div class="login-outer">
+
+    <!-- Brand Side -->
+    <div class="login-brand">
+      <div class="login-brand__logo">
+        <img src="assets/logo.jpg" alt="JCSS Logo" onerror="this.onerror=null;this.src='assets/logo.svg';">
+      </div>
+      <div class="login-brand__school">Jinja Comprehensive<br>Secondary School</div>
+      <div class="login-brand__motto">"Strive to Greater Heights"</div>
+      <div class="login-brand__info">
+        Main Campus · Kyamagwa Road, Mafubira<br>
+        Green Campus · Near Mafubira Primary School<br>
+        jinjacomprehensive@gmail.com<br>
+        📞 +256 757 078 010/+256 742 719 104
+      </div>
+      <div class="login-brand__badge">Secure School Portal</div>
+    </div>
+
+    <!-- Form Side -->
+    <div class="login-form-side">
+      <div class="login-form-title">Welcome Back</div>
+      <div class="login-form-sub">Sign in to the JICOMP School Portal</div>
+
+      <!-- Role Pills -->
+      <div class="login-role-pills" id="rolePills">
+        <div class="role-pill sel-student" data-role="student" onclick="selectRole(this)">
+          <span class="role-pill__icon"></span>Student
+        </div>
+        <div class="role-pill" data-role="teacher" onclick="selectRole(this)">
+          <span class="role-pill__icon"></span>Teacher
+        </div>
+        <div class="role-pill" data-role="admin" onclick="selectRole(this)">
+          <span class="role-pill__icon"></span>Admin
+        </div>
+      </div>
+
+      <!-- Error -->
+      <div class="login-err" id="loginErr">Invalid credentials. Please try again.</div>
+
+      <!-- Form -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <input type="hidden" id="selectedRole" value="student">
+
+        <div class="form-group">
+          <label class="form-label" for="loginUser">
+            <span id="userLabel">Student ID or Username</span>
+          </label>
+          <input type="text" id="loginUser" class="form-control" placeholder="Enter your username" required autocomplete="username">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="loginPwd">Password</label>
+          <div class="pwd-wrap">
+            <input type="password" id="loginPwd" class="form-control" placeholder="Enter your password" required autocomplete="current-password">
+            <button type="button" class="pwd-toggle" id="pwdToggle" onclick="togglePwd()">👁️</button>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;">
+          <label style="display:flex;align-items:center;gap:.5rem;font-size:.85rem;cursor:pointer;">
+            <input type="checkbox" id="rememberMe"> Remember me
+          </label>
+          <a href="contact.html" style="font-size:.82rem;color:var(--blue);font-weight:600;">Forgot password? Contact Admin →</a>
+        </div>
+
+        <button type="submit" id="loginBtn" class="btn btn-primary btn-lg" style="width:100%;">
+          Sign In
+        </button>
+      </form>
+
+      <!-- Demo Credentials -->
+      <div class="demo-creds">
+        <div class="demo-creds__title">Demo Credentials (click to fill)</div>
+        <div class="demo-row" onclick="fillDemo('John Mukasa','STU001','student')"> <strong>Student:</strong> John Mukasa / <em>STU001</em> (Main Campus)</div>
+        <div class="demo-row" onclick="fillDemo('Grace Nakato','STU002','student')"><strong>Student:</strong> Grace Nakato / <em>STU002</em> (Green Campus)</div>
+        <div class="demo-row" onclick="fillDemo('ssemakula','Teach@2024!','teacher')"><strong>Teacher:</strong> ssemakula / <em>Teach@2024!</em></div>
+        <div class="demo-row" onclick="fillDemo('admin','Admin@JCSS#2024','admin')"><strong>Admin:</strong> admin / <em>Admin@JCSS#2024</em></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/core.js"></script>
+<script>
+  buildNavbar('');
+
+  // Pre-fill role from URL param
+  const urlRole = new URLSearchParams(location.search).get('role');
+  if(urlRole){
+    const pill = document.querySelector(`.role-pill[data-role="${urlRole}"]`);
+    if(pill){selectRole(pill);}
+  }
+
+  function selectRole(el){
+    document.querySelectorAll('.role-pill').forEach(p=>{
+      p.className='role-pill';
+    });
+    const r=el.dataset.role;
+    el.classList.add(`sel-${r}`);
+    document.getElementById('selectedRole').value=r;
+    const labels={student:'Student ID or Username',teacher:'Teacher Username',admin:'Admin Username'};
+    document.getElementById('userLabel').textContent=labels[r]||'Username';
+  }
+
+  function togglePwd(){
+    const f=document.getElementById('loginPwd');
+    const b=document.getElementById('pwdToggle');
+    if(f.type==='password'){f.type='text';b.textContent='🙈';}
+    else{f.type='password';b.textContent='👁️';}
+  }
+
+  function fillDemo(user,pass,role){
+    document.getElementById('loginUser').value=user;
+    document.getElementById('loginPwd').value=pass;
+    const pill=document.querySelector(`.role-pill[data-role="${role}"]`);
+    if(pill)selectRole(pill);
+  }
+
+  function handleLogin(e){
+    e.preventDefault();
+    const btn=document.getElementById('loginBtn');
+    const err=document.getElementById('loginErr');
+    btn.disabled=true; btn.textContent='Signing in...';
+    err.style.display='none';
+
+    const u=document.getElementById('loginUser').value.trim();
+    const p=document.getElementById('loginPwd').value;
+    const r=document.getElementById('selectedRole').value;
+
+    setTimeout(()=>{
+      const result=Auth.login(u,p,r);
+      if(result.success){
+        toast('Login successful! Redirecting...','success');
+        const redir=sessionStorage.getItem('jcss_redir');
+        sessionStorage.removeItem('jcss_redir');
+        const dest=redir||(r==='admin'?'admin.html':r==='teacher'?'teacher.html':'student.html');
+        setTimeout(()=>location.href=dest,600);
+      }else{
+        err.textContent='❌ '+result.msg;
+        err.style.display='block';
+        btn.disabled=false; btn.textContent='🔑 Sign In';
+        document.getElementById('loginPwd').value='';
+        document.getElementById('loginPwd').focus();
+      }
+    },400);
+  }
+</script>
+</body>
+</html>
