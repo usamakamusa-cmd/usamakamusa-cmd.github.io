@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Join Us – Jinja Comprehensive Secondary School</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/css/all.min.css">
+  <style>
+    .step-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.2rem;}
+    .step-card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:1.6rem;text-align:center;transition:var(--transition);position:relative;overflow:hidden;}
+    .step-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);}
+    .step-card__num{position:absolute;top:-.5rem;left:1rem;font-size:5rem;font-weight:900;color:var(--blue-pale);line-height:1;z-index:0;}
+    .step-card__icon{font-size:2.5rem;margin-bottom:.8rem;position:relative;z-index:1;}
+    .step-card__title{font-weight:800;font-size:1rem;margin-bottom:.4rem;position:relative;z-index:1;}
+    .step-card__desc{font-size:.85rem;color:var(--gray-500);line-height:1.6;position:relative;z-index:1;}
+    .eligibility-list{display:flex;flex-direction:column;gap:.6rem;}
+    .eligibility-item{display:flex;gap:.8rem;align-items:flex-start;background:var(--white);border-radius:10px;padding:1rem 1.2rem;box-shadow:var(--shadow-xs);border-left:4px solid var(--blue);}
+    .eligibility-item--red{border-left-color:var(--red);}
+    .eligibility-item--yellow{border-left-color:var(--yellow);}
+    .eligibility-item__icon{font-size:1.3rem;flex-shrink:0;}
+    .eligibility-item__text{font-size:.9rem;color:var(--gray-700);line-height:1.6;}
+    .term-card{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);overflow:hidden;}
+    .term-card__head{padding:1.5rem;text-align:center;color:#fff;}
+    .term-card__body{padding:1.5rem;}
+    .term-row{display:flex;justify-content:space-between;align-items:center;padding:.65rem 0;border-bottom:1px solid var(--gray-200);font-size:.9rem;}
+    .term-row:last-child{border:none;}
+    .term-row__label{font-weight:700;color:var(--gray-700);}
+    .term-row__val{font-weight:600;color:var(--blue);}
+    .holiday-table{width:100%;border-collapse:collapse;font-size:.9rem;}
+    .holiday-table th{background:var(--blue-dark);color:#fff;padding:.8rem 1rem;text-align:left;}
+    .holiday-table td{padding:.75rem 1rem;border-bottom:1px solid var(--gray-200);}
+    .holiday-table tr:hover td{background:var(--blue-pale);}
+    .holiday-table tr:last-child td{border-bottom:none;}
+    .conditions-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;}
+    .condition-box{background:var(--white);border-radius:var(--radius);padding:1.2rem;box-shadow:var(--shadow-xs);border-top:3px solid var(--blue);}
+    .condition-box--red{border-top-color:var(--red);}
+    .condition-box--yellow{border-top-color:var(--yellow);}
+    .condition-box__icon{font-size:1.6rem;margin-bottom:.5rem;}
+    .condition-box__title{font-weight:800;font-size:.9rem;margin-bottom:.3rem;color:var(--gray-900);}
+    .condition-box__text{font-size:.83rem;color:var(--gray-500);line-height:1.6;}
+  </style>
+</head>
+<body>
+<div id="navMount"></div>
+
+<div class="page-hero">
+  <div class="page-hero__inner container">
+    <div class="page-hero__breadcrumb"><a href="index.html">Home</a> / Join Us</div>
+    <h1>Join Our School</h1>
+    <p>Everything you need to know about joining Jinja Comprehensive Secondary School – eligibility, requirements and how to apply</p>
+  </div>
+</div>
+
+<section class="section" style="padding-top:3rem;">
+  <div class="container">
+
+    <!-- Why Join Banner -->
+    <div class="alert alert-info" style="margin-bottom:2rem;font-size:.95rem;">
+     
+      <div>
+        <strong>Admissions Are Open!</strong> Join thousands of successful graduates from Jinja Comprehensive Secondary School.
+        We welcome S.1 newcomers, O-Level and A-Level transfers  every term.
+        Visit either campus or call <strong>+256 757 078 010/ 0742719104</strong> to start your enrolment today.
+      </div>
+    </div>
+
+    <!-- Steps to Join -->
+    <h2 class="section-title">How to JICOMP</h2>
+    <p class="section-sub">Follow these simple steps to secure your place at Jinja Comprehensive Secondary School</p>
+    <div class="divider"></div>
+    <div class="step-cards" style="margin-bottom:3rem;">
+      <div class="step-card">
+        <div class="step-card__num">1</div>
+       
+        <div class="step-card__title">Check Eligibility</div>
+        <div class="step-card__desc">Review the eligibility requirements below. Ensure you or 
+          your child meets the minimum qualifications for the desired class.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-card__num">2</div>
+       
+        <div class="step-card__title">Contact the School</div>
+        <div class="step-card__desc">Call us or visit either campus to confirm space 
+          availability in your desired class and campus. Ask about current term reporting dates.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-card__num">3</div>
+      
+        <div class="step-card__title">Collect &amp; Fill Form</div>
+        <div class="step-card__desc">Pick up an admission form from the school office (free of charge) or
+           download a copy here. Fill in all required information completely.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-card__num">4</div>
+        
+        <div class="step-card__title">Submit Documents</div>
+        <div class="step-card__desc">Submit the filled form together with all required documents listed below.
+           Bring originals and photocopies.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-card__num">5</div>
+        
+        <div class="step-card__title">Pay Admission Fee</div>
+        <div class="step-card__desc">Pay the UGX 30,000 admission fee dirctly to the Burser. Bring the receipt to confirm your place.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-card__num">6</div>
+      
+        <div class="step-card__title">Report on Day One</div>
+        <div class="step-card__desc">Arrive on the official reporting date with all required items,
+           at least 50% of term fees and your admission documents.</div>
+      </div>
+    </div>
+
+    <!-- Eligibility -->
+    <h2 class="section-title" id="eligibility">Eligibility Requirements</h2>
+    <div class="divider"></div>
+    <div class="grid-2" style="gap:2rem;margin-bottom:3rem;max-width:1000px;margin:0 auto 3rem;">
+      <div>
+        <h4 style="color:var(--blue);margin-bottom:1rem;font-weight:800;">O-Level Entry (S.1 Entry)</h4>
+        <div class="eligibility-list">
+          <div class="eligibility-item">
+            
+            <div class="eligibility-item__text">Completion of Primary Seven (P.7) with a PLE result slip or certificate from UNEB</div>
+          </div>
+          <div class="eligibility-item">
+           
+            <div class="eligibility-item__text">Minimum aggregate of 12 or below in PLE (lower aggregate = better performance)</div>
+          </div>
+          <div class="eligibility-item eligibility-item--green">
+           
+            <div class="eligibility-item__text">Students with aggregate 13–20 may be admitted on probation with 
+              excellent character references</div>
+          </div>
+          <div class="eligibility-item eligibility-item--green">
+           
+            <div class="eligibility-item__text">Transfers from other schools: provide a transfer letter and most 
+              recent school report/result slip</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h4 style="color:var(--red);margin-bottom:1rem;font-weight:800;">A-Level Entry (S.5 Entry)</h4>
+        <div class="eligibility-list">
+          <div class="eligibility-item eligibility-item--red">
+           
+            <div class="eligibility-item__text">UCE (O-Level) result with a minimum of 6 principal passes
+               (or as per current UNEB requirements)</div>
+          </div>
+          <div class="eligibility-item eligibility-item--yellow">
+           
+            <div class="eligibility-item__text">Credit pass in English Language and Mathematics (for Sciences stream)</div>
+          </div>
+          <div class="eligibility-item eligibility-item--yellow">
+           
+            <div class="eligibility-item__text">Original UCE result slip from UNEB (or certified copy)</div>
+          </div>
+          <div class="eligibility-item">
+           
+            <div class="eligibility-item__text">Two passport photographs and birth certificate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Conditions -->
+    <h2 class="section-title">Conditions of Enrolment</h2>
+    <p class="section-sub">All enrolled students and their parents/guardians agree to abide by the following school conditions</p>
+    <div class="divider"></div>
+    <div class="conditions-grid" style="margin-bottom:3rem;">
+      <div class="condition-box">
+       
+        <div class="condition-box__title">Academic Commitment</div>
+        <div class="condition-box__text">Students must attend all classes, tests and examinations.
+           Regular absenteeism without medical excuse may result in suspension or expulsion.</div>
+      </div>
+      <div class="condition-box condition-box--red">
+       
+        <div class="condition-box__title">School Uniform</div>
+        <div class="condition-box__text">Full school uniform must be worn at all times on campus.
+           Students not in uniform will be sent home to change before re-admission to class.</div>
+      </div>
+      <div class="condition-box condition-box--yellow">
+       
+        <div class="condition-box__title">Fees Payment</div>
+        <div class="condition-box__text">At least 50% of total term fees must be paid at reporting.
+           Outstanding balances must be cleared by visitation day or the student may be sent home.</div>
+      </div>
+      <div class="condition-box">
+       
+        <div class="condition-box__title">Zero Tolerance</div>
+        <div class="condition-box__text">No drugs, alcohol, weapons or immoral behaviour on school premises.
+           Such offences lead to immediate suspension pending parent meeting and possible expulsion.</div>
+      </div>
+      <div class="condition-box condition-box--red">
+       
+        <div class="condition-box__title">Electronics Policy</div>
+        <div class="condition-box__text">Mobile phones are allowed for boarding students under strict supervision.
+           Unauthorized use of phones during class or study time leads to confiscation.</div>
+      </div>
+      <div class="condition-box condition-box--yellow">
+        
+        <div class="condition-box__title">Respect for Property</div>
+        <div class="condition-box__text">Any damage to school property must be repaired or compensated by 
+          the parent/guardian. Students must treat school facilities with respect.</div>
+      </div>
+    </div>
+
+    <!-- Term Dates -->
+    <h2 class="section-title" id="terms">📅 Term Dates – 2025/2026</h2>
+    <p class="section-sub">Official reporting, visitation and holiday dates for all classes. Updated each academic year.</p>
+    <div class="divider"></div>
+    <div class="grid-3" style="gap:1.5rem;margin-bottom:3rem;" id="termDatesGrid">
+      <!-- Loaded by JS -->
+    </div>
+
+    <!-- Holiday Programme -->
+    <h2 class="section-title">Holiday Programme Schedule</h2>
+    <p class="section-sub">Optional revision classes for S.4 and S.6 candidates during school holidays</p>
+    <div class="divider"></div>
+    <div style="max-width:820px;margin:0 auto;">
+      <div class="alert alert-warning" style="margin-bottom:1.5rem;">
+       
+        <div>Holiday programmes are <strong>optional but strongly recommended</strong> for S.4 and S.6 candidates.
+           Fees apply separately. Register with your class teacher or the Deputy Headmaster.</div>
+      </div>
+      <div class="table-wrap">
+        <table class="holiday-table">
+          <thead>
+            <tr><th>Programme</th><th>Target Class</th><th>Duration</th><th>Campus</th><th>Fee</th></tr>
+          </thead>
+          <tbody id="holidayTableBody">
+            <tr><td>Term I Holiday Revision</td><td>S.4 &amp; S.6</td><td>2 weeks (April)</td><td>Both Campuses</td><td>UGX 40,000</td></tr>
+            <tr><td>Term II Holiday Revision</td><td>S.4 &amp; S.6</td><td>2 weeks (August)</td><td>Both Campuses</td><td>UGX 40,000</td></tr>
+            <tr><td>Pre-UNEB Intensive Camp</td><td>S.4</td><td>3 weeks (Sept/Oct)</td><td>Main Campus</td><td>UGX 60,000</td></tr>
+            <tr><td>Pre-UACE Intensive Camp</td><td>S.6</td><td>3 weeks (Sept/Oct)</td><td>Main Campus</td><td>UGX 60,000</td></tr>
+            <tr><td>December Remedial Classes</td><td>All Classes</td><td>2 weeks (December)</td><td>Both Campuses</td><td>UGX 30,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:.8rem;color:var(--gray-500);margin-top:.5rem;">* Holiday programme dates 
+        are confirmed each term. Check the school notice board or contact the administration for exact dates.</p>
+    </div>
+
+    <!-- CTA -->
+    <div style="text-align:center;margin-top:3rem;padding:2.5rem;background:linear-gradient(135deg,var(--blue-dark),var(--blue));border-radius:var(--radius-xl);color:#fff;">
+      <h3 style="font-size:1.5rem;margin-bottom:.5rem;">Ready to Join the JICOMP Family?</h3>
+      <p style="opacity:.88;margin-bottom:1.5rem;">Don't wait – visit either campus or call us today. Spaces fill up fast each term!</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="tel:+256757078010" class="btn btn-yellow btn-lg">Call: +256 757 078 010</a>
+         <a href="tel:+256742719104" class="btn btn-yellow btn-lg">Call: +256 742 719 104</a>
+        
+        <a href="contact.html" class="btn btn-outline-white btn-lg">Send a Message</a>
+        <a href="fees.html" class="btn btn-outline-white btn-lg">View Fees</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<button class="scroll-top" title="Back to top">↑</button>
+<div id="footerMount"></div>
+<script src="js/core.js"></script>
+<script>
+  buildNavbar('join');
+  buildFooter();
+
+  /* ── Term Dates Data (admin-editable via API) ── */
+  const DEFAULT_TERMS = [
+    {term:'Term I 2026',color:' var(--blue-dark)',start:'5 February 2026',end:'25 April 2026',reporting:'5 February 2026',visitation:'22 March 2026',holiday:'26 April – 4 May 2026'},
+    {term:'Term II 2026',color:'var(--red)',start:'5 May 2026',end:'8 August 2026',reporting:'5 May 2026',visitation:'4 July 2026',holiday:'9 August – 17 Aug 2026'},
+    {term:'Term III 2026',color:'#006400',start:'18 August 2026',end:'30 November 2026',reporting:'18 August 2026',visitation:'10 Oct 2026',holiday:'December – January'},
+  ];
+
+  async function loadTermDates(){
+    let terms = DEFAULT_TERMS;
+    try{
+      const res = await API.get('term_dates',{limit:10,sort:'created_at'});
+      if(res.data&&res.data.length) terms=res.data;
+    }catch(e){}
+
+    document.getElementById('termDatesGrid').innerHTML = terms.map(t=>`
+      <div class="term-card">
+        <div class="term-card__head" style="background:${t.color||'var(--blue)'};">
+          <h4 style="font-size:1.1rem;font-weight:800;">${sanitize(t.term)}</h4>
+        </div>
+        <div class="term-card__body">
+          <div class="term-row"><span class="term-row__label"> Reporting Day</span><span class="term-row__val">${sanitize(t.reporting||t.start||'TBA')}</span></div>
+          <div class="term-row"><span class="term-row__label"> Term Ends</span><span class="term-row__val">${sanitize(t.end||'TBA')}</span></div>
+          <div class="term-row"><span class="term-row__label"> Visitation Day</span><span class="term-row__val">${sanitize(t.visitation||'TBA')}</span></div>
+          <div class="term-row"><span class="term-row__label"> Holiday Period</span><span class="term-row__val">${sanitize(t.holiday||'TBA')}</span></div>
+        </div>
+      </div>`).join('');
+  }
+
+  loadTermDates();
+</script>
+</body>
+</html>

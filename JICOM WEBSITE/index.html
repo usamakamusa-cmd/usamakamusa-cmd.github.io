@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Jinja Comprehensive Secondary School – Strive to Greater Heights</title>
+  <meta name="description" content="Jinja Comprehensive Secondary School – Quality education since 2016. Two campuses in Jinja, Uganda. S1–S6, Arts & Sciences, Girls & Boys.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/css/all.min.css">
+  <style>
+    /* ── Stats Banner ── */
+    .stats-ribbon{background:linear-gradient(90deg,var(--blue-dark),var(--blue),var(--red));padding:1.8rem 0;}
+    .stats-ribbon__inner{display:flex;justify-content:space-around;flex-wrap:wrap;gap:1rem;}
+    .stats-ribbon__item{text-align:center;color:var(--white);}
+    .stats-ribbon__num{font-size:2rem;font-weight:900;line-height:1;color:var(--yellow);}
+    .stats-ribbon__lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;opacity:.82;margin-top:.2rem;}
+
+    /* ── Features Strip ── */
+    .features-strip{background:var(--white);padding:2.5rem 0;border-bottom:3px solid var(--gray-100);}
+    .features-strip__inner{display:flex;justify-content:space-around;flex-wrap:wrap;gap:1.5rem;}
+    .feature-chip{display:flex;align-items:center;gap:.7rem;font-size:.9rem;font-weight:600;color:var(--gray-700);}
+    .feature-chip__icon{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+
+    /* ── Quick Links ── */
+    .quick-link{
+      background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);
+      padding:1.8rem;text-align:center;transition:var(--transition);
+      border-bottom:4px solid var(--blue);position:relative;overflow:hidden;
+    }
+    .quick-link::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--blue-pale),transparent);opacity:0;transition:var(--transition);}
+    .quick-link:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);}
+    .quick-link:hover::before{opacity:1;}
+    .quick-link--red{border-bottom-color:var(--red);}
+    .quick-link--yellow{border-bottom-color:var(--yellow);}
+    .quick-link__icon{font-size:2.5rem;margin-bottom:.8rem;display:block;transition:transform .3s ease;}
+    .quick-link:hover .quick-link__icon{transform:scale(1.15) rotate(-5deg);}
+    .quick-link__title{font-weight:800;font-size:1rem;margin-bottom:.4rem;}
+    .quick-link__desc{font-size:.82rem;color:var(--gray-500);line-height:1.5;}
+    .quick-link__arrow{font-size:.75rem;color:var(--blue);margin-top:.6rem;font-weight:700;}
+
+    /* ── News ticker ── */
+    .announce-bar{background:var(--red);color:var(--white);padding:.42rem 0;}
+
+    /* ── Gallery Preview ── */
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,180px);gap:.6rem;border-radius:var(--radius-lg);overflow:hidden;}
+    .gallery-grid img,.gallery-grid .gallery-ph{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+    .gallery-grid__item{overflow:hidden;background:var(--blue-pale);display:flex;align-items:center;justify-content:center;font-size:3rem;}
+    .gallery-grid__item:first-child{grid-row:1/3;grid-column:1/2;}
+    .gallery-grid__item:hover img,.gallery-grid__item:hover .gallery-ph{transform:scale(1.08);}
+    .gallery-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem;background:var(--blue-pale);}
+
+    /* ── Why Choose Us ── */
+    .why-card{
+      display:flex;gap:1.2rem;align-items:flex-start;
+      background:var(--white);border-radius:var(--radius);padding:1.3rem;
+      box-shadow:var(--shadow-xs);transition:var(--transition);
+    }
+    .why-card:hover{transform:translateX(6px);box-shadow:var(--shadow-sm);}
+    .why-card__icon{
+      width:48px;height:48px;border-radius:12px;flex-shrink:0;
+      display:flex;align-items:center;justify-content:center;font-size:1.4rem;
+    }
+    .why-card__title{font-weight:700;margin-bottom:.2rem;font-size:.95rem;}
+    .why-card__desc{font-size:.83rem;color:var(--gray-500);line-height:1.5;}
+
+    /* Marquee achievements */
+    .achieve-marquee{overflow:hidden;padding:.8rem 0;}
+    .achieve-track{display:inline-flex;gap:2rem;animation:ticker 40s linear infinite;white-space:nowrap;}
+    .achieve-item{
+      display:inline-flex;align-items:center;gap:.6rem;
+      background:var(--white);border-radius:50px;padding:.5rem 1.2rem;
+      box-shadow:var(--shadow-xs);font-size:.82rem;font-weight:600;color:var(--gray-700);
+      border:1px solid var(--gray-200);
+    }
+    .achieve-item__icon{font-size:1rem;}
+  </style>
+</head>
+<body>
+<div id="navMount"></div>
+
+<!-- Announcement Bar -->
+<div class="announce-bar">
+  <div class="ticker">
+    <div class="ticker__track" id="tickerTrack">
+      <span class="ticker__item">Admissions Open – Term I 2026. Visit either campus to enrol today!</span>
+      <span class="ticker__item">JICOMP – Producing graduates to Makerere, MUST, Kyambogo & international universities since 2016</span>
+      <span class="ticker__item">Fee payments via Bank of Africa · A/C: 01682050003</span>
+      <span class="ticker__item">Congratulations to Kibungushi Sharif, Kibugutu Yusuf & others studying in Turkey on full scholarships!</span>
+      <span class="ticker__item">📞 Call us: +256 757 078 010 / +256 702 719 104 / +256 770 491 428</span>
+      <!-- duplicate for seamless loop -->
+      <span class="ticker__item">Admissions Open – Term I 2026. Visit either campus to enrol today!</span>
+      <span class="ticker__item">JICOMP – Producing graduates to Makerere, MUST, Kyambogo & international universities since 2016</span>
+      <span class="ticker__item">Fee payments via Bank of Africa · A/C: 01682050003</span>
+      <span class="ticker__item">Congratulations to Kibungushi Sharif, Kibugutu Yusuf & others studying in Turkey on full scholarships!</span>
+      <span class="ticker__item">📞 Call us: +256 757 078 010 / +256 702 719 104 / +256 770 491 428</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="hero">
+  <!-- Animated BG slides -->
+  <div class="hero__bg-slider">
+    <div class="hero__bg-slide active" style="background-image:url('assets/background.jpg')"></div>
+  </div>
+  <div class="hero__overlay"></div>
+
+  <!-- Floating particles -->
+  <canvas class="particles-bg" id="particleCanvas"></canvas>
+
+  <div class="hero__content container">
+    <div class="hero__logo-ring">
+      <img src="assets/logo.jpg" alt="JICOMP Logo"
+           onerror="this.onerror=null;this.src='assets/logo.svg';">
+    </div>
+   
+    <h1 class="hero__title">
+      Jinja Comprehensive<br><span>Secondary School</span>
+    </h1>
+    <p class="hero__motto">"Strive to Greater Heights"</p>
+    <div class="hero__divider"></div>
+   
+
+    <!-- AUTO-INCREMENT COUNTERS -->
+    <div class="hero__counters">
+      <div class="hero__counter">
+        <span class="hero__counter-num count-up" id="counterS6" data-target="750" data-suffix="+">750+</span>
+        <div class="hero__counter-label">Students Completed S6<br>(A-Level Graduates)</div>
+      </div>
+      <div class="hero__counter">
+        <span class="hero__counter-num count-up" id="counterS4" data-target="1200" data-suffix="+">1200+</span>
+        <div class="hero__counter-label">Students Completed S4<br>(O-Level Graduates)</div>
+      </div>
+      <div class="hero__counter">
+        <span class="hero__counter-num count-up" data-target="1245" data-suffix="+">1245+</span>
+        <div class="hero__counter-label">Total Enrolment<br>(Both Campuses)</div>
+      </div>
+      <div class="hero__counter">
+        <span class="hero__counter-num count-up" data-target="10" data-suffix="">10</span>
+        <div class="hero__counter-label">Years of<br>Excellence</div>
+      </div>
+    </div>
+
+    <div class="hero__ctas">
+      <a href="join.html" class="btn btn-yellow btn-lg">Join Our School</a>
+      <a href="about.html" class="btn btn-outline-white btn-lg">Learn About Us</a>
+      <a href="fees.html" class="btn btn-outline-white btn-lg">View Fees</a>
+    </div>
+  </div>
+
+  <div class="hero__scroll">
+    <i class="fas fa-chevron-down"></i>
+    <span>Explore</span>
+  </div>
+</section>
+
+<!-- ═══ FEATURES STRIP ═══ -->
+<div class="features-strip">
+  <div class="container">
+    <div class="features-strip__inner">
+      <div class="feature-chip float">
+        <div class="feature-chip__icon" style="background:#E0F4FF;"></div>
+        S1 – S6 Education
+      </div>
+      <div class="feature-chip float float-d1">
+        <div class="feature-chip__icon" style="background:#FFF0F0;"></div>
+        Arts &amp; Sciences
+      </div>
+      <div class="feature-chip float float-d2">
+        <div class="feature-chip__icon" style="background:#FFF8E0;"></div>
+        Girls &amp; Boys
+      </div>
+      <div class="feature-chip float float-d3">
+        <div class="feature-chip__icon" style="background:#F0FFF4;"></div>
+        Sports &amp; Recreation
+      </div>
+     
+      <div class="feature-chip float float-d1">
+        <div class="feature-chip__icon" style="background:#FFF8E0;"></div>
+        International Scholarships
+      </div>
+      <div class="feature-chip float float-d2">
+        <div class="feature-chip__icon" style="background:#F0FFF4;"></div>
+        All Religions
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ STATS RIBBON ═══ -->
+<div class="stats-ribbon">
+  <div class="stats-ribbon__inner container">
+    <div class="stats-ribbon__item">
+      <div class="stats-ribbon__num count-up" data-target="2">2</div>
+      <div class="stats-ribbon__lbl">Campuses</div>
+    </div>
+    <div class="stats-ribbon__item">
+      <div class="stats-ribbon__num count-up" data-target="1000" data-suffix="+">1000+</div>
+      <div class="stats-ribbon__lbl">Students</div>
+    </div>
+    <div class="stats-ribbon__item">
+      <div class="stats-ribbon__num count-up" data-target="80" data-suffix="+">80+</div>
+      <div class="stats-ribbon__lbl">Staff Members</div>
+    </div>
+    <div class="stats-ribbon__item">
+      <div class="stats-ribbon__num count-up" data-target="56">56</div>
+      <div class="stats-ribbon__lbl">Students in Year One (2016)</div>
+    </div>
+    <div class="stats-ribbon__item">
+      <div class="stats-ribbon__num count-up" data-target="6">6</div>
+      <div class="stats-ribbon__lbl">Academic Levels</div>
+    </div>
+    <div class="stats-ribbon__item">
+      <div class="stats-ribbon__num count-up" data-target="9">9</div>
+      <div class="stats-ribbon__lbl">Years of Excellence</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ QUICK LINKS ═══ -->
+<section class="section" id="quick-links">
+  <div class="container">
+    <h2 class="section-title">Welcome to JICOMP Portal</h2>
+    <p class="section-sub">Everything you need at your fingertips – explore our school online</p>
+    <div class="divider"></div>
+    <div class="grid-4">
+      <a href="about.html" class="quick-link">
+        
+        <div class="quick-link__title">About Us</div>
+        <div class="quick-link__desc">Our history, leadership, mission, vision and achievements</div>
+        <div class="quick-link__arrow">Learn More →</div>
+      </a>
+      <a href="services.html" class="quick-link quick-link--red">
+        
+        <div class="quick-link__title">Our Services</div>
+        <div class="quick-link__desc">O-Level, A-Level, Arts, Sciences, Sports, Boarding & more</div>
+        <div class="quick-link__arrow" style="color:var(--red);">Explore →</div>
+      </a>
+      <a href="fees.html" class="quick-link quick-link--yellow">
+       
+        <div class="quick-link__title">Fees Structure</div>
+        <div class="quick-link__desc">Transparent fee schedule for all classes, day and boarding</div>
+        <div class="quick-link__arrow" style="color:var(--yellow-dark);">View Fees →</div>
+      </a>
+      <a href="join.html" class="quick-link">
+       
+        <div class="quick-link__title">Join Us</div>
+        <div class="quick-link__desc">Eligibility, admission requirements and how to enrol</div>
+        <div class="quick-link__arrow">Apply Now →</div>
+      </a>
+      <a href="testimonials.html" class="quick-link quick-link--yellow">
+        
+        <div class="quick-link__title">Testimonials</div>
+        <div class="quick-link__desc">Stories from our alumni, scholars and bursary students</div>
+        <div class="quick-link__arrow" style="color:var(--yellow-dark);">Read Stories →</div>
+      </a>
+      <a href="contact.html" class="quick-link quick-link--red">
+       
+        <div class="quick-link__title">Contact Us</div>
+        <div class="quick-link__desc">Reach either campus directly – we're always available</div>
+        <div class="quick-link__arrow" style="color:var(--red);">Get in Touch →</div>
+      </a>
+      <a href="login.html?role=student" class="quick-link">
+        
+        <div class="quick-link__title">Student Portal</div>
+        <div class="quick-link__desc">Access notices, assignments and school resources</div>
+        <div class="quick-link__arrow">Login →</div>
+      </a>
+      <a href="https://www.uneb.ac.ug" target="_blank" class="quick-link quick-link--red">
+      
+        <div class="quick-link__title">UNEB Portal</div>
+        <div class="quick-link__desc">Check national UCE & UACE examination results</div>
+        <div class="quick-link__arrow" style="color:var(--red);">Visit UNEB ↗</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY CHOOSE US ═══ -->
+<section class="section section--alt animated-section" id="why-us">
+  <div class="container">
+    <h2 class="section-title">Why Choose JICOMP?</h2>
+    <p class="section-sub">A decade of producing excellent graduates for Uganda and the world</p>
+    <div class="divider"></div>
+    <div class="grid-2" style="gap:1rem;max-width:900px;margin:0 auto;">
+      <div class="why-card">
+       
+        <div>
+          <div class="why-card__title">Academic Excellence</div>
+          <div class="why-card__desc">Consistent UNEB results. Graduates admitted to MAK, MUBS , MUST,
+             IUIU, Kyambogo, KIU, Gulu, Kabale, Busitema, Soroti & Kampala Universities every year.</div>
+        </div>
+      </div>
+      <div class="why-card">
+       
+        <div>
+          <div class="why-card__title">International Scholarships</div>
+          <div class="why-card__desc">Selected outstanding students sent to study in Turkey and other countries at no cost.
+             Kibungushi Sharif, Kibugutu Yusuf among beneficiaries.</div>
+        </div>
+      </div>
+      <div class="why-card">
+       
+        <div>
+          <div class="why-card__title">Bursary Programme</div>
+          <div class="why-card__desc">Deserving students can access school administration bursaries. No student should
+             be denied education due to finances.</div>
+        </div>
+      </div>
+      <div class="why-card">
+       
+        <div>
+          <div class="why-card__title">Two Dedicated Campuses</div>
+          <div class="why-card__desc">Main Campus on Kyamagwa Road and Green Campus near Mafubira Primary School – both equipped for learning.</div>
+        </div>
+      </div>
+      <div class="why-card">
+        
+        <div>
+          <div class="why-card__title">Arts &amp; Sciences Available</div>
+          <div class="why-card__desc">Choose from Arts or Sciences combinations at both O-Level and A-Level.
+             Fully equipped laboratories and libraries.</div>
+        </div>
+      </div>
+      <div class="why-card">
+       
+        <div>
+          <div class="why-card__title">UNEB Certified Centre</div>
+          <div class="why-card__desc">Fully registered and certified with all Ugandan education authorities.
+             UNEB centre numbers for all examination levels.</div>
+        </div>
+      </div>
+      <div class="why-card">
+       
+        <div>
+          <div class="why-card__title">Sports &amp; Co-curriculars</div>
+          <div class="why-card__desc">Football, netball,music ,dance and more. We believe in developing the
+             whole child beyond the classroom.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ACHIEVEMENT MARQUEE ═══ -->
+<div class="achieve-marquee" style="background:var(--blue-pale);padding:1.2rem 0;">
+  <div class="achieve-track">
+    <div class="achieve-item"><span class="achieve-item__icon"></span> Makerere University Graduates</div>
+    <div class="achieve-item"><span class="achieve-item__icon"></span> MUST Medical Students</div>
+    <div class="achieve-item"><span class="achieve-item__icon"></span> Kyambogo University Engineers</div>
+    <div class="achieve-item"><span class="achieve-item__icon"></span> KIU Law Graduates</div>
+    <div class="achieve-item"><span class="achieve-item__icon"></span> Turkey Scholarship Holders</div>
+    <div class="achieve-item"><span class="achieve-item__icon"></span> Bursary Programme Alumni</div>
+    <!-- duplicate -->
+    <div class="achieve-item"><span class="achieve-item__icon"></span> Makerere University Graduates</div>
+    <div class="achieve-item"><span class="achieve-item__icon"></span> MUST Medical Students</div>
+    <div class="achieve-item"><span class="achieve-item__icon"></span> Kyambogo University Engineers</div>
+    <div class="achieve-item"><span class="achieve-item__icon"></span> KIU Law Graduates</div>
+    <div class="achieve-item"><span class="achieve-item__icon"></span> Turkey Scholarship Holders</div>
+    <div class="achieve-item"><span class="achieve-item__icon"></span> Bursary Programme Alumni</div>
+  </div>
+</div>
+
+<!-- ═══ CAMPUS CARDS ═══ -->
+<section class="section" id="campuses">
+  <div class="container">
+    <h2 class="section-title">Our Two Campuses</h2>
+    <p class="section-sub">Two centres of excellence united by one vision</p>
+    <div class="divider"></div>
+    <div class="grid-2" style="max-width:900px;margin:0 auto;gap:2rem;">
+      <div class="card" style="overflow:hidden;">
+        <div style="background:linear-gradient(135deg,var(--blue-dark),var(--blue));padding:2.5rem;text-align:center;color:var(--white);">
+          <div style="font-size:3.5rem;margin-bottom:.8rem;animation:float 3s ease-in-out infinite;"></div>
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:.4rem;">Main Campus</h3>
+          <p style="opacity:.85;font-size:.9rem;">Kyamagwa Road, Behind Mafubira Health Centre III</p>
+        </div>
+        <div class="card__body">
+          <ul style="display:flex;flex-direction:column;gap:.5rem;font-size:.9rem;color:var(--gray-700);">
+            <li>Senior One to Senior Six</li>
+            <li>O-Level & A-Level</li>
+            <li>Arts & Sciences Streams</li>
+            <li>Computer Lab & Library</li>
+            <li>Sports Facilities</li>
+            <li>Day Scholars & Boarding</li>
+          </ul>
+          <div style="display:flex;gap:.6rem;margin-top:1.2rem;flex-wrap:wrap;">
+            <a href="contact.html#main" class="btn btn-primary btn-sm">Get Directions</a>
+            <a href="tel:+256757078010" class="btn btn-outline btn-sm">Call Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="overflow:hidden;">
+        <div style="background:linear-gradient(135deg,#006400,#228B22);padding:2.5rem;text-align:center;color:var(--white);">
+          
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:.4rem;">Green Campus</h3>
+          <p style="opacity:.85;font-size:.9rem;">Near Mafubira Primary School, Mafubira</p>
+        </div>
+        <div class="card__body">
+          <ul style="display:flex;flex-direction:column;gap:.5rem;font-size:.9rem;color:var(--gray-700);">
+            <li>Senior One to Senior Four</li>
+            <li>O-Level Programme</li>
+            <li>Arts & Sciences</li>
+            <li>Serene learning environment</li>
+            <li>Science Laboratories</li>
+            <li>Day & Boarding options</li>
+          </ul>
+          <div style="display:flex;gap:.6rem;margin-top:1.2rem;flex-wrap:wrap;">
+            <a href="contact.html#green" class="btn btn-sm" style="background:#006400;color:#fff;">Get Directions</a>
+            <a href="tel:+256702719104" class="btn btn-sm" style="border:2px solid #006400;color:#006400;">Call Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS PREVIEW ═══ -->
+<section class="section section--alt" id="testi-preview">
+  <div class="container">
+    <h2 class="section-title">What Our Alumni Say</h2>
+    <p class="section-sub">Real stories from students who walked these halls</p>
+    <div class="divider"></div>
+    <div class="grid-3" id="testiPreviewGrid"></div>
+    <div style="text-align:center;margin-top:2rem;">
+      <a href="testimonials.html" class="btn btn-primary btn-lg">Read All Testimonials →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ UNEB CTA ═══ -->
+<section class="section" style="background:linear-gradient(135deg,var(--blue-dark),var(--red));" id="uneb-cta">
+  <div class="container" style="text-align:center;color:var(--white);">
+    <h2 class="section-title" style="color:var(--white);">UNEB – National Examination Results</h2>
+    <p style="opacity:.88;max-width:600px;margin:0 auto 1.5rem;line-height:1.7;font-size:1rem;">
+      JICOMP is a fully certified UNEB examination centre for UCE (O-Level) and UACE (A-Level).
+      Our students consistently achieve outstanding national results. Check results at the official UNEB portal.
+    </p>
+    <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
+      <a href="https://www.uneb.ac.ug" target="_blank" rel="noopener" class="btn btn-yellow btn-lg">
+        🔗 Visit UNEB Portal ↗
+      </a>
+      <a href="about.html" class="btn btn-outline-white btn-lg">Our Performance</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GALLERY PREVIEW ═══ -->
+<section class="section" id="gallery">
+  <div class="container">
+    <h2 class="section-title">Life at JICOMP</h2>
+    <p class="section-sub">A glimpse into our vibrant school community</p>
+    <div class="divider"></div>
+    <div class="gallery-grid">
+      <div class="gallery-grid__item"><div class="gallery-ph">🏫</div></div>
+      <div class="gallery-grid__item"><div class="gallery-ph">📚</div></div>
+      <div class="gallery-grid__item"><div class="gallery-ph">⚽</div></div>
+      <div class="gallery-grid__item"><div class="gallery-ph">🔬</div></div>
+      <div class="gallery-grid__item"><div class="gallery-ph">🎓</div></div>
+    </div>
+    <p style="text-align:center;font-size:.82rem;color:var(--gray-500);margin-top:.8rem;">
+      📷 Replace gallery placeholders with actual school photos in the <code>assets/</code> folder
+    </p>
+  </div>
+</section>
+
+<!-- ═══ CTA STRIP ═══ -->
+<section class="section" style="background:var(--yellow);" id="cta-strip">
+  <div class="container" style="text-align:center;">
+    <h2 class="section-title" style="color:var(--gray-900);">Ready to Join the JICOMP Family?</h2>
+    <p style="color:var(--gray-700);font-size:1.05rem;margin-bottom:2rem;">
+      Enrolment is open. Visit either campus or call us today.
+    </p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="join.html" class="btn btn-red btn-lg"> Apply Now</a>
+      <a href="contact.html" class="btn btn-lg" style="background:var(--gray-900);color:#fff;">Contact Us</a>
+      <a href="fees.html" class="btn btn-outline btn-lg" style="border-color:var(--gray-900);color:var(--gray-900);">View Fees</a>
+    </div>
+  </div>
+</section>
+
+<button class="scroll-top" title="Back to top">↑</button>
+<div id="footerMount"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/core.js"></script>
+<script>
+  buildNavbar('home');
+  buildFooter();
+  initHeroSlider();
+
+  /* ── Particle Canvas ── */
+  (function(){
+    const canvas=document.getElementById('particleCanvas');
+    if(!canvas)return;
+    const ctx=canvas.getContext('2d');
+    let W,H,pts=[];
+    function resize(){W=canvas.width=canvas.offsetWidth;H=canvas.height=canvas.offsetHeight;}
+    resize();window.addEventListener('resize',resize);
+    for(let i=0;i<60;i++)pts.push({x:Math.random()*1000,y:Math.random()*800,r:Math.random()*2+1,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,o:Math.random()*.5+.1});
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      pts.forEach(p=>{
+        p.x+=p.vx;p.y+=p.vy;
+        if(p.x<0||p.x>W)p.vx*=-1;
+        if(p.y<0||p.y>H)p.vy*=-1;
+        ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle=`rgba(255,215,0,${p.o})`;ctx.fill();
+      });
+      requestAnimationFrame(draw);
+    }
+    draw();
+  })();
+
+  /* ── Testimonials Preview ── */
+  const TESTI_PREVIEW = [
+    {quote:"JCSS gave me the discipline and academic foundation I needed. I'm now at Makerere University studying Law.",name:"[Alumni Name]",meta:"Class of 2022 · Alumni",badge:"🏛️",color:"blue"},
+    {quote:"I was supported through the school bursary programme. Today I hold a degree from Kyambogo University.",name:"[Alumni Name]",meta:"Class of 2020 · Bursary Beneficiary",badge:"💰",color:"red"},
+    {quote:"From JCSS in Jinja to university in Turkey – I am living proof that this school opens doors worldwide.",name:"Kibungushi Sharif",meta:"Class of 2023 · Turkey Scholarship",badge:"✈️",color:"yellow"}
+  ];
+
+  document.getElementById('testiPreviewGrid').innerHTML = TESTI_PREVIEW.map(t => `
+    <div class="testi-card testi-card--${t.color}">
+      <div class="testi-card__badge"><span class="badge badge-${t.color==='blue'?'blue':t.color==='red'?'red':'yellow'}">${t.badge}</span></div>
+      <p class="testi-card__quote">"${t.quote}"</p>
+      <div class="testi-card__author">
+        <div class="testi-card__avatar">${t.badge}</div>
+        <div>
+          <div class="testi-card__name">${t.name}</div>
+          <div class="testi-card__meta">${t.meta}</div>
+        </div>
+      </div>
+    </div>`).join('');
+</script>
+</body>
+</html>

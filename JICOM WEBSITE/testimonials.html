@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Testimonials – Jinja Comprehensive Secondary School</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/css/all.min.css">
+  <style>
+    .filter-bar{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem;align-items:center;}
+    .filter-btn{padding:.45rem 1.1rem;border-radius:50px;font-size:.82rem;font-weight:700;border:2px solid var(--gray-200);cursor:pointer;transition:var(--transition);}
+    .filter-btn.active,.filter-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+    .testi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;}
+    .testi-full-card{
+      background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);
+      padding:2rem;transition:var(--transition);border-top:4px solid var(--blue);
+      position:relative;overflow:hidden;
+    }
+    .testi-full-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);}
+    .testi-full-card--red{border-top-color:var(--red);}
+    .testi-full-card--yellow{border-top-color:var(--yellow);}
+    .testi-full-card--green{border-top-color:#228B22;}
+    .testi-full-card__category{
+      position:absolute;top:1rem;right:1rem;
+      font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+      padding:.25rem .65rem;border-radius:20px;background:var(--blue-pale);color:var(--blue);
+    }
+    .testi-full-card__quote-mark{
+      font-family:'Playfair Display',serif;font-size:4rem;color:var(--blue-pale);
+      line-height:.8;margin-bottom:.5rem;display:block;
+    }
+    .testi-full-card__text{font-style:italic;font-size:.93rem;line-height:1.75;color:var(--gray-700);margin-bottom:1.5rem;}
+    .testi-full-card__author{display:flex;align-items:center;gap:.9rem;}
+    .testi-full-card__avatar{
+      width:52px;height:52px;border-radius:50%;overflow:hidden;flex-shrink:0;
+      background:var(--blue-pale);display:flex;align-items:center;justify-content:center;
+      font-size:1.4rem;border:3px solid var(--blue);
+    }
+    .testi-full-card__avatar img{width:100%;height:100%;object-fit:cover;}
+    .testi-full-card__name{font-weight:800;font-size:.95rem;color:var(--gray-900);}
+    .testi-full-card__meta{font-size:.77rem;color:var(--gray-500);}
+    .testi-full-card__rating{color:var(--yellow);font-size:.9rem;margin-top:.2rem;}
+
+    /* Submission Form */
+    .submit-form-wrap{
+      background:var(--white);border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);
+      padding:2.5rem;max-width:680px;margin:0 auto;
+    }
+    .form-section-title{font-weight:800;color:var(--blue);font-size:1.05rem;margin:1.5rem 0 .8rem;padding-bottom:.4rem;border-bottom:2px solid var(--blue-pale);}
+    .category-select-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.7rem;margin-bottom:1rem;}
+    .cat-option{border:2px solid var(--gray-200);border-radius:10px;padding:.8rem;cursor:pointer;transition:var(--transition);text-align:center;}
+    .cat-option:hover,.cat-option.selected{border-color:var(--blue);background:var(--blue-pale);}
+    .cat-option__icon{font-size:1.6rem;margin-bottom:.3rem;}
+    .cat-option__label{font-size:.8rem;font-weight:700;color:var(--gray-700);}
+    .char-counter{font-size:.75rem;color:var(--gray-500);text-align:right;margin-top:.2rem;}
+  </style>
+</head>
+<body>
+<div id="navMount"></div>
+
+<div class="page-hero">
+  <div class="page-hero__inner container">
+    <div class="page-hero__breadcrumb"><a href="index.html">Home</a> / Testimonials</div>
+    <h1>Testimonials</h1>
+    <p>Real stories from our alumni, scholars, bursary students and parents</p>
+  </div>
+</div>
+
+<section class="section" style="padding-top:3rem;">
+  <div class="container">
+
+    <!-- Stats row -->
+    <div class="grid-4" style="margin-bottom:3rem;gap:1rem;">
+      <div class="stat-block">
+        <div class="stat-block__num count-up" data-target="0" id="testiCountAll">0</div>
+        <div class="stat-block__label">Total Testimonials</div>
+      </div>
+      <div class="stat-block stat-block--red">
+        <div class="stat-block__num" style="color:var(--red);" id="testiCountGrad">0</div>
+        <div class="stat-block__label">Graduates</div>
+      </div>
+      <div class="stat-block stat-block--yellow">
+        <div class="stat-block__num" style="color:var(--yellow-dark);" id="testiCountScholar">0</div>
+        <div class="stat-block__label">Scholarship Recipients</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-block__num" id="testiCountParent">0</div>
+        <div class="stat-block__label">Parent & Staff Reviews</div>
+      </div>
+    </div>
+
+    <h2 class="section-title">What People Say About JICOMP</h2>
+    <p class="section-sub">Filter by category to explore stories from different members of the JICOMP community</p>
+    <div class="divider"></div>
+
+    <!-- Filter bar -->
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-cat="all">All</button>
+      <button class="filter-btn" data-cat="graduate">Graduates</button>
+      <button class="filter-btn" data-cat="current">Current Students</button>
+      <button class="filter-btn" data-cat="scholarship">Scholarship Recipients</button>
+      <button class="filter-btn" data-cat="bursary">Bursary Students</button>
+      <button class="filter-btn" data-cat="government">Gov't Sponsored</button>
+      <button class="filter-btn" data-cat="parent">Parents</button>
+      <button class="filter-btn" data-cat="staff">Staff</button>
+    </div>
+
+    <!-- Testimonials Grid -->
+    <div class="testi-grid" id="testiGrid">
+      <div style="text-align:center;padding:3rem;color:var(--gray-500);grid-column:1/-1;">
+        <div style="font-size:2.5rem;margin-bottom:.8rem;">⏳</div>
+        <p>Loading testimonials...</p>
+      </div>
+    </div>
+
+    <div id="noResults" style="display:none;text-align:center;padding:3rem;color:var(--gray-500);">
+      <div style="font-size:2.5rem;margin-bottom:.8rem;">🔍</div>
+      <p>No testimonials found for this category yet. Be the first to share your story!</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- Submit Testimonial -->
+<section class="section section--alt" id="submit">
+  <div class="container">
+    <h2 class="section-title">Share Your Story</h2>
+    <p class="section-sub">Your experience at JICOMP can inspire others. Submit your testimonial for admin review and publication.</p>
+    <div class="divider"></div>
+
+    <div class="submit-form-wrap">
+      <div class="alert alert-info" style="margin-bottom:1.5rem;">
+        
+        <div>All testimonials are reviewed by the school administration before being published. Spam and inappropriate content will not be approved.</div>
+      </div>
+
+      <div class="form-section-title">Your Category</div>
+      <div class="category-select-grid" id="catGrid">
+        <div class="cat-option selected" data-val="graduate" onclick="selectCat(this)"><div class="cat-option__icon"></div><div class="cat-option__label">Graduate / Alumni</div></div>
+        <div class="cat-option" data-val="current" onclick="selectCat(this)"><div class="cat-option__icon"></div><div class="cat-option__label">Current Student</div></div>
+        <div class="cat-option" data-val="scholarship" onclick="selectCat(this)"><div class="cat-option__icon"></div><div class="cat-option__label">Scholarship Recipient</div></div>
+        <div class="cat-option" data-val="bursary" onclick="selectCat(this)"><div class="cat-option__icon"></div><div class="cat-option__label">Bursary Student</div></div>
+        <div class="cat-option" data-val="government" onclick="selectCat(this)"><div class="cat-option__icon"></div><div class="cat-option__label">Gov't Sponsored</div></div>
+        <div class="cat-option" data-val="parent" onclick="selectCat(this)"><div class="cat-option__icon"></div><div class="cat-option__label">Parent / Guardian</div></div>
+      </div>
+
+      <form id="testiForm" onsubmit="submitTestimonial(event)">
+        <input type="hidden" id="catHidden" value="graduate">
+
+        <div class="form-section-title">Your Details</div>
+        <div class="grid-2" style="gap:1rem;">
+          <div class="form-group">
+            <label class="form-label" for="tfName">Full Name *</label>
+            <input type="text" id="tfName" class="form-control" placeholder="e.g. John Mukasa" required maxlength="80">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tfClass">Year / Class Completed *</label>
+            <input type="text" id="tfClass" class="form-control" placeholder="e.g. S.4 – 2023 or S.6 – 2022" required maxlength="60">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tfCampus">Campus Attended *</label>
+          <select id="tfCampus" class="form-control" required>
+            <option value=""> Select Campus</option>
+            <option value="Main Campus">Main Campus</option>
+            <option value="Green Campus">Green Campus</option>
+            <option value="Both Campuses">Both Campuses</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tfCurrentStatus">Current Status / Where are you now? *</label>
+          <input type="text" id="tfCurrentStatus" class="form-control" placeholder="e.g. S.6 student at JICOMP / Student at Makerere University / Engineer" required maxlength="120">
+        </div>
+
+        <div class="form-section-title">Your Testimonial</div>
+        <div class="form-group">
+          <label class="form-label" for="tfTestimony">Your Story / Experience *</label>
+          <textarea id="tfTestimony" class="form-control" rows="6" placeholder="Share your experience at JICOMP. What did the school mean to you? How has it shaped your life?" required maxlength="800" oninput="updateCharCount(this,'testiCharCount')"></textarea>
+          <div class="char-counter" id="testiCharCount">0 / 800 characters</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tfRating">Overall Rating *</label>
+          <select id="tfRating" class="form-control" required>
+            <option value="5">⭐⭐⭐⭐⭐ Excellent (5/5)</option>
+            <option value="4">⭐⭐⭐⭐ Very Good (4/5)</option>
+            <option value="3">⭐⭐⭐ Good (3/5)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tfEmail">Email Address (optional, not published)</label>
+          <input type="email" id="tfEmail" class="form-control" placeholder="your@email.com" maxlength="120">
+          <div class="form-hint">Your email is never published. Used only if admin needs to verify your story.</div>
+        </div>
+
+        <div id="testiFormMsg" style="display:none;"></div>
+
+        <button type="submit" id="testiSubmitBtn" class="btn btn-primary btn-lg" style="width:100%;margin-top:.5rem;">
+          Submit Testimonial for Review
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<button class="scroll-top" title="Back to top">↑</button>
+<div id="footerMount"></div>
+<script src="js/core.js"></script>
+<script>
+  buildNavbar('testimonials');
+  buildFooter();
+
+  /* ── Seed testimonials ── */
+  const SEED_TESTIMONIALS = [
+    {id:'seed1',name:'Kibungushi Sharif',category:'scholarship',campus:'Main Campus',classYear:'S.6 – 2023',currentStatus:'University student in Turkey (Full Scholarship)',text:'JCSS gave me the academic foundation and discipline I needed. Through the school\'s international scholarship programme, I am now studying in Turkey completely free. I am forever grateful to the Executive Director Mr. Balabyeki and all the teachers who believed in me.',rating:5,approved:true,createdAt:Date.now()-86400000*10},
+    {id:'seed2',name:'Kibugutu Yusuf',category:'scholarship',campus:'Main Campus',classYear:'S.6 – 2023',currentStatus:'University student in Turkey (Full Scholarship)',text:'When they told me I had a scholarship to study abroad, I thought it was a dream. JCSS opened that door for me. The teachers here push you to be your very best. I am proud to be a JCSS alumnus.',rating:5,approved:true,createdAt:Date.now()-86400000*9},
+    {id:'seed3',name:'[Alumni Name – Placeholder]',category:'graduate',campus:'Main Campus',classYear:'S.6 – 2022',currentStatus:'Law Student, Makerere University',text:'The discipline at JCSS is top-notch. I went from S.1 struggling in Maths to passing A-Level and getting admitted to Makerere to study Law. This school changes lives. The teaching is excellent and the environment pushes you forward.',rating:5,approved:true,createdAt:Date.now()-86400000*8},
+    {id:'seed4',name:'[Alumni Name – Placeholder]',category:'bursary',campus:'Green Campus',classYear:'S.4 – 2021',currentStatus:'Diploma student, Kyambogo University',text:'I was about to drop out due to fees. The school administration offered me a bursary that covered most of my fees for two terms. Today I am at Kyambogo. JCSS literally saved my education.',rating:5,approved:true,createdAt:Date.now()-86400000*7},
+    {id:'seed5',name:'[Parent Name – Placeholder]',category:'parent',campus:'Main Campus',classYear:'N/A',currentStatus:'Parent of two JCSS students',text:'I have two children at JCSS – one at S.3 and one at S.5. I am very satisfied with the discipline, the communication from teachers and the overall environment. The school is safe and the meals are nutritious. I recommend it to every parent.',rating:5,approved:true,createdAt:Date.now()-86400000*6},
+    {id:'seed7',name:'[Student Name – Placeholder]',category:'current',campus:'Green Campus',classYear:'S.3 – 2025 (Current)',currentStatus:'S.3 student, Green Campus',text:'I love JCSS Green Campus. The environment is so peaceful and perfect for studying. Teachers are strict but fair. My grades have improved a lot since joining. I am excited to sit my UCE here.',rating:4,approved:true,createdAt:Date.now()-86400000*4},
+  ];
+
+  let allTestimonials = [...SEED_TESTIMONIALS];
+  let currentFilter = 'all';
+
+  /* Load from API then merge */
+  async function loadTestimonials(){
+    try{
+      const res = await API.get('testimonials',{limit:100,sort:'created_at'});
+      if(res.data&&res.data.length){
+        const approved = res.data.filter(t=>t.approved);
+        allTestimonials = [...SEED_TESTIMONIALS,...approved];
+      }
+    }catch(e){/* use seeds only */}
+    renderTestimonials();
+    updateCounts();
+  }
+
+  const CAT_COLORS={graduate:'blue',current:'blue',scholarship:'red',bursary:'yellow',government:'yellow',parent:'green',staff:'green'};
+  const CAT_LABELS={graduate:'Graduate',current:'Current Student',scholarship:'Scholarship Recipient',bursary:'Bursary Student',government:'Gov\'t Sponsored',parent:'Parent',staff:'Staff'};
+
+  function renderTestimonials(){
+    const filtered = currentFilter==='all'?allTestimonials:allTestimonials.filter(t=>t.category===currentFilter);
+    const grid = document.getElementById('testiGrid');
+    const no = document.getElementById('noResults');
+    if(!filtered.length){grid.innerHTML='';no.style.display='block';return;}
+    no.style.display='none';
+    grid.innerHTML = filtered.map(t=>{
+      const stars = '⭐'.repeat(parseInt(t.rating)||5);
+      const col = CAT_COLORS[t.category]||'blue';
+      const cat = CAT_LABELS[t.category]||t.category;
+      return `
+      <div class="testi-full-card testi-full-card--${col}">
+        <div class="testi-full-card__category">${cat}</div>
+        <span class="testi-full-card__quote-mark">"</span>
+        <p class="testi-full-card__text">${sanitize(t.text)}</p>
+        <div class="testi-full-card__author">
+          <div class="testi-full-card__avatar">${t.avatarEmoji||'👤'}</div>
+          <div>
+            <div class="testi-full-card__name">${sanitize(t.name)}</div>
+            <div class="testi-full-card__meta">${sanitize(t.classYear||'')} · ${sanitize(t.campus||'')} · ${sanitize(t.currentStatus||'')}</div>
+            <div class="testi-full-card__rating">${stars}</div>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function updateCounts(){
+    document.getElementById('testiCountAll').textContent = allTestimonials.length;
+    document.getElementById('testiCountGrad').textContent = allTestimonials.filter(t=>t.category==='graduate').length;
+    document.getElementById('testiCountScholar').textContent = allTestimonials.filter(t=>t.category==='scholarship').length;
+    document.getElementById('testiCountParent').textContent = allTestimonials.filter(t=>t.category==='parent'||t.category==='staff').length;
+  }
+
+  /* Filter buttons */
+  document.getElementById('filterBar').addEventListener('click',e=>{
+    const btn = e.target.closest('.filter-btn');
+    if(!btn)return;
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.cat;
+    renderTestimonials();
+  });
+
+  /* Category select */
+  function selectCat(el){
+    document.querySelectorAll('.cat-option').forEach(c=>c.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById('catHidden').value = el.dataset.val;
+  }
+
+  /* Char count */
+  function updateCharCount(el,counterId){
+    document.getElementById(counterId).textContent = `${el.value.length} / ${el.maxLength} characters`;
+  }
+
+  /* Submit */
+  async function submitTestimonial(e){
+    e.preventDefault();
+    const btn = document.getElementById('testiSubmitBtn');
+    btn.disabled=true; btn.textContent='Submitting...';
+    const msgEl = document.getElementById('testiFormMsg');
+
+    const data = {
+      name: sanitize(document.getElementById('tfName').value),
+      category: document.getElementById('catHidden').value,
+      campus: document.getElementById('tfCampus').value,
+      classYear: sanitize(document.getElementById('tfClass').value),
+      currentStatus: sanitize(document.getElementById('tfCurrentStatus').value),
+      text: sanitize(document.getElementById('tfTestimony').value),
+      rating: document.getElementById('tfRating').value,
+      email: sanitize(document.getElementById('tfEmail').value||''),
+      approved: false,
+      avatarEmoji: '👤'
+    };
+
+    try{
+      await API.post('testimonials',data);
+      msgEl.style.display='block';
+      msgEl.className='alert alert-success';
+      msgEl.innerHTML='<span>✅</span><div><strong>Thank you!</strong> Your testimonial has been submitted and is awaiting admin approval before publication.</div>';
+      document.getElementById('testiForm').reset();
+      document.querySelectorAll('.cat-option').forEach(c=>c.classList.remove('selected'));
+      document.querySelector('.cat-option[data-val="graduate"]').classList.add('selected');
+      document.getElementById('catHidden').value='graduate';
+    }catch(err){
+      msgEl.style.display='block';
+      msgEl.className='alert alert-danger';
+      msgEl.innerHTML='<span>❌</span><div>Submission failed. Please check your connection and try again.</div>';
+    }
+    btn.disabled=false; btn.textContent='📨 Submit Testimonial for Review';
+  }
+
+  loadTestimonials();
+</script>
+</body>
+</html>

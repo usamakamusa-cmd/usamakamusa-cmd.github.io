@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Fees Structure – Jinja Comprehensive Secondary School</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/css/all.min.css">
+  <style>
+    .fees-tabs{display:flex;gap:.5rem;margin-bottom:2rem;flex-wrap:wrap;}
+    .fees-tab{padding:.6rem 1.5rem;border-radius:50px;font-weight:700;font-size:.9rem;border:2px solid var(--gray-200);cursor:pointer;transition:var(--transition);}
+    .fees-tab.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+    .fees-tab:hover:not(.active){border-color:var(--blue);color:var(--blue);}
+    .fee-panel{display:none;}.fee-panel.active{display:block;}
+    .fee-section-title{font-weight:800;font-size:1.1rem;color:var(--blue);margin:2rem 0 1rem;padding-bottom:.5rem;border-bottom:3px solid var(--blue-pale);}
+    .items-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.7rem;margin-bottom:1.5rem;}
+    .item-chip{display:flex;align-items:center;gap:.6rem;background:var(--white);border-radius:10px;padding:.65rem 1rem;box-shadow:var(--shadow-xs);border:1px solid var(--gray-200);font-size:.88rem;font-weight:600;}
+    .payment-box{background:linear-gradient(135deg,var(--blue-dark),var(--blue));color:#fff;border-radius:var(--radius-lg);padding:2rem;margin-top:2rem;}
+    .payment-box h3{font-size:1.2rem;margin-bottom:1rem;}
+    .payment-step{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1rem;}
+    .payment-step__num{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;}
+    .payment-step__text{font-size:.9rem;opacity:.9;line-height:1.6;}
+    .bursary-box{background:var(--yellow-light);border:2px solid var(--yellow);border-radius:var(--radius);padding:1.5rem;margin-top:1.5rem;}
+    .note-strip{background:#FFF0F0;border-left:4px solid var(--red);border-radius:8px;padding:1rem 1.2rem;font-size:.88rem;color:#880000;margin-bottom:1.5rem;}
+    .fee-table thead th:nth-child(odd){background:var(--blue-dark);}
+    .fee-table .sub-row td{background:#F9FAFB;font-size:.85rem;color:var(--gray-600);}
+    .fee-highlight{background:linear-gradient(90deg,var(--blue-pale),#fff);font-weight:700!important;}
+  </style>
+</head>
+<body>
+<div id="navMount"></div>
+
+<div class="page-hero">
+  <div class="page-hero__inner container">
+    <div class="page-hero__breadcrumb"><a href="index.html">Home</a> / Fees Structure</div>
+    <h1>Fees Structure</h1>
+    <p>Full transparency – all school fees for Day and Boarding students (S.1 – S.6)</p>
+  </div>
+</div>
+
+<section class="section" style="padding-top:3rem;">
+  <div class="container">
+
+    <!-- Tabs -->
+    <div class="fees-tabs">
+      <button class="fees-tab active" onclick="showFeeTab('day')">Day Section</button>
+      <button class="fees-tab" onclick="showFeeTab('boarding')">Boarding Section</button>
+      <button class="fees-tab" onclick="showFeeTab('admission')">Admission & One-Off</button>
+      <button class="fees-tab" onclick="showFeeTab('items')">Required Items</button>
+      <button class="fees-tab" onclick="showFeeTab('payment')">How to Pay</button>
+    </div>
+
+    <!-- DAY SECTION -->
+    <div class="fee-panel active" id="feePanel-day">
+      <div class="note-strip">
+        Fees are reviewed each academic year. The figures below are the current approved rates. Pay at least <strong>50% at time of reporting</strong> and clear the balance by visitation day.
+      </div>
+
+      <div class="fee-section-title">O-Level Day Fees (S.1 – S.4)</div>
+      <div class="table-wrap">
+        <table class="fee-table">
+          <thead><tr>
+            <th>Class</th><th>Tuition</th><th>Development</th><th>ICT Levy</th><th>Medical</th><th>Sports</th><th>Library</th><th>Total/Term</th>
+          </tr></thead>
+          <tbody>
+            <tr><td>Senior One (S.1)</td><td>UGX 220,000</td><td>UGX 30,000</td><td>UGX 15,000</td><td>UGX 10,000</td><td>UGX 10,000</td><td>UGX 5,000</td><td class="fee-highlight">UGX 290,000</td></tr>
+            <tr><td>Senior Two (S.2)</td><td>UGX 220,000</td><td>UGX 30,000</td><td>UGX 15,000</td><td>UGX 10,000</td><td>UGX 10,000</td><td>UGX 5,000</td><td class="fee-highlight">UGX 290,000</td></tr>
+            <tr><td>Senior Three (S.3)</td><td>UGX 240,000</td><td>UGX 30,000</td><td>UGX 15,000</td><td>UGX 10,000</td><td>UGX 10,000</td><td>UGX 5,000</td><td class="fee-highlight">UGX 310,000</td></tr>
+            <tr class="total-row"><td>Senior Four (S.4) – UNEB Year</td><td>UGX 260,000</td><td>UGX 30,000</td><td>UGX 15,000</td><td>UGX 10,000</td><td>UGX 10,000</td><td>UGX 5,000</td><td>UGX 330,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="fee-section-title">A-Level Day Fees (S.5 – S.6)</div>
+      <div class="table-wrap">
+        <table class="fee-table">
+          <thead><tr>
+            <th>Class</th><th>Stream</th><th>Tuition</th><th>Development</th><th>ICT Levy</th><th>Medical</th><th>Sports</th><th>Library</th><th>Total/Term</th>
+          </tr></thead>
+          <tbody>
+            <tr><td>Senior Five (S.5)</td><td>Arts</td><td>UGX 280,000</td><td>UGX 35,000</td><td>UGX 15,000</td><td>UGX 10,000</td><td>UGX 10,000</td><td>UGX 5,000</td><td class="fee-highlight">UGX 355,000</td></tr>
+            <tr><td>Senior Five (S.5)</td><td>Sciences</td><td>UGX 300,000</td><td>UGX 35,000</td><td>UGX 15,000</td><td>UGX 10,000</td><td>UGX 10,000</td><td>UGX 5,000</td><td class="fee-highlight">UGX 375,000</td></tr>
+            <tr class="total-row"><td>Senior Six (S.6) – UNEB Year</td><td>Arts</td><td>UGX 300,000</td><td>UGX 35,000</td><td>UGX 15,000</td><td>UGX 10,000</td><td>UGX 10,000</td><td>UGX 5,000</td><td>UGX 375,000</td></tr>
+            <tr class="total-row"><td>Senior Six (S.6) – UNEB Year</td><td>Sciences</td><td>UGX 320,000</td><td>UGX 35,000</td><td>UGX 15,000</td><td>UGX 10,000</td><td>UGX 10,000</td><td>UGX 5,000</td><td>UGX 395,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="text-align:center;font-size:.8rem;color:var(--gray-500);margin-top:.5rem;">* UNEB Registration (S.4 & S.6) is billed separately when invoices arrive from UNEB.</p>
+    </div>
+
+    <!-- BOARDING SECTION -->
+    <div class="fee-panel" id="feePanel-boarding">
+      <div class="note-strip">
+      Boarding fees include accommodation, meals (breakfast, lunch, supper), security, and evening prep supervision. Fees are per term.
+      </div>
+
+      <div class="fee-section-title">O-Level Boarding Fees (S.1 – S.4)</div>
+      <div class="table-wrap">
+        <table class="fee-table">
+          <thead><tr>
+            <th>Class</th><th>Tuition</th><th>Boarding/Meals</th><th>Development</th><th>ICT</th><th>Medical</th><th>Sports</th><th>Library</th><th>Total/Term</th>
+          </tr></thead>
+          <tbody>
+            <tr><td>Senior One (S.1)</td><td>UGX 220,000</td><td>UGX 380,000</td><td>UGX 30,000</td><td>UGX 15,000</td><td>UGX 15,000</td><td>UGX 10,000</td><td>UGX 5,000</td><td class="fee-highlight">UGX 675,000</td></tr>
+            <tr><td>Senior Two (S.2)</td><td>UGX 220,000</td><td>UGX 380,000</td><td>UGX 30,000</td><td>UGX 15,000</td><td>UGX 15,000</td><td>UGX 10,000</td><td>UGX 5,000</td><td class="fee-highlight">UGX 675,000</td></tr>
+            <tr><td>Senior Three (S.3)</td><td>UGX 240,000</td><td>UGX 390,000</td><td>UGX 30,000</td><td>UGX 15,000</td><td>UGX 15,000</td><td>UGX 10,000</td><td>UGX 5,000</td><td class="fee-highlight">UGX 705,000</td></tr>
+            <tr class="total-row"><td>Senior Four (S.4)</td><td>UGX 260,000</td><td>UGX 400,000</td><td>UGX 30,000</td><td>UGX 15,000</td><td>UGX 15,000</td><td>UGX 10,000</td><td>UGX 5,000</td><td>UGX 735,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="fee-section-title">A-Level Boarding Fees (S.5 – S.6)</div>
+      <div class="table-wrap">
+        <table class="fee-table">
+          <thead><tr>
+            <th>Class</th><th>Stream</th><th>Tuition</th><th>Boarding/Meals</th><th>Development</th><th>ICT</th><th>Medical</th><th>Sports</th><th>Library</th><th>Total/Term</th>
+          </tr></thead>
+          <tbody>
+            <tr><td>Senior Five (S.5)</td><td>Arts</td><td>UGX 280,000</td><td>UGX 420,000</td><td>UGX 35,000</td><td>UGX 15,000</td><td>UGX 15,000</td><td>UGX 10,000</td><td>UGX 5,000</td><td class="fee-highlight">UGX 780,000</td></tr>
+            <tr><td>Senior Five (S.5)</td><td>Sciences</td><td>UGX 300,000</td><td>UGX 420,000</td><td>UGX 35,000</td><td>UGX 15,000</td><td>UGX 15,000</td><td>UGX 10,000</td><td>UGX 5,000</td><td class="fee-highlight">UGX 800,000</td></tr>
+            <tr class="total-row"><td>Senior Six (S.6)</td><td>Arts</td><td>UGX 300,000</td><td>UGX 440,000</td><td>UGX 35,000</td><td>UGX 15,000</td><td>UGX 15,000</td><td>UGX 10,000</td><td>UGX 5,000</td><td>UGX 820,000</td></tr>
+            <tr class="total-row"><td>Senior Six (S.6)</td><td>Sciences</td><td>UGX 320,000</td><td>UGX 440,000</td><td>UGX 35,000</td><td>UGX 15,000</td><td>UGX 15,000</td><td>UGX 10,000</td><td>UGX 5,000</td><td>UGX 840,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ADMISSION & ONE-OFF -->
+    <div class="fee-panel" id="feePanel-admission">
+      <div class="fee-section-title">Admission & One-Off Fees (Payable Once)</div>
+      <div class="table-wrap">
+        <table class="fee-table">
+          <thead><tr><th>Item</th><th>Amount</th><th>Who Pays</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Admission Fee</td><td>UGX 50,000</td><td>New students only</td><td>Non-refundable, payable at enrolment</td></tr>
+            <tr><td>House/Hostel Deposit (Boarding)</td><td>UGX 50,000</td><td>Boarding students</td><td>Refundable on completion; covers damage</td></tr>
+            <tr><td>Medical Registration</td><td>UGX 20,000</td><td>All new students</td><td>Covers health card and basic clinic visits</td></tr>
+            <tr><td>School ID Card</td><td>UGX 10,000</td><td>All new students</td><td>Replacement: UGX 5,000</td></tr>
+            <tr><td>School Uniform Set</td><td>UGX 80,000 – 120,000</td><td>All students</td><td>Available at school uniform shop; 2 sets required</td></tr>
+            <tr><td>School Tour / Excursion Levy</td><td>UGX 30,000 – 50,000</td><td>All students</td><td>Annual rate; used for end-of-year excursions</td></tr>
+            <tr class="total-row"><td colspan="3">Estimated Total (Day, New Student)</td><td>≈ UGX 160,000 – 200,000</td></tr>
+            <tr class="total-row"><td colspan="3">Estimated Total (Boarding, New Student)</td><td>≈ UGX 210,000 – 250,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- REQUIRED ITEMS -->
+    <div class="fee-panel" id="feePanel-items">
+      <div class="fee-section-title">Required Items – Every Term (All Students)</div>
+      <p style="color:var(--gray-500);font-size:.9rem;margin-bottom:1.2rem;">All students are required to bring the following items at the start of every term. These keep the school clean and support learning.</p>
+      <div class="items-list">
+        <div class="item-chip"><span><strong>1 Reams of A4 Paper</strong> (500 sheets each)</span></div>
+        <div class="item-chip"><span><strong>2 Rolls of Toilet Paper</strong></span></div>
+        <div class="item-chip"><span><strong>1 Hard Broom</strong></span></div>
+        <div class="item-chip"><span><strong>1 Mosquito Net</strong> (Boarding students)</span></div>
+        <div class="item-chip"><span><strong>1 Scrubbing Brush</strong></span></div>
+        <div class="item-chip"><span><strong>Exercise Books</strong> (as required by class)</span></div>
+        <div class="item-chip"><span><strong>Stationery</strong> (pens, pencils, ruler)</span></div>
+        <div class="item-chip"><span><strong>Detergent / Soap</strong> (personal & sanitation)</span></div>
+        <div class="item-chip"><span><strong>Bedsheets & Blanket</strong> (Boarding, 2 sets)</span></div>
+        <div class="item-chip"><span><strong>Plate, Cup & Spoon</strong> (Boarding students)</span></div>
+        <div class="item-chip"><span><strong>Torch / Flashlight</strong> (Boarding)</span></div>
+        <div class="item-chip"><span><strong>Required Textbooks</strong> (list from class teacher)</span></div>
+      </div>
+      <div class="note-strip">
+        Students reporting without required items may be sent home to fetch them. Please come prepared.
+      </div>
+    </div>
+
+    <!-- HOW TO PAY -->
+    <div class="fee-panel" id="feePanel-payment">
+      <div class="fee-section-title">How to Pay School Fees</div>
+
+      <div class="payment-box">
+        <h3>Official Payment Account</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.2rem;margin-bottom:1.5rem;">
+          <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:1.2rem;">
+            <div style="font-size:.72rem;opacity:.7;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.3rem;">Bank Name</div>
+            <div style="font-size:1.1rem;font-weight:800;">Bank of Africa</div>
+          </div>
+          <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:1.2rem;">
+            <div style="font-size:.72rem;opacity:.7;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.3rem;">Account Number</div>
+            <div style="font-size:1.4rem;font-weight:900;letter-spacing:.08em;color:var(--yellow);">01682050003</div>
+          </div>
+          <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:1.2rem;">
+            <div style="font-size:.72rem;opacity:.7;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.3rem;">Account Name</div>
+            <div style="font-size:.95rem;font-weight:700;">Jinja Comprehensive<br>Secondary School</div>
+          </div>
+          <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:1.2rem;">
+            <div style="font-size:.72rem;opacity:.7;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.3rem;">Currency</div>
+            <div style="font-size:1.1rem;font-weight:800;">Uganda Shillings (UGX)</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:.5rem;">Payment Steps</h3>
+        <div class="payment-step">
+          <div class="payment-step__num">1</div>
+          <div class="payment-step__text">Visit any <strong>Bank of Africa</strong> branch or use mobile banking to deposit school fees into Account <strong>01682050003</strong>.</div>
+        </div>
+        <div class="payment-step">
+          <div class="payment-step__num">2</div>
+          <div class="payment-step__text">Obtain your <strong>bank deposit slip / payment receipt</strong>. Write the student's full name, class and the campus on the back of the slip.</div>
+        </div>
+        <div class="payment-step">
+          <div class="payment-step__num">3</div>
+          <div class="payment-step__text">Bring the <strong>original payment receipt</strong> to the school bursar on reporting day. You will receive an official school receipt.</div>
+        </div>
+        <div class="payment-step">
+          <div class="payment-step__num">4</div>
+          <div class="payment-step__text">Pay <strong>at least 50%</strong> of total fees at time of reporting. The remaining balance must be cleared <strong>by visitation day</strong>.</div>
+        </div>
+        <div class="payment-step">
+          <div class="payment-step__num">5</div>
+          <div class="payment-step__text">Students with outstanding balances after visitation day may be required to stay home until fees are cleared. Contact administration for assistance.</div>
+        </div>
+      </div>
+
+      <div class="bursary-box" style="margin-top:1.5rem;">
+        <h4 style="color:var(--yellow-dark);margin-bottom:.7rem;">Bursary & Financial Assistance Programme</h4>
+        <p style="font-size:.9rem;color:var(--gray-700);line-height:1.7;">
+          JCSS believes no deserving student should miss school due to financial constraints.
+          A limited number of <strong>bursaries and fee waivers</strong> are available for academically excellent students from humble backgrounds.
+          Applications are considered by the school management on a case-by-case basis.
+        </p>
+        <p style="font-size:.9rem;color:var(--gray-700);line-height:1.7;margin-top:.7rem;">
+          To apply, bring a letter from a local council official confirming your family's financial situation, along with your most recent school report, to the school office.
+        </p>
+        <div style="margin-top:1rem;display:flex;gap:.8rem;flex-wrap:wrap;">
+          <a href="tel:+256757078010" class="btn btn-yellow btn-sm">Call Administration</a>
+          <a href="contact.html" class="btn btn-sm btn-outline" style="background:#fff;">Send Enquiry</a>
+        </div>
+      </div>
+
+      <div class="alert alert-warning" style="margin-top:1.5rem;">
+       
+        <div><strong>Important:</strong> JCSS does NOT accept payment to any individual teacher or staff member. All payments must go through the official bank account. Do not give money to agents not affiliated with the school.</div>
+      </div>
+    </div>
+
+    <!-- Help Banner -->
+    <div class="card" style="margin-top:3rem;background:linear-gradient(135deg,var(--blue-pale),#fff);border:none;box-shadow:none;">
+      <div class="card__body" style="text-align:center;padding:2.5rem;">
+        <h3 style="color:var(--blue);margin-bottom:.5rem;">Have questions about fees?</h3>
+        <p style="color:var(--gray-500);margin-bottom:1.5rem;font-size:.95rem;">Contact our bursar or the school administration. We are always happy to help families find a workable arrangement.</p>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+          <a href="tel:+256757078010" class="btn btn-primary">📞 +256 757 078 010</a>
+          <a href="tel:+256702719104" class="btn btn-outline">📞 +256 702 719 104</a>
+          <a href="contact.html" class="btn btn-yellow">Send Message</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<button class="scroll-top" title="Back to top">↑</button>
+<div id="footerMount"></div>
+<script src="js/core.js"></script>
+<script>
+  buildNavbar('fees');
+  buildFooter();
+
+  function showFeeTab(id){
+    document.querySelectorAll('.fees-tab').forEach((t,i)=>{
+      const ids=['day','boarding','admission','items','payment'];
+      t.classList.toggle('active', ids[i]===id);
+    });
+    document.querySelectorAll('.fee-panel').forEach(p=>p.classList.remove('active'));
+    document.getElementById('feePanel-'+id)?.classList.add('active');
+    window.scrollTo({top:document.querySelector('.fees-tabs').offsetTop-90,behavior:'smooth'});
+  }
+</script>
+</body>
+</html>

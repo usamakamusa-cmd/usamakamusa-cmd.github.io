@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Our Services – Jinja Comprehensive Secondary School</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/css/all.min.css">
+  <style>
+    .services-hero-row{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;margin-bottom:3rem;}
+    .service-icon-card{
+      background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);
+      padding:2rem 1.5rem;text-align:center;transition:var(--transition);
+      border-top:5px solid var(--blue);
+    }
+    .service-icon-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);}
+    .service-icon-card--red{border-top-color:var(--red);}
+    .service-icon-card--yellow{border-top-color:var(--yellow);}
+    .service-icon-card--green{border-top-color:#006400;}
+    .service-icon-card__icon{font-size:3.2rem;margin-bottom:1rem;display:block;}
+    .service-icon-card__title{font-weight:800;font-size:1.1rem;margin-bottom:.5rem;color:var(--gray-900);}
+    .service-icon-card__desc{font-size:.87rem;color:var(--gray-500);line-height:1.65;}
+    .service-feature-list{list-style:none;margin-top:.8rem;display:flex;flex-direction:column;gap:.4rem;}
+    .service-feature-list li{font-size:.85rem;color:var(--gray-600);display:flex;align-items:center;gap:.5rem;}
+    .service-feature-list li::before{content:'✓';color:var(--blue);font-weight:900;flex-shrink:0;}
+    .sports-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;}
+    .sport-chip{
+      background:var(--white);border-radius:var(--radius);padding:1.2rem;text-align:center;
+      box-shadow:var(--shadow-xs);border:1px solid var(--gray-200);transition:var(--transition);
+    }
+    .sport-chip:hover{border-color:var(--blue);box-shadow:var(--shadow-sm);transform:translateY(-3px);}
+    .sport-chip__icon{font-size:2rem;margin-bottom:.4rem;}
+    .sport-chip__name{font-size:.82rem;font-weight:700;color:var(--gray-700);}
+    .subject-tag{
+      display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .9rem;
+      border-radius:50px;font-size:.8rem;font-weight:700;margin:.2rem;
+      background:var(--blue-pale);color:var(--blue-dark);
+    }
+    .subject-tag--red{background:#FFE0E0;color:var(--red-dark);}
+    .subject-tag--yellow{background:var(--yellow-light);color:var(--yellow-dark);}
+    .subject-tag--green{background:#E0FFE8;color:#006400;}
+    .campus-service-box{border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-md);}
+    .campus-service-box__head{padding:2rem;color:#fff;text-align:center;}
+    .campus-service-box__body{padding:1.8rem;background:var(--white);}
+  </style>
+</head>
+<body>
+<div id="navMount"></div>
+
+<div class="page-hero">
+  <div class="page-hero__inner container">
+    <div class="page-hero__breadcrumb"><a href="index.html">Home</a> / Our Services</div>
+    <h1>Our Services</h1>
+    <p>Comprehensive education from S.1 to S.6 – Arts, Sciences, Sports, Boarding and more</p>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<section class="section" style="padding-top:3.5rem;">
+  <div class="container">
+    <h2 class="section-title">What We Offer</h2>
+    <p class="section-sub">JCSS provides holistic quality education across two dedicated campuses in Mafubira, Jinja</p>
+    <div class="divider"></div>
+
+    <div class="grid-3" style="gap:1.5rem;margin-bottom:3rem;">
+      <div class="service-icon-card">
+       
+        <div class="service-icon-card__title">O-Level (UCE)</div>
+        <div class="service-icon-card__desc">Full Uganda Certificate of Education programme from Senior
+           One to Senior Four on both campuses. All standard UNEB subjects available.</div>
+        <ul class="service-feature-list">
+          <li>S.1 to S.4 (4 years)</li>
+          <li>UNEB UCE Examinations</li>
+          <li>Arts & Sciences streams</li>
+          <li>Qualified, experienced staff</li>
+        </ul>
+      </div>
+      <div class="service-icon-card service-icon-card--red">
+       
+        <div class="service-icon-card__title">A-Level (UACE)</div>
+        <div class="service-icon-card__desc">Uganda Advanced Certificate of Education at Senior Five and
+           Senior Six. Available on Main Campus. Arts and Sciences combinations.</div>
+        <ul class="service-feature-list">
+          <li>S.5 to S.6 (Main Campus)</li>
+          <li>UNEB UACE Examinations</li>
+          <li>Principal & Subsidiary subjects</li>
+          <li>University entry preparation</li>
+        </ul>
+      </div>
+      <div class="service-icon-card service-icon-card--yellow">
+       
+        <div class="service-icon-card__title">Sciences Stream</div>
+        <div class="service-icon-card__desc">Fully equipped science laboratories for Physics, Chemistry,
+           Biology and Mathematics. Practical lab work embedded in every term.</div>
+        <ul class="service-feature-list">
+          <li>Physics, Chemistry, Biology</li>
+          <li>Mathematics & Further Maths</li>
+          <li>Lab practicals each term</li>
+          <li>Science Olympiad preparation</li>
+        </ul>
+      </div>
+      <div class="service-icon-card service-icon-card--green">
+       
+        <div class="service-icon-card__title">Arts Stream</div>
+        <div class="service-icon-card__desc">A rich humanities programme including History, Geography, Literature,
+           Religious Education, Kiswahili, and Social Studies for all levels.</div>
+        <ul class="service-feature-list">
+          <li>History & Geography</li>
+          <li>Literature in English</li>
+          <li>Religious Education (all faiths)</li>
+          <li>Kiswahili & CRE/IRE</li>
+        </ul>
+      </div>
+      <div class="service-icon-card">
+       
+        <div class="service-icon-card__title">Co-Educational</div>
+        <div class="service-icon-card__desc">JCSS warmly welcomes both Girls and Boys. We believe mixed-gender education
+           builds confidence, social skills and mutual respect among learners.</div>
+        <ul class="service-feature-list">
+          <li>Girls & Boys equally welcome</li>
+          <li>Separate boarding facilities</li>
+          <li>Gender-sensitive policies</li>
+          <li>Leadership roles for all</li>
+        </ul>
+      </div>
+      <div class="service-icon-card service-icon-card--red">
+        
+        <div class="service-icon-card__title">All Religions</div>
+        <div class="service-icon-card__desc">JCSS is truly multi-faith. We provide Religious Education for Christians
+           and Muslims alike, and all religious celebrations are respected and observed.</div>
+        <ul class="service-feature-list">
+          <li>Christian Religious Education</li>
+          <li>Islamic Religious Education</li>
+          <li>Multi-faith chapel & prayers</li>
+          <li>Chaplain & Sheikh on campus</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Subjects offered -->
+    <h2 class="section-title">Subjects Offered</h2>
+    <p class="section-sub">We offer a wide range of UNEB-approved subjects at both O-Level and A-Level</p>
+    <div class="divider"></div>
+
+    <div style="max-width:860px;margin:0 auto 3rem;">
+      <h4 style="color:var(--blue);margin-bottom:.8rem;font-size:1rem;">O-Level Subjects (S.1 – S.4)</h4>
+      <div style="margin-bottom:1.5rem;">
+        <span class="subject-tag">English Language</span>
+        <span class="subject-tag">Mathematics</span>
+        <span class="subject-tag">Physics</span>
+        <span class="subject-tag">Chemistry</span>
+        <span class="subject-tag">Biology</span>
+        <span class="subject-tag--red subject-tag">History</span>
+        <span class="subject-tag--red subject-tag">Geography</span>
+        <span class="subject-tag--red subject-tag">Literature in English</span>
+        <span class="subject-tag--yellow subject-tag">Christian R.E. (CRE)</span>
+        <span class="subject-tag--yellow subject-tag">Islamic R.E. (IRE)</span>
+        <span class="subject-tag--yellow subject-tag">Kiswahili</span>
+        <span class="subject-tag--green subject-tag">Computer Studies</span>
+        <span class="subject-tag--green subject-tag">Commerce</span>
+        <span class="subject-tag--green subject-tag">Entrepreneurship</span>
+        <span class="subject-tag">Agriculture</span>
+        <span class="subject-tag--red subject-tag">Social Studies</span>
+        <span class="subject-tag--red subject-tag">Fine Art</span>
+      </div>
+
+      <h4 style="color:var(--red);margin-bottom:.8rem;font-size:1rem;">A-Level Subjects (S.5 – S.6 · Main Campus)</h4>
+      <div>
+        <span class="subject-tag">Mathematics</span>
+        <span class="subject-tag">Physics</span>
+        <span class="subject-tag">Chemistry</span>
+        <span class="subject-tag">Biology</span>
+        <span class="subject-tag--red subject-tag">History</span>
+        <span class="subject-tag--red subject-tag">Geography</span>
+        <span class="subject-tag--red subject-tag">Literature in English</span>
+        <span class="subject-tag--yellow subject-tag">Economics</span>
+         <span class="subject-tag--red subject-tag">Christian R.E.</span>
+          <span class="subject-tag--green subject-tag">Islamic R.E</span>
+        <span class="subject-tag--yellow subject-tag">Sub-Math</span>
+        <span class="subject-tag--yellow subject-tag">General Paper</span>
+        <span class="subject-tag--green subject-tag">Computer Studies</span>
+        <span class="subject-tag--green subject-tag">Entrepreneurship</span>
+      </div>
+    </div>
+
+    <!-- Sports -->
+    <h2 class="section-title">Sports & Recreation</h2>
+    <p class="section-sub">We nurture well-rounded students through sport, fitness and teamwork</p>
+    <div class="divider"></div>
+    <div class="sports-grid" style="max-width:860px;margin:0 auto 3rem;">
+      <div class="sport-chip"><div class="sport-chip__icon"></div><div class="sport-chip__name">Football</div></div>
+      <div class="sport-chip"><div class="sport-chip__icon"></div><div class="sport-chip__name">Basketball</div></div>
+      <div class="sport-chip"><div class="sport-chip__icon"></div><div class="sport-chip__name">Volleyball</div></div>
+      <div class="sport-chip"><div class="sport-chip__icon"></div><div class="sport-chip__name">Chess</div></div>
+      <div class="sport-chip"><div class="sport-chip__icon"></div><div class="sport-chip__name">Drama & Debate</div></div>
+      <div class="sport-chip"><div class="sport-chip__icon"></div><div class="sport-chip__name">Music & Dance</div></div>
+      <div class="sport-chip"><div class="sport-chip__icon"></div><div class="sport-chip__name">Young Journalists</div></div>
+      <div class="sport-chip"><div class="sport-chip__icon"></div><div class="sport-chip__name">Environment Club</div></div>
+    </div>
+
+    <!-- Meals & Boarding -->
+    <h2 class="section-title">Meals & Boarding</h2>
+    <p class="section-sub">Nutritious meals and safe, secure accommodation for boarding students</p>
+    <div class="divider"></div>
+    <div class="grid-2" style="gap:2rem;max-width:900px;margin:0 auto 3rem;">
+      <div>
+        <div class="alert alert-info" style="margin-bottom:1rem;">
+          <span></span><div><strong>Daily Meals Schedule</strong><br>Breakfast, Lunch & Supper provided for boarding students every day of term.</div>
+        </div>
+        <ul style="display:flex;flex-direction:column;gap:.5rem;font-size:.9rem;color:var(--gray-700);">
+          <li>Balanced, nutritious meals daily</li>
+          <li>Clean, hygienic kitchen facilities</li>
+          <li>Clean water always available</li>
+          <li>Special diet for medical needs (on request)</li>
+          <li>Meals supervised by boarding staff</li>
+        </ul>
+      </div>
+      <div>
+        <div class="alert alert-success" style="margin-bottom:1rem;">
+          <span></span><div><strong>Boarding Facilities</strong><br>Safe, secure dormitories with 24-hour supervision for
+             both boys and girls.</div>
+        </div>
+        <ul style="display:flex;flex-direction:column;gap:.5rem;font-size:.9rem;color:var(--gray-700);">
+          <li>Separate boys & girls dormitories</li>
+          <li>24-hour security guards</li>
+          <li>Evening prep supervision (Mon–Fri)</li>
+          <li>Clean bathroom & toilet facilities</li>
+          <li>Matron & Patron support system</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Campus Specific -->
+    <h2 class="section-title">Campus-Specific Services</h2>
+    <div class="divider"></div>
+    <div class="grid-2" style="gap:2rem;max-width:900px;margin:0 auto 3rem;">
+      <div class="campus-service-box">
+        <div class="campus-service-box__head" style="background:linear-gradient(135deg,var(--blue-dark),var(--blue));">
+          <div style="font-size:2.5rem;margin-bottom:.5rem;"></div>
+          <h3 style="font-size:1.3rem;font-weight:800;">Main Campus</h3>
+          <p style="opacity:.85;font-size:.85rem;">Kyamagwa Road · Behind Mafubira Health Centre III</p>
+        </div>
+        <div class="campus-service-box__body">
+          <ul style="display:flex;flex-direction:column;gap:.6rem;font-size:.9rem;color:var(--gray-700);">
+            <li>S.1 to S.6 (O-Level & A-Level)</li>
+            <li>Science Laboratories (Chemistry, Physics, Biology)</li>
+            <li>Computer Laboratory</li>
+            <li>Library & Reading Room</li>
+            <li>Boys & Girls Boarding Facilities</li>
+            <li>Football & Sports Grounds</li>
+            <li>School Canteen</li>
+            <li>Administrative Offices</li>
+            <li>Chapel & Prayer Room</li>
+            <li>UNEB Examination Centre</li>
+          </ul>
+        </div>
+      </div>
+      <div class="campus-service-box">
+        <div class="campus-service-box__head" style="background:linear-gradient(135deg,#003A00,#006400);">
+          <div style="font-size:2.5rem;margin-bottom:.5rem;"></div>
+          <h3 style="font-size:1.3rem;font-weight:800;">Green Campus</h3>
+          <p style="opacity:.85;font-size:.85rem;">Near Mafubira Primary School · Mafubira</p>
+        </div>
+        <div class="campus-service-box__body">
+          <ul style="display:flex;flex-direction:column;gap:.6rem;font-size:.9rem;color:var(--gray-700);">
+            <li>S.1 to S.4 (O-Level)</li>
+            <li>Science Laboratories</li>
+            <li>Serene natural environment</li>
+            <li>Day & Boarding options</li>
+            <li>Sports Ground</li>
+            <li>Library & Reference Area</li>
+            <li>School Canteen</li>
+            <li>Active Sports Programme</li>
+            <li>Prayer & Devotion Spaces</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Special Programmes -->
+    <h2 class="section-title">Special Programmes</h2>
+    <div class="divider"></div>
+    <div class="grid-3" style="gap:1.5rem;margin-bottom:2rem;">
+      <div class="card">
+        <div class="card__body">
+          <div style="font-size:2.5rem;margin-bottom:.8rem;"></div>
+          <h4 style="color:var(--red);margin-bottom:.5rem;font-weight:800;">International Scholarships</h4>
+          <p style="font-size:.88rem;color:var(--gray-500);line-height:1.6;">Outstanding students can access scholarships to
+             study abroad – notably in Turkey. Kibungushi Sharif and Kibugutu Yusuf are current beneficiaries.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card__body">
+          <div style="font-size:2.5rem;margin-bottom:.8rem;"></div>
+          <h4 style="color:var(--yellow-dark);margin-bottom:.5rem;font-weight:800;">Bursary Programme</h4>
+          <p style="font-size:.88rem;color:var(--gray-500);line-height:1.6;">No deserving student should miss school 
+            due to finances. School-administered bursaries are available for academically capable students from humble backgrounds.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card__body">
+         
+          <h4 style="color:var(--blue);margin-bottom:.5rem;font-weight:800;">Holiday Programmes</h4>
+          <p style="font-size:.88rem;color:var(--gray-500);line-height:1.6;">JICOMP runs optional holiday classes and 
+            revision programmes especially for S.4 and S.6 candidates. Dates are published each term on the notice board.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card__body">
+         
+          <h4 style="color:var(--red);margin-bottom:.5rem;font-weight:800;">UNEB Mock Exams</h4>
+          <p style="font-size:.88rem;color:var(--gray-500);line-height:1.6;">All S.4 and S.6 students sit school-set
+             mock examinations each term to prepare them for national UNEB UCE and UACE exams.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card__body">
+         
+          <h4 style="color:var(--yellow-dark);margin-bottom:.5rem;font-weight:800;">School Health Clinic</h4>
+          <p style="font-size:.88rem;color:var(--gray-500);line-height:1.6;">A basic health post on campus provides first aid and routine health checks. Students requiring further care are referred to Mafubira Health Centre III.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div style="text-align:center;margin-top:2.5rem;padding:2.5rem;background:linear-gradient(135deg,var(--blue-pale),#fff);border-radius:var(--radius-lg);">
+      <h3 style="color:var(--blue);margin-bottom:.5rem;">Ready to be Part of JICOMP?</h3>
+      <p style="color:var(--gray-500);margin-bottom:1.5rem;">Enrolment is open. Join either campus and access all these services.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="join.html" class="btn btn-primary btn-lg">Join Us</a>
+        <a href="fees.html" class="btn btn-yellow btn-lg">View Fees</a>
+        <a href="contact.html" class="btn btn-outline btn-lg">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<button class="scroll-top" title="Back to top">↑</button>
+<div id="footerMount"></div>
+<script src="js/core.js"></script>
+<script>buildNavbar('services');buildFooter();</script>
+</body>
+</html>

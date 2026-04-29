@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="100" fill="#CC0000"/>
+  <!-- White inner ring -->
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+  <!-- Green center -->
+  <circle cx="100" cy="100" r="72" fill="#006400"/>
+  
+  <!-- Book shape -->
+  <rect x="65" y="75" width="30" height="40" rx="3" fill="#FFFFFF"/>
+  <rect x="100" y="75" width="30" height="40" rx="3" fill="#FFFFFF" opacity="0.9"/>
+  <rect x="97" y="73" width="6" height="44" rx="3" fill="#CC0000"/>
+  
+  <!-- Star -->
+  <polygon points="100,45 106,65 126,65 110,77 116,97 100,85 84,97 90,77 74,65 94,65" 
+           fill="#FFD700" opacity="0.95"/>
+  
+  <!-- Text: JCSS -->
+  <text x="100" y="140" text-anchor="middle" font-family="Arial,sans-serif" 
+        font-size="18" font-weight="800" fill="#FFFFFF" letter-spacing="2">JCSS</text>
+  <text x="100" y="155" text-anchor="middle" font-family="Arial,sans-serif" 
+        font-size="7" fill="#FFD700" letter-spacing="1">EST. 2016</text>
+</svg>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Contact Us – Jinja Comprehensive Secondary School</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/css/all.min.css">
+  <style>
+    .campus-toggle{display:flex;gap:.5rem;background:var(--gray-100);border-radius:50px;padding:.3rem;width:fit-content;margin-bottom:2rem;}
+    .campus-toggle__btn{padding:.55rem 1.5rem;border-radius:50px;font-weight:700;font-size:.9rem;cursor:pointer;transition:var(--transition);border:none;}
+    .campus-toggle__btn.active{background:var(--blue);color:#fff;box-shadow:0 2px 8px rgba(0,153,204,.4);}
+    .campus-toggle__btn.active.green{background:#006400;box-shadow:0 2px 8px rgba(0,100,0,.35);}
+    .contact-block{display:none;}.contact-block.active{display:block;}
+    .social-links-grid{display:flex;flex-wrap:wrap;gap:.8rem;}
+    .social-link{
+      display:flex;align-items:center;gap:.7rem;padding:.7rem 1.2rem;
+      background:var(--white);border-radius:10px;box-shadow:var(--shadow-xs);
+      border:1px solid var(--gray-200);font-size:.88rem;font-weight:700;color:var(--gray-700);
+      transition:var(--transition);
+    }
+    .social-link:hover{border-color:var(--blue);box-shadow:var(--shadow-sm);transform:translateY(-2px);}
+    .social-link__icon{font-size:1.3rem;}
+    .map-placeholder{
+      width:100%;height:360px;border-radius:var(--radius-lg);overflow:hidden;
+      background:linear-gradient(135deg,var(--blue-pale),#E8F5E9);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      border:2px dashed var(--blue);font-size:1rem;color:var(--gray-500);gap:1rem;
+    }
+    .map-placeholder__icon{font-size:3rem;}
+    .contact-form-card{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:2.5rem;}
+    .faq-section{max-width:780px;margin:0 auto;}
+  </style>
+</head>
+<body>
+<div id="navMount"></div>
+
+<div class="page-hero">
+  <div class="page-hero__inner container">
+    <div class="page-hero__breadcrumb"><a href="index.html">Home</a> / Contact Us</div>
+    <h1>📞 Contact Us</h1>
+    <p>Reach our campuses directly – we're always available to help</p>
+  </div>
+</div>
+
+<section class="section" id="contact-section" style="padding-top:3rem;">
+  <div class="container">
+
+    <!-- Campus Toggle -->
+    <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:2rem;">
+      <span style="font-weight:700;color:var(--gray-700);">Select Campus:</span>
+      <div class="campus-toggle">
+        <button class="campus-toggle__btn active" id="mainBtn" onclick="showCampus('main')">Main Campus</button>
+        <button class="campus-toggle__btn" id="greenBtn" onclick="showCampus('green')"> Green Campus</button>
+      </div>
+    </div>
+
+    <!-- Main Campus -->
+    <div class="contact-block active" id="block-main">
+      <div id="main"></div>
+      <div class="grid-2" style="gap:2rem;align-items:start;max-width:1100px;">
+        <div>
+          <div class="contact-info-card">
+            <div class="contact-info-card__head" style="background:linear-gradient(135deg,var(--blue-dark),var(--blue));">
+              
+              <h2 style="font-size:1.3rem;font-weight:800;">Main Campus</h2>
+              <p style="opacity:.85;font-size:.85rem;">Kyamagwa Road, Behind Mafubira Health Centre III</p>
+            </div>
+            <div class="contact-info-card__body">
+              <div class="contact-row">
+                <div>
+                  <div class="contact-row__lbl">Physical Address</div>
+                  <div class="contact-row__val">Kyamagwa Road, 150m from Jinja-Kamuli Road<br>Behind Mafubira Health Centre III, 
+                    Mafubira, Jinja City</div>
+                </div>
+              </div>
+              <div class="contact-row">
+                <div>
+                  <div class="contact-row__lbl">Phone Numbers</div>
+                  <div class="contact-row__val">
+                    <a href="tel:+256757078010" style="color:var(--blue);display:block;">+256 757 078 010</a>
+                    <a href="tel:+256770491428" style="color:var(--blue);display:block;">+256 770 491 428</a>
+                  </div>
+                </div>
+              </div>
+              <div class="contact-row">
+                
+                <div>
+                  <div class="contact-row__lbl">Email Address</div>
+                  <div class="contact-row__val"><a href="mailto:jinjacomprehensive@gmail.com" style="color:var(--blue);">jinjacomprehensive@gmail.com</a></div>
+                </div>
+              </div>
+              <div class="contact-row">
+               
+                <div>
+                  <div class="contact-row__lbl">Postal Address</div>
+                  <div class="contact-row__val">P.O.Box 901261, Jinja (U) Mafubira</div>
+                </div>
+              </div>
+              <div class="contact-row">
+               
+                <div>
+                  <div class="contact-row__lbl">Office Hours</div>
+                  <div class="contact-row__val">Mon – Fri: 7:30 AM – 6:00 PM<br>Saturday: 8:00 AM – 3:00 PM (Term-time)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Links -->
+          <div style="margin-top:1.5rem;">
+        
+            <div class="social-links-grid">
+              <a href="https://wa.me/256757078010" target="_blank" class="social-link"><span class="social-link__icon"></span></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map + Quick actions -->
+        <div>
+          <a href="https://www.google.com/maps/search/Mafubira+Health+Centre+III+Jinja+Uganda" target="_blank" rel="noopener">
+            <div class="map-placeholder">
+              <div class="map-placeholder__icon"></div>
+              <p style="font-weight:700;color:var(--blue);">Main Campus – Google Maps</p>
+              <p style="font-size:.85rem;">Behind Mafubira Health Centre III<br>Kyamagwa Road, Jinja</p>
+              <span class="badge badge-blue">Click to Open in Google Maps ↗</span>
+            </div>
+          </a>
+          <div style="display:flex;gap:.8rem;margin-top:1rem;flex-wrap:wrap;">
+            <a href="tel:+256757078010" class="btn btn-primary btn-lg" style="flex:1;justify-content:center;">📞 Call Now</a>
+            <a href="https://wa.me/256757078010" target="_blank" class="btn btn-yellow btn-lg" style="flex:1;justify-content:center;">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Green Campus -->
+    <div class="contact-block" id="block-green">
+      <div id="green"></div>
+      <div class="grid-2" style="gap:2rem;align-items:start;max-width:1100px;">
+        <div>
+          <div class="contact-info-card">
+            <div class="contact-info-card__head" style="background:linear-gradient(135deg,#003A00,#006400);">
+             
+              <h2 style="font-size:1.3rem;font-weight:800;">Green Campus</h2>
+              <p style="opacity:.85;font-size:.85rem;">Near Mafubira Primary School (Lower Primary)</p>
+            </div>
+            <div class="contact-info-card__body">
+              <div class="contact-row">
+                
+                <div>
+                  <div class="contact-row__lbl">Physical Address</div>
+                  <div class="contact-row__val">Near Mafubira Primary School (Lower Primary Section)<br>Mafubira, Jinja, Uganda</div>
+                </div>
+              </div>
+              <div class="contact-row">
+              
+                <div>
+                  <div class="contact-row__lbl">Phone Numbers</div>
+                  <div class="contact-row__val">
+                    <a href="tel:+256702719104" style="color:#006400;display:block;">+256 702 719 104</a>
+                    <a href="tel:+256757078010" style="color:#006400;display:block;">+256 757 078 010 </a>
+                  </div>
+                </div>
+              </div>
+              <div class="contact-row">
+               
+                <div>
+                  <div class="contact-row__lbl">Email Address</div>
+                  <div class="contact-row__val"><a href="mailto:jinjacomprehensive@gmail.com" style="color:#006400;">jinjacomprehensive@gmail.com</a></div>
+                </div>
+              </div>
+              <div class="contact-row">
+              
+                <div>
+                  <div class="contact-row__lbl">Postal Address</div>
+                  <div class="contact-row__val">P.O.Box 901261, Jinja (U) Mafubira</div>
+                </div>
+              </div>
+              <div class="contact-row">
+                
+                <div>
+                  <div class="contact-row__lbl">Office Hours</div>
+                  <div class="contact-row__val">Mon – Fri: 7:30 AM – 6:00 PM<br>Saturday: 8:00 AM – 3:00 PM (Term-time)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:1.5rem;">
+            <h4 style="font-weight:800;color:var(--gray-700);margin-bottom:1rem;"></h4>
+            <div class="social-links-grid">
+              <a href="https://wa.me/256702719104" target="_blank" class="social-link"><span class="social-link__icon"></span></a>
+           
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <a href="https://www.google.com/maps/search/Mafubira+Primary+School+Jinja+Uganda" target="_blank" rel="noopener">
+            <div class="map-placeholder" style="border-color:#006400;background:linear-gradient(135deg,#E8F5E9,#F1FFF4);">
+          
+              <p style="font-weight:700;color:#006400;">Green Campus – Google Maps</p>
+              <p style="font-size:.85rem;">Near Mafubira Primary School<br>Mafubira, Jinja</p>
+              <span class="badge badge-green">Click to Open in Google Maps ↗</span>
+            </div>
+          </a>
+          <div style="display:flex;gap:.8rem;margin-top:1rem;flex-wrap:wrap;">
+            <a href="tel:+256702719104" class="btn btn-lg" style="flex:1;justify-content:center;background:#006400;color:#fff;">📞 Call Now</a>
+            <a href="https://wa.me/256702719104" target="_blank" class="btn btn-yellow btn-lg" style="flex:1;justify-content:center;">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SEND A MESSAGE -->
+<section class="section section--alt" id="message">
+  <div class="container">
+    <h2 class="section-title">Send Us a Message</h2>
+    <p class="section-sub">Write your details and message below. The admin will see it on the dashboard and reply from there.</p>
+    <div class="divider"></div>
+
+    <div style="max-width:680px;margin:0 auto;">
+      <div class="contact-form-card">
+        <form id="contactForm" onsubmit="sendMessage(event)">
+          <div class="grid-2" style="gap:1rem;">
+            <div class="form-group">
+              <label class="form-label">Full Name *</label>
+              <input type="text" id="cfName" class="form-control" placeholder="Your full name" required maxlength="80">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number *</label>
+              <input type="tel" id="cfPhone" class="form-control" placeholder="+256 7XX XXX XXX" required maxlength="20">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address *</label>
+            <input type="email" id="cfEmail" class="form-control" placeholder="your@email.com" required maxlength="120">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Campus</label>
+            <select id="cfCampus" class="form-control">
+              <option value="Main Campus">Main Campus</option>
+              <option value="Green Campus">Green Campus</option>
+              <option value="Both / General">Both / General Inquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subject *</label>
+            <select id="cfSubject" class="form-control" required>
+              <option value="">Select subject </option>
+              <option>Admission Inquiry</option>
+              <option>Fees & Payment</option>
+              <option>Bursary Application</option>
+              <option>Results / UNEB</option>
+              <option>Reporting Dates</option>
+              <option>General Inquiry</option>
+              <option>Complaint / Feedback</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message *</label>
+            <textarea id="cfMessage" class="form-control" rows="5" placeholder="Type your message here..." required maxlength="1000" oninput="updateCharCount(this,'cfCount')"></textarea>
+            <div style="display:flex;justify-content:space-between;font-size:.75rem;margin-top:.2rem;">
+              <span id="cfCount" style="color:var(--gray-500);">0 / 1000 characters</span>
+            </div>
+          </div>
+          <div id="cfMsg" style="display:none;"></div>
+          <button type="submit" id="cfBtn" class="btn btn-primary btn-lg" style="width:100%;">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="container">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <p class="section-sub">Quick answers to the most common questions from parents and students</p>
+    <div class="divider"></div>
+    <div class="faq-section">
+      <div class="faq-item">
+        <div class="faq-q">What are the reporting dates for each term? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Term dates are announced by the school administration each year.
+           Please check the <a href="join.html#terms" style="color:var(--blue);">Join Us page</a> or contact the school directly for current term start/end dates.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How do I pay school fees? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Pay school fees via school fees pay using the paycode or directly visit our   <strong>Bank of Africa, Account 01682050003</strong>. Bring the original bank deposit slip on reporting day. Pay at least 50% at reporting. See the full guide on the <a href="fees.html" style="color:var(--blue);">Fees page</a>.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Are there bursaries available? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Yes. JICOMP offers limited bursaries for academically capable students from
+           humble backgrounds. Bring a Local Council letter confirming financial need plus your 
+           most recent school report to the administration office.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What classes are available at each campus? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><strong>Main Campus:</strong> S.1 to S.6 (O-Level and A-Level). <strong>Green Campus:</strong> S.1 to S.4 (O-Level only). Both campuses offer Arts and Sciences.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Is there boarding section  at both campuses? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Yes. Both Main Campus and Green Campus have boarding facilities
+           for boys and girls. Boarding fees are listed on the <a href="fees.html" style="color:var(--blue);">Fees page</a>.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How do I access the Student / Teacher Portal? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Visit the <a href="login.html" style="color:var(--blue);">Login page</a> and select your role (Student, Teacher, or Admin). Use credentials provided by the school administration. New students receive login details on reporting day.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What are the school's UNEB centre numbers? <span class="faq-icon">+</span></div>
+        <div class="faq-a">UNEB centre numbers are published on the <a href="about.html" style="color:var(--blue);">About Us page</a>. You can also call the school directly or visit the UNEB website at <a href="https://www.uneb.ac.ug" target="_blank" style="color:var(--blue);">www.uneb.ac.ug</a>.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Does JICOMP offer holiday programmes? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Yes. Optional holiday revision classes are run especially for S.4 
+          S.5, and S.6 candidates. Dates and schedules are published on the school notice 
+          board and on this website.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What items should a student bring every term? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Required items include: 1 ream  of Rwenzori, 2 rolls of toilet
+           paper, 1 hard broom, 1 scrubbing brush, mosquito net (boarding) and required textbooks. See the full list on the <a href="fees.html#items" style="color:var(--blue);">Fees page</a>.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<button class="scroll-top" title="Back to top">↑</button>
+<div id="footerMount"></div>
+<script src="js/core.js"></script>
+<script>
+  buildNavbar('contact');
+  buildFooter();
+
+  // Check URL hash for campus
+  if(location.hash==='#green')showCampus('green');
+
+  function showCampus(c){
+    document.getElementById('block-main').classList.toggle('active',c==='main');
+    document.getElementById('block-green').classList.toggle('active',c==='green');
+    document.getElementById('mainBtn').classList.toggle('active',c==='main');
+    document.getElementById('greenBtn').classList.toggle('active',c==='green');
+    if(c==='green')document.getElementById('greenBtn').classList.add('green');
+  }
+
+  function updateCharCount(el,id){
+    document.getElementById(id).textContent=`${el.value.length} / ${el.maxLength} characters`;
+  }
+
+  async function sendMessage(e){
+    e.preventDefault();
+    const btn=document.getElementById('cfBtn');
+    const msg=document.getElementById('cfMsg');
+    btn.disabled=true; btn.textContent='Sending...';
+    msg.style.display='none';
+
+    const data={
+      name:sanitize(document.getElementById('cfName').value),
+      phone:sanitize(document.getElementById('cfPhone').value),
+      email:sanitize(document.getElementById('cfEmail').value),
+      campus:document.getElementById('cfCampus').value,
+      subject:document.getElementById('cfSubject').value,
+      message:sanitize(document.getElementById('cfMessage').value),
+      status:'unread',
+      replied:false,
+      created_at:Date.now()
+    };
+
+    try{
+      const res = await API.post('messages',data);
+      if(window.localStorage){
+        localStorage.setItem('jcss_new_message', JSON.stringify({id:res?.id || Date.now(), created_at:Date.now()}));
+      }
+      msg.style.display='block';
+      msg.className='alert alert-success';
+      msg.innerHTML='<span>✅</span><div><strong>Message sent!</strong> Your request is now visible on the admin dashboard. The school team will respond from there.</div>';
+      document.getElementById('contactForm').reset();
+      updateCharCount(document.getElementById('cfMessage'),'cfCount');
+    }catch(err){
+      msg.style.display='block';
+      msg.className='alert alert-danger';
+      msg.innerHTML='<span>❌</span><div>Failed to send message. Please call us directly: <strong>+256 757 078 010</strong></div>';
+    }
+    btn.disabled=false; btn.textContent='📨 Send Message';
+  }
+
+</script>
+</body>
+</html>
